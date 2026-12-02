@@ -1,0 +1,28 @@
+# Local machine state. Never push.
+.env
+bin/
+tmp/
+.venv/
+.venv-ghidra/
+.ghidra-project/
+ghidra-project/
+vm/
+__pycache__/
+*.py[cod]
+.DS_Store
+core
+*.core
+*.pid
+
+# Scratch, at any depth. Unpacked archives, carves, decoded planes, rendered
+# probes, wordlists. Anything worth keeping goes into the challenge's own
+# human/files/ folder instead, where the writeup can point at it.
+work/
+
+# A tool folder holds source, not output. Anything a Python probe writes stays
+# out: numeric dumps, renders, the out/ folder. Re-run the script to rebuild.
+challenges/*/tools/python/*
+!challenges/*/tools/python/*.py
+!challenges/*/tools/python/*.md
+
+.chroma/
