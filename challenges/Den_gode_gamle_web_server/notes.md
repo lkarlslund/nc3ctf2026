@@ -4845,3 +4845,145 @@ is a correct superset of that rule.
 Stage 2 additionally needs `raw[8:16]` to be a `0x7f...` pointer with
 `& 0xFFF == 0xdd0` (`libphp_base_from_cookie`, line 333), i.e. the 2nd leaked
 word must point at `libphp.so`'s data page.
+
+## 125. Structural axes, second pass: the leak follows the child, not the config (2026-12-03 15:30Z)
+
+Two new driver knobs, both mirrored into `solver/dgwsleak.go` and verified with
+`cmp` (`MIRROR-OK`):
+
+* `-plainprod` - the producer posts only the session id, the progress name and
+  the big field, with no filler fields.
+* `-expect` - the producer sends `Expect: 100-continue`. Every row first failed
+  with `perr=EOF` because the body was written while the interim reply was
+  still unread. `post()` now reads the `100 Continue` reply before it streams
+  the body, and the mode returns `prod=200 cons=200`.
+
+Remote instance (`...-8c26bda6ba880cb3-ctf.challs.challenges-nc3ctf.dk:1337`),
+all rows with real `prod=200 cons=200`, all `cookie=32 mode=0x0 hits=0`:
+
+| axis | file | outcome |
+| --- | --- | --- |
+| `-ulen` x `-pvlen`, 24 cells 256-8192 x 16-1024 | `tmp/remgrid2.tsv` | flat, except `u=512 p=64` gave `cookie=48` |
+| `-ulen` 131072, 262144, 1048576; `-pvlen` 192, 256 | `tmp/remupB.tsv`, `tmp/remupA.tsv` | flat |
+| `-gn`/`-glen` query fillers | `tmp/remgn.tsv` | flat; 128+ entries fail on the 8190-byte `LimitRequestLine` |
+| `-cn`/`-clen` cookie pairs | `tmp/remcn.tsv` | flat to 64 pairs |
+| `-predup`, `-pgap`, `-delay`, `-warmup`, `-rotate` | `tmp/remtim.tsv`, `tmp/remtim2.tsv` | flat |
+| `-ck` with `-huge` 1, 64, 512 | `tmp/remck.tsv`, `tmp/remid2.tsv` | fresh 32-hex id regardless of file size |
+| `-plainprod` at `-huge` 512, 384, 128, 1 | `tmp/rempp.tsv` | flat |
+| `-expect` | after the fix | `prod=200 cons=200`, `cookie=32` |
+
+A row that finishes in about 1 s with `prod=0 cons=0 perr=EOF` or
+`perr=...broken pipe` is a transport failure, not a rung. Real remote rows cost
+13-101 s. `-timeout` takes a Go duration (`120s`); a bare `120` makes the
+binary print usage instead of running.
+
+Private lab, isolated from the shared one: `tmp/lab2` has its own `php.ini`,
+`cmplive2.conf` and `htdocs`, and listens on **8371**. Its `php.ini` and
+`.htaccess` are now byte-identical to the shared `tmp/lab` copies (`diff` empty,
+`HTSAME`). Start it with:
+
+```
+cd tmp/httpd-lab && rm -f /home/lak/projects/nc3ctf/tmp/lab2/cmplive.pid && \
+  LD_LIBRARY_PATH=$PWD/lib ./bin/httpd -d "$PWD" \
+  -f /home/lak/projects/nc3ctf/tmp/lab2/cmplive2.conf -DFOREGROUND
+```
+
+Two facts came out of that control:
+
+1. The consumer request only survives when `session.upload_progress.min_freq`
+   is set. With an empty `php.ini` every row died `cons=0 cerr=EOF`; with
+   `min_freq = 1000000` copied in it returned `cons=200`.
+2. With identical config files, the shared server had just leaked
+   `cookie=4096 mode=0x7f5e0e600000 hits=99` on the proven shape
+   `-plain -huge 512 -n 841 -ulen 4096`, while both servers then showed
+   `cookie=32`. The shared server had been restarted after the sibling chat
+   edited `tmp/lab/htdocs/.htaccess`. The length therefore depends on the heap
+   state of the Apache child that answers, not on configuration.
+
+`upload_progress.min_freq` itself is a clean negative. Five values, including
+the PHP 8.5 comma-separated offset lists `1000,5000000,50000000` and
+`262144,1048576,8388608,67108864`, were applied per request through `.htaccess`
+`php_value` and all gave `cookie=32` (`tmp/labpar3.tsv`). Transfer knobs are flat
+too: `-pairs` 1/2/4/8 and `-chunk` 512/16384/65536 (`tmp/labpar.tsv`).
+
+`httpd -k graceful` reads `PidFile` relative to `-d` (SERVERROOT), so for this
+config the live pid file is `tmp/httpd-lab/tmp/lab2/cmplive.pid`; the older
+`tmp/lab2/cmplive.pid` holds a stale pid.
+
+Remote observability: `/` and `/index.php` serve the same 3431-byte 1998-style
+page, `/server-status` is 403 although `mod_status` is loaded, and `/uploads/`
+is 404, so uploaded files are not served and `phpinfo` cannot be reached that
+way. Plain `curl` posts carrying `Cookie: PHPSESSID=sandra1234567890abcdef`
+get no `Set-Cookie`, so the remote reuses a header-supplied id, while the
+driver always receives a fresh 32-hex id.
+
+## 126. `session.use_strict_mode` is the switch that produces the long leak (2026-12-03 15:36Z)
+
+Isolating one per-directory setting at a time on the private lab settled the
+worker-state question. The base is the 11-line `.htaccess`, kept as
+`tmp/lab2/htdocs/.htaccess.base`; each probe copies it back and appends one
+`php_value`, so the probes do not stack. Shape: `-plain -huge 512 -n 841 -ulen 4096`
+against port 8371 (`tmp/labini2.tsv`).
+
+| setting | result |
+| --- | --- |
+| base | `cookie=32 mode=0x0 hits=0` |
+| `session.use_strict_mode "0"` | `cookie=4096 mode=0x7fe9f8200000 hits=98 LEAK` |
+| `session.upload_progress.cleanup "Off"` | `cookie=0`, no `Set-Cookie`, `prod=200 cons=200` |
+| `session.upload_progress.name "NC3_SESSION_UPLOAD_PROGRESS_LONG"` | `cookie=0` |
+| `session.sid_length "64"` | `cookie=64 mode=0x0 hits=0 near` |
+| gc 1/1, long progress prefix, `php_binary` handler, sha1 hash, `variables_order "GPCS"`, `idle_timeout 3000` | `cookie=32` |
+
+So the leaked length is not random: with a strict-mode-0 child the freed
+`arData` slot is reused by the block the driver sizes with `-ulen`, and the
+string comes back 4096 bytes with a heap pointer as the mode word. With
+strict mode 1 the slot ends up holding the freshly generated 32-hex id.
+`upload_progress.cleanup=Off` and a long progress name remove the
+`Set-Cookie` altogether, which is a third distinct state.
+
+The remote only ever shows the `cookie=32` state, so the open question is how
+to reach the strict-mode-0 path there. A per-directory override needs a file in
+the document root, and uploaded files are not served: `/a.txt`,
+`/uploads/a.txt`, `/files/a.txt`, `/probe.bin` and `/uploads/` all answer 404
+with the 313-byte error page. The lab document root holds only `index.php` and
+`.htaccess`, so uploads go somewhere outside the served tree.
+
+Also flat this round, all `cookie=32`: per-directory `memory_limit` from 8M to
+2G (`tmp/labmem.tsv`), and the new `-churn` knob, 0 to 100 heap-churn requests
+with 8 to 100 fields of 64 to 65536 bytes (`tmp/labchurn.tsv`).
+
+## 145. Instance sweep results, and the size class of the reused block
+
+All instance probes are single-shot through the 8444 bridge.
+
+* `Accept-Encoding` (`bin/dgwspoc8 -ace`, shape `n 841 -huge-mb 12`): none 3713 B,
+  `identity` 3431 B, `gzip` 1916 B, `gzip;q=0.5,identity;q=0.9` 1916 B, `br` 3713 B.
+  Every one `cookie=32 decoded=32`, so page compression is not the gate.
+* OOM window (`bin/dgwsleak -n 841 -ulen 4096`, one big field): `huge-mb 512` answers
+  200 in 26.7 s; `1024/2048/4096` answer 413 in 0.8-3.2 s, which is the
+  `post_max_size 600M` cap; `8192 … 26624` reset the connection (`perr=EOF`, 6.5-21.7 s,
+  worker restart). The usable field window therefore ends near 600 MiB, and 505…595
+  step 2 was swept at n 841 (`exec_5168`).
+* `-forge-size` 24/32/40/44/48/52/56/64/72/79/88/96 at `-huge-mb 512 -n 841`: all
+  `decoded=32` (`exec_5169`). Followed by 8…48 one by one (`exec_5190`) and 16…56
+  paired with a 32-character session id (`exec_5196`). `-forge-size` below about 11
+  makes the driver panic in `insertAt` (`main.go:645`), which the sweep prints as a
+  false hit line.
+* Repeat of the lab shape `-huge 512 -n 841 -ulen 4096 -foff 0`: 68 rows, all
+  `cookie=32`. The same shape with `-rotate` first (30 rows, `exec_5176`) also stayed
+  flat, although `-rotate` is what makes it leak on the private lab 8371 (11 558 cookie
+  characters, 4096 decoded bytes, 24 pointers in one 2 MiB mode).
+
+**Why the size class is the knob to turn.** The private lab returns
+`cookie=4096 mode=0x7fe9f8200000 hits=98` on this shape with `session.use_strict_mode 0`
+and the ordinary 32-character hexadecimal id with strict mode 1 (section 126). With strict
+mode off, the string that request B must reclaim is the one that held the submitted
+session id, so its malloc size class is set by the id length we post. With strict mode on,
+PHP generates a fresh 32-character id instead, and the freed block is a 32-character
+`zend_string`: 24 bytes of header, 32 bytes of text and the NUL fit in the 0x48 chunk, so
+a reclaiming field value has to be at most about 31 bytes. The PoC default of 79 bytes
+lands in a larger class and can therefore never be the block that is reused. That is what
+the 8…48 and 16…56 sweeps test at the 512 MiB OOM point where the reply is 200.
+
+Untouched knobs: `-progval`/`-aprogval` (B can now carry the progress flag without taking
+a chunk for a file part) and `-stage 2` field shapes.
