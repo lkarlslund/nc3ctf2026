@@ -4368,3 +4368,46 @@ flight, `-stage1-n` 1000..1500 step 10 (which also shows the instance accepts
 far more than 1000 input variables), `-gcount` 1..12 with 48-byte GET values,
 `-ncookies` 1..8 with 10/40/48-byte cookie values, `-huge-mb` 40..192, and a
 dense 820..960 run with `-bcount 3` so each A state is sampled by three B's.
+
+## 136. Sensitivity map: which request knobs actually gate the leak
+
+Measured on the container with the corrected driver, one knob at a time at
+`-huge-mb 12 -stage1-n 841` unless stated. `flat` means the plain 32-character
+id; `no session` means `cookie=0`.
+
+| knob | leaks | flat |
+| --- | --- | --- |
+| `-stage1-n` | 841, 851, ..., 991 (contiguous) | 820, 830; 1001 and above give no session (`bytes=4128`, then 4322) |
+| `-huge-mb` at `memory_limit = 8M` | 4, 8, 12, 16, 20, 24 | - |
+| `-huge-mb` at `memory_limit = 256M` | 12 | 64, 130, 200, 260 |
+| `-forge-off` | 0x10 | 0x00, 0x04, 0x08, 0x18, 0x20 |
+| `-forge-size` | 39, 47, 63, 79, 95 | 31, 111 |
+| `-flen` (B filler value length) | 40, 48 | - |
+| `-afields` (A's `pNNNN` count) | 999 through at least 1015 | 985..998, 900 |
+| `-afile` (A's uploaded part) | 1, 8, 64, 256, 1024, 4096 | - |
+| `-aval` (A's field value length) | 1, 2, 4 | 8, 16, 32, 48, 64, 96 |
+| `-forgepos` | last (default) | 100, 400 |
+| `session.auto_start` x `session.use_strict_mode` | all four combinations | - |
+
+So the leak tolerates `auto_start`, strict mode, the uploaded part size and a
+hundred filler counts, but has hard gates elsewhere: A needs roughly a thousand
+one-byte fields, the forged part has to sit last, its length field has to be at
+`+0x10` with a value between 39 and 95, and B needs 841 to about 995 fillers.
+
+Raising `max_input_vars` to 2000 in `docker/php.ini` moved the `-afields` gate:
+only 999 leaked and 1500, 1999, 2000, 2001 and 2500 were flat, so the gate is
+an absolute field count near 1000 rather than "fill the input table". `memory_limit`
+interacts too: at 256M only `-huge-mb 12` leaked.
+
+Driver additions this stretch: `-flen`, `-afields`, `-aval`, `-afile`,
+`-forgepos`, and multi-B keep-alive, where `-ka -bcount N` sends A then N B
+requests on one pinned connection and reports which B leaked.
+
+Instance sweeps with all of the above, every one `bytes=3713 cookie=32`:
+`-huge-mb` 2..1024; `-stage1-n` 780..1500 with 820..995 dense; `-forge-size`
+24..120 step 4; `-flen` 16..96 step 4; `-forgepos` 0..840 at 19 positions;
+`-afields` 850..1150 step 10 and 1200..20000; `-aval` 1..128; `-gcount` 1..12
+with `-glen 48`; `-ncookies` 1..8 with `-cookielen` 10, 40, 48; `-ka -bcount 3`
+dense over 820..920; `-bcount 8` over four sizes times four filler counts; a
+6x4 grid of `-flen` against `-forge-size`; and 100+ randomized combinations of
+all of it. Nothing has produced a cookie longer than 32 characters.
