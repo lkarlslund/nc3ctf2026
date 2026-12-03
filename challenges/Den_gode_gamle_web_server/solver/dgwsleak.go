@@ -153,16 +153,25 @@ func warmupParts() []part {
 }
 
 func producerParts(hugeMB int) []part {
-	parts := make([]part, 0, 1005)
-	for i := 0; i < 1001; i++ {
+	parts := make([]part, 0, prodFields+5)
+	for i := 0; i < prodFields; i++ {
 		parts = append(parts, part{name: fmt.Sprintf("p%04d", i), data: []byte("x")})
 	}
 	parts = append(parts,
 		part{name: sessionName, data: []byte{0}},
 		part{name: progressName, data: pvBytes()},
-		part{name: "f", filename: fileName, data: fileBytes()},
-		part{name: "big", data: bytesN(hugeMB*1024*1024, 'B')},
 	)
+	// Each file part costs PHP a multipart_buffer read buffer plus an
+	// rfc1867 temp file, so the count is an allocation axis of its own
+	// between the producer's free and the consumer's re-read.
+	for i := 0; i < fileParts; i++ {
+		name := "f"
+		if i > 0 {
+			name = fmt.Sprintf("f%d", i)
+		}
+		parts = append(parts, part{name: name, filename: fileName, data: fileBytes()})
+	}
+	parts = append(parts, part{name: "big", data: bytesN(hugeMB*1024*1024, 'B')})
 	return parts
 }
 
@@ -231,6 +240,15 @@ var foff int = 0
 // the part's length is another allocation competing for the freed arData slot.
 var fileSize = 64
 var fileName = "a.txt"
+
+// fileParts is how many file parts the producer posts. More parts mean more
+// temp files and more multipart buffers alive at the fatal point.
+var fileParts = 1
+
+// prodFields is how many filler fields the producer posts. Crossing
+// max_input_vars makes PHP warn at request startup, which is the
+// INI-diagnostics consumer reading the stale pointer.
+var prodFields = 1001
 
 // fileContent, when set, replaces the filler bytes of the $_FILES part. It is
 // how an .htaccess upload actually carries php_value directives: without it the
@@ -477,6 +495,8 @@ func main() {
 	foffFlag := flag.Int("foff", 0, "shift the forged zend_string header by this many bytes")
 	fsize := flag.Int("fsize", 64, "uploaded file part length in bytes")
 	fname := flag.String("fname", "a.txt", "uploaded file part filename")
+	fparts := flag.Int("fparts", 1, "number of file parts the producer posts")
+	pn := flag.Int("pn", 1001, "producer filler field count; crossing max_input_vars triggers the startup warning")
 	ffile := flag.String("ffile", "", "read the uploaded file part bytes from this local file")
 	gn := flag.Int("gn", 0, "query-string parameter count; allocates $_GET entries")
 	glen := flag.Int("glen", 8, "query-string parameter value length")
@@ -494,6 +514,8 @@ func main() {
 	pvLen = *pvlen
 	fileSize = *fsize
 	fileName = *fname
+	fileParts = max(1, *fparts)
+	prodFields = max(1, *pn)
 	if *ffile != "" {
 		b, err := os.ReadFile(*ffile)
 		if err != nil {

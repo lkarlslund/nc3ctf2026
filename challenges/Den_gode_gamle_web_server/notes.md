@@ -3678,3 +3678,64 @@ Remote this round, all `cookie=32 mode=0x0 hits=0` with real responses (`prod=20
 `Set-Cookie` at all for a plain GET, so the session is created by the upload-progress path.
 Supplying `Cookie: PHPSESSID=attacksessionid0001` still yields a fresh 32 hex id, so the
 remote accepts neither our POST id nor our header id.
+
+## 125. The remote's two PHP ceilings, measured (2026-12-03, 10:15-10:20Z)
+
+Five remote rows at a time, one variable each, bodies captured with `-body` so the PHP
+markup itself could be read. Two ceilings fall out, and both explain a whole class of
+flat results.
+
+**Body ceiling: Apache `LimitRequestBody` is exactly 1 GiB.** `-huge` 1018, 1020, 1022,
+1023 (MiB) all return `prod=200` with the ordinary 3666-byte page. 1024, 1032, 1040, 1048
+and 1055 return `prod=413` with the 631-byte Apache page and a `broken pipe` from the
+driver. So the request body limit is 1073741824 bytes and the seam is at 1023/1024 MiB.
+
+**`memory_limit` sits above that ceiling.** Every accepted size, from 512 MiB up to 1023
+MiB, prints the plain page with no `Fatal error`. The lab's producer body carries three
+blocks the remote never shows:
+
+```
+Warning: PHP Request Startup: Input variables exceeded 1000. ... in Unknown on line 0
+Warning: PHP Request Startup: Session cookie ... cannot be sent after headers have already been sent ...
+Fatal error: Allowed memory size of 536870912 bytes exhausted (tried to allocate 400556632 bytes) in Unknown on line 0
+```
+
+The fatal is what leaves the stale global behind in the lab, so the remote's producer is
+not currently fataling at all: `memory_limit` must be larger than the 1 GiB the body can
+reach. A bigger `-huge` alone can therefore never produce it, which is why `-huge`
+sweeps are flat regardless of `-n`.
+
+**`max_input_vars` is above 10001.** Producer bodies at `-pn` 1100, 2001, 4001, 6001 and
+10001 are byte-identical 3666-byte pages with no `Warning` block, so 10001 query fields
+still does not cross the remote's `max_input_vars`. The lab prints the warning because the
+image sets 1000.
+
+**New driver knobs.** `-fparts` splits one `f` file part into *k* parts, and `-pn` sets the
+query-parameter count (previously fixed at 1001). Lab behaviour, both real levers: `-fparts`
+1-12 all leak, `-pn` 1001 and 1500 leak while 2001, 4001 and 8001 are flat.
+
+**Remote grids this round, all `cookie=32 mode=0x0 hits=0` with `prod=200 cons=200`:**
+
+* `-fparts` 1, 2, 4, 8 crossed with `-huge` 1018, 1020, 1022, 1023: 16/16 flat, 45-124 s
+* `-pn` 1100, 2001, 4001, 6001, 10001 at `-huge` 512 `-n` 841
+* `-pn` 900, 1001, 1100, 1200, 1500, 2001, 3001, 5001
+* `-ulen` 4096, 16384, 65536, 262144, 524288
+* dense `-n` 800-1600 step 4 (158 rows)
+* write pacing `-chunk` 1 MiB with `-delay` 60/70/85 ms and 512 KiB with 40/55 ms, so 30 s
+  to 45 s of body time against the execution-time limit
+
+**Uploads do not persist on the remote.** `zz.php`, `zz.txt` and `marker42.txt` all return
+404 when fetched back on the *same* TLS connection that uploaded them, so this is not the
+keep-alive artefact behind section 120's rotating ids. `/.htaccess` returns a consistent
+403 with 381 bytes, so the image ships an `.htaccess` - the ini file being inert is
+therefore expected, and section 56's conclusion stands.
+
+**Server-status is restricted, not absent.** `/server-status` gives 403 (379 bytes) and
+`?auto` 403 (366 bytes) from any source, while `/server-info` gives 404. `X-Forwarded-For`,
+`X-Real-IP`, `Client-IP` and `X-Cluster-Client-IP` set to 127.0.0.1 do not unlock it, so the
+MPM stays unknown.
+
+**What follows.** With `memory_limit` above 1 GiB and the body capped at 1 GiB, the fatal
+needs a second allocation on top of the body rather than a bigger field: the file parts,
+the upload-name set, or the query set must carry the difference. That is the axis to tune
+at a single `-huge` (1023) instead of widening `-huge` grids again.
