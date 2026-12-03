@@ -1,0 +1,6 @@
+s2n=983 s2t=406 s2v=16	attempt 3 ka/b1: HTTP/1.1 200 OK bytes=3749 cookie=32 decoded=32 ptrs=0 attempt 4 ka/b1: HTTP/1.1 200 OK bytes=3749 cookie=32 decoded=32 ptrs=0 
+s2n=983 s2t=406 s2v=8	attempt 3 ka/b1: HTTP/1.1 200 OK bytes=3749 cookie=32 decoded=32 ptrs=0 attempt 4 ka/b1: HTTP/1.1 200 OK bytes=3749 cookie=32 decoded=32 ptrs=0 
+s2n=983 s2t=406 s2v=32	attempt 3 ka/b1: HTTP/1.1 200 OK bytes=3749 cookie=32 decoded=32 ptrs=0 attempt 4 ka/b1: HTTP/1.1 200 OK bytes=3749 cookie=32 decoded=32 ptrs=0 
+s2n=500 s2t=200 s2v=16	attempt 3 ka/b1: HTTP/1.1 200 OK bytes=3749 cookie=32 decoded=32 ptrs=0 attempt 4 ka/b1: HTTP/1.1 200 OK bytes=3749 cookie=32 decoded=32 ptrs=0 
+s2n=1500 s2t=700 s2v=16	attempt 3 ka/b1: HTTP/1.1 200 OK bytes=3749 cookie=32 decoded=32 ptrs=0 attempt 4 ka/b1: HTTP/1.1 200 OK bytes=3749 cookie=32 decoded=32 ptrs=0 
+ST2-done

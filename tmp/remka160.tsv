@@ -1,0 +1,16 @@
+-ka	attempt 5 ka/b1: HTTP/1.1 200 OK bytes=3749 cookie=32 decoded=32 ptrs=0 attempt 6 ka/b1: HTTP/1.1 200 OK bytes=3749 cookie=32 decoded=32 ptrs=0 
+-ka -huge-mb 1	attempt 5 ka/b1: HTTP/1.1 200 OK bytes=3749 cookie=32 decoded=32 ptrs=0 attempt 6 ka/b1: HTTP/1.1 200 OK bytes=3749 cookie=32 decoded=32 ptrs=0 
+-ka -huge-mb 2	attempt 5 ka/b1: HTTP/1.1 200 OK bytes=3749 cookie=32 decoded=32 ptrs=0 attempt 6 ka/b1: HTTP/1.1 200 OK bytes=3749 cookie=32 decoded=32 ptrs=0 
+-ka -acount 2	attempt 5 ka/b1: HTTP/1.1 200 OK bytes=3749 cookie=32 decoded=32 ptrs=0 attempt 6 ka/b1: HTTP/1.1 200 OK bytes=3749 cookie=32 decoded=32 ptrs=0 
+-ka -acount 3	attempt 5 ka/b1: HTTP/1.1 200 OK bytes=3749 cookie=32 decoded=32 ptrs=0 attempt 6 ka/b1: HTTP/1.1 200 OK bytes=3749 cookie=32 decoded=32 ptrs=0 
+-ka -ba	attempt 5 ka/b1: HTTP/1.1 200 OK bytes=3749 cookie=32 decoded=32 ptrs=0 attempt 6 ka/b1: HTTP/1.1 200 OK bytes=3749 cookie=32 decoded=32 ptrs=0 
+-ka -forgename	attempt 5 ka/b1: HTTP/1.1 200 OK bytes=3749 cookie=32 decoded=32 ptrs=0 attempt 6 ka/b1: HTTP/1.1 200 OK bytes=3749 cookie=32 decoded=32 ptrs=0 
+-ka -forgepos 400	attempt 5 ka/b1: HTTP/1.1 200 OK bytes=3749 cookie=32 decoded=32 ptrs=0 attempt 6 ka/b1: HTTP/1.1 200 OK bytes=3749 cookie=32 decoded=32 ptrs=0 
+-ka -forgepos 700	attempt 5 ka/b1: HTTP/1.1 200 OK bytes=3749 cookie=32 decoded=32 ptrs=0 attempt 6 ka/b1: HTTP/1.1 200 OK bytes=3749 cookie=32 decoded=32 ptrs=0 
+-ka -forgepos 840	attempt 5 ka/b1: HTTP/1.1 200 OK bytes=3749 cookie=32 decoded=32 ptrs=0 attempt 6 ka/b1: HTTP/1.1 200 OK bytes=3749 cookie=32 decoded=32 ptrs=0 
+-ka -progpos 400	attempt 5 ka/b1: HTTP/1.1 200 OK bytes=3749 cookie=32 decoded=32 ptrs=0 attempt 6 ka/b1: HTTP/1.1 200 OK bytes=3749 cookie=32 decoded=32 ptrs=0 
+-ka -sidpos 400	attempt 5 ka/b1: HTTP/1.1 200 OK bytes=3749 cookie=32 decoded=32 ptrs=0 attempt 6 ka/b1: HTTP/1.1 200 OK bytes=3749 cookie=32 decoded=32 ptrs=0 
+-ka -namepad 8	attempt 5 ka/b1: HTTP/1.1 200 OK bytes=3749 cookie=32 decoded=32 ptrs=0 attempt 6 ka/b1: HTTP/1.1 200 OK bytes=3749 cookie=32 decoded=32 ptrs=0 
+-ka -aval 3000	attempt 5 ka/b1: HTTP/1.1 200 OK bytes=3749 cookie=32 decoded=32 ptrs=0 attempt 6 ka/b1: HTTP/1.1 200 OK bytes=3749 cookie=32 decoded=32 ptrs=0 
+-ka -afields 2001	attempt 5 ka/b1: HTTP/1.1 200 OK bytes=3749 cookie=32 decoded=32 ptrs=0 attempt 6 ka/b1: HTTP/1.1 200 OK bytes=3749 cookie=32 decoded=32 ptrs=0 
+REMKA-done
