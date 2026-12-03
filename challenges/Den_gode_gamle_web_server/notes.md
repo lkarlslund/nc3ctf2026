@@ -4987,3 +4987,83 @@ the 8…48 and 16…56 sweeps test at the 512 MiB OOM point where the reply is 2
 
 Untouched knobs: `-progval`/`-aprogval` (B can now carry the progress flag without taking
 a chunk for a file part) and `-stage 2` field shapes.
+
+## 127. Progress-field position knob, strict-mode reliability, and the remote libphp.so
+
+New driver knob, mirrored byte-identically (`MIRROR-OK`):
+
+* `-ppos N` puts the session-id and upload-progress pair after `N` of the 1001
+  single-byte filler fields instead of after all of them. Default 1001 keeps the
+  old order. The idea is that the freed progress entry then sits at another point
+  in the producer allocation sequence relative to the `arData` chunk.
+  Lab rows at `-ppos 0 1 64 500 1001` are flat in both ini states.
+
+Remote, shape `-plain -huge 512 -n 841 -ulen 4096`, all rows `cookie=32 mode=0x0
+hits=0` with real `prod=200 cons=200`: `-ppos 0 64 250 750`, `-ulen 1024 4096 8192`,
+`-ck` 200 chars and 32 hex, `-sid` 98 plus `-ck` 98, `-plainprod`, `-expect`.
+
+Private lab (`tmp/lab2`, port 8371) under `php_value session.use_strict_mode "0"`
+on top of the 11-line base `.htaccess`, shape `-plain -huge 512 -n 841 -ulen 4096`:
+
+| row | result |
+| --- | --- |
+| 1, 2, 4, 5, 6, 8, 10 | `cookie=4096 mode=0x7f1677c00000 hits=98 LEAK` |
+| 3, 7, 9 | `prod=200 cons=0 perr/cerr=EOF` |
+
+Seven of ten rows leak and every leaking row reports the same base, so the strict-0
+state is a reliable stage-1 generator, not a lucky one-shot. The consumer EOF rows are
+the pair losing the worker between the two requests.
+
+Upload size is not a lever either. At `-ulen 4096` the same shape leaks at
+`-huge 32 64 128 192 256 384 512`, always `cookie=4096 mode=0x7f1677c00000 hits=98`,
+with 0.3 s per row at 32 MiB against 0.7 s at 512 MiB. Cheap remote rows are therefore
+possible: `-huge 32` costs about a tenth of the transfer.
+
+Two config notes for the private lab. Each probe line in `htdocs/.htaccess` needs the
+`php_value` prefix, and the base must be restored from `.htaccess.base` before
+appending, otherwise a bare `session.use_strict_mode "0"` line gives
+`Invalid command ... perhaps misspelled` in `cmplive-error.log` and every row comes
+back `cookie=0` with EOF.
+
+The instance serves the module the way `challenge.json` says: `GET /libphp.so` over
+direct TLS returns 200 with 25712880 bytes, byte-identical to
+`challenges/Den_gode_gamle_web_server/work/libphp.so`, so stage 2 can use the local
+copy for gadget offsets without another fetch.
+
+Remote rows go through either the shared bridge `127.0.0.1:8444` or a private one on
+`8446`. While several sweeps run at once, rows intermittently fail at 0.2 to 0.8 s with
+`perr=write tcp ...: broken pipe` for both requests while a plain `curl` GET on the same
+bridge still answers 200 in 0.17 s. The failures are worker churn on the instance, not
+the shape: `-keepalive false`, `-pairs 1`, `-plainprod` and `-ulen 1024` all fail and
+recover the same way. The useful pattern is a retry loop that drops the broken-pipe
+rows, in `tmp/remloop.tsv`.
+
+## 146. Cheap positive control, gz sweep, and the size-class sweeps all flat
+
+The private lab (port 8371, `.htaccess` = instance ini plus `session.use_strict_mode "0"`) is now a
+cheap positive control: `-plain -huge 32 -n 841 -ulen 4096 -foff 0 -fsize <8..128>` leaks in 0.2-0.3 s
+per row with `cookie=4096 decoded mode=0x7f1677c00000 hits=98 LEAK`. Leak width follows `-ulen`, and the
+upload size is not a lever: 32 MiB works as well as 512 MiB. Some field sizes lose the consumer
+(`cons=0 cerr=EOF`) instead of leaking: 16, 27, 32, 64, 88, 128 in that run.
+
+The instance stays flat for everything tried in this stretch (`cookie=32 decoded=32 mode=0x0 hits=0`):
+
+- `-ulen` x `-foff` grid at `-huge 32`: widths 1024..65536 x offsets 0/8/16.
+- `-fsize` 8..79 at `-huge 512` (`-plain -ulen 4096 -foff 0`).
+- `-forge-size` 8..48 dense, 8..23 with `-forge-off` 0x00/0x08, 16..56 paired with a 32-char session id,
+  and `-fsize` 8..79 via the other harness.
+- Producer field counts 501..8001 with the whole body gzipped and `Content-Encoding: gzip` (`-gz`).
+- 32-character session ids (`-sid`/`-asid`) with matching forged blocks: three ids x three repeats.
+- Churn and progress-pair shapes: `-churn 4/20/60`, `-pairs 2/3`, `-predup 2/6`.
+
+The `Accept-Encoding` experiment is done: none 3713 B, `identity` 3431, `gzip` 1916,
+`gzip;q=0.5,identity;q=0.9` 1916, `br` 3713 - the response size only changes the printed body, every row
+still returns a 32-char cookie.
+
+`-forge-size 27` produced one `cookie=2304 decoded=1973` row, but six repeats of that exact tuple all
+returned `cookie=32`, so it is not reproducible and is treated as noise for now.
+
+Harness note: `-forge-size` below about `forge-off + 8` makes the builder panic in `buildB`, and those
+rows look like a hit to the sweep filter; use `-forge-off 0x00` or `0x08` when sweeping small headers.
+Rows that finish in 0.2-1 s with `prod=0 cons=0 perr=EOF` or broken pipe are transport failures on the
+TLS bridge, not rungs; real remote rows cost 8-101 s.

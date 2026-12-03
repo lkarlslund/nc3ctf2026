@@ -488,6 +488,21 @@ func cookieValue(raw []byte) []byte {
 	return v
 }
 
+// cookieName returns the cookie name the server answered with, which tells
+// whether the session name matches the one the driver sends.
+func cookieName(raw []byte) string {
+	s := string(raw)
+	i := strings.Index(s, "Set-Cookie: ")
+	if i < 0 {
+		return ""
+	}
+	rest := s[i+len("Set-Cookie: "):]
+	if eq := strings.Index(rest, "="); eq >= 0 && strings.Index(rest[:eq], "\r\n") < 0 {
+		return rest[:eq]
+	}
+	return ""
+}
+
 func urlUnescape(s string) ([]byte, error) {
 	out := make([]byte, 0, len(s))
 	for i := 0; i < len(s); i++ {
@@ -711,7 +726,7 @@ func main() {
 			if n > 64 {
 				n = 64
 			}
-			fmt.Printf("cookie_prefix=%q\n", ck[:n])
+			fmt.Printf("cookie_prefix=%q pcname=%q ccname=%q\n", ck[:n], cookieName(praw), cookieName(craw))
 		}
 		tag := "short"
 		if len(ck) >= 1000 && hits >= 8 {
