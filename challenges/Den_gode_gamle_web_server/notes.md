@@ -6224,3 +6224,97 @@ request shape: lab3 (own httpd plus own PHP 8.4.26 build) yields `cookie=4096`, 
 That means stages 2 and 3 should be unblocked by injecting a known chunk rather than waiting
 for a fresh leak, which is the `--cookie-file` bypass in `exploit.py` (load raw bytes into
 `chunk` before the stage-1 loop at ~line 663 of `main()`).
+
+## 161. Heap geometry per httpd run, and the two separate ini string fields (2026-12-03 17:50Z)
+
+Four facts that decide how stage 2 is aimed, all measured in lab2 (`tmp/lab2/cmplive2.conf`,
+`Listen 8371`, DocumentRoot `tmp/lab2/htdocs`, TLS front `socat` 8447 -> 8371).
+
+**1. Children of one parent share both the `libphp.so` mapping and the `[heap]`.** `fork()` copies
+the brk heap and the mappings, so one probe per httpd run gives `base` and `heap` for every child
+of that run. Probe once, then loop rounds. The `libphp.so` base moves per httpd run: observed
+`7f9bd3e00000`, `7f84d4a00000`, `7fbc34800000`. A chain built against a stale base "does nothing",
+which is why several earlier hunt rounds looked inert.
+
+**2. The ini value texts sit in `[heap+0x84000, heap+0x90000)` at non-uniform offsets.** Offsets
+are identical across children of one boot, so they are deterministic, but the spacing is not a
+constant stride: the `-stride` model only fits adjacent pairs. Measured (relative to `[heap] lo`):
+
+| Knob | ini entry | offset |
+| --- | --- | --- |
+| 0 | `session.name` | `+0x85c40` |
+| 1 | `session.save_path` | `+0x84e00` |
+| 2 | `session.serialize_handler` | `+0x860b8` |
+| 9 | `default_charset` | `+0x86d58` |
+| 8 | `include_path` | `+0x87318` |
+| 15 | `gc_maxlifetime` | `+0x8afe0` |
+| 20 | `session.use_only_cookies` | `+0x86658` |
+| 24 | `max_execution_time` | `+0x873a8` |
+| 25 | `html_errors` | `+0x84258` |
+
+Duplicate copies of the same texts also appear at `heap+0x30b000..0x313000`, so needle hits must be
+filtered to the cluster window above or the table silently aims at the copy.
+
+**3. The `read()` buffer and the printed string are separate `zend_ini_entry` fields.** `-buf` is
+the destination the chain's `read(fd 3, buf, n)` fills; `-value-ptr`, stored at entry offset
+`-value-ptr-off` (default `0x28`), is the pointer PHP prints as
+`Content-Type: text/html; charset=<value>`. Aiming both at one heap address therefore makes the
+response header carry the flag bytes directly. That removes the cross-child mismatch where the
+oracle read the buffer in a different child from the one that had run `read()`.
+
+**4. Placement needs the 24/24 pair.** With `-entry-shift 28` but the default `-voff`/`-text-off`,
+all 26 values came back as their padded `.htaccess` defaults (`JJJJJJJJ0123456789ABCDEF` then fill)
+in both the header and `tmp/lab2/cmplive-error.log`: `place()` had missed every knob, so
+`writeSpan` wrote only the fill. `-voff 24 -text-off 24` is the pair the known-good hit build uses.
+
+**Oracle stickiness.** `heap.php` answers the *first* request on a child; a corrupted ini value
+kills that child and the parent reforks. Every heap or header query therefore needs a retry loop.
+`ss -ltnp` does not reveal pids in the sandbox, so freeing a port means terminating the *tracked
+exec session* that owns the httpd, not killing a pid.
+
+**Runners.** `tmp/lab/hunt11.sh <rounds> [buf-hex] [len-dec]` owns one Apache and dumps `-buf`
+through `heap.php?w=<off>:<len>` in the same child. `tmp/lab/hunt12.sh` restarts Apache per round
+and probes with a clean `.htaccess` first, because a corrupted value in the parent's persistent ini
+table makes every later child die before answering the probe.
+
+## 162. Remote: every request-shape axis is flat at `cookie=32` (2026-12-03 17:58Z)
+
+Renewed the lease at 17:51Z (`expires_at 2026-12-03T18:29:57Z`, same flight name, so the same
+hostname and the same warm prefork children), and ran nine tables against
+`127.0.0.1:8444` (socat `OPENSSL:` bridge, `exec_5278`).
+
+**Every axis flat.** `tmp/remct.tsv` `-huge` 1…128, `tmp/remhunt.tsv` hunt pairs, `tmp/remrot.tsv`
+`-huge` × `-rotsize` {200,2000,20000}, `tmp/remu4k.tsv` `-ulen 4096` with `-pairs 12`,
+`tmp/remst2.tsv` stage-2 shapes `(983,406,16)` `(983,406,8)` `(983,406,32)` `(500,200,16)`
+`(1500,700,16)`, `tmp/remka160.tsv` the `-ka` same-child A/B (15 variants × 6 pairs ≈ 90 attempts:
+`-huge-mb`, `-acount`, `-ba`, `-forgename`, `-forgepos`, `-progpos`, `-sidpos`, `-namepad`,
+`-aval`, `-afields`), `tmp/remforge.tsv` forge geometry `-foff` {0x8,0x10,0x18,0x20} × `-fsize`
+{48,79,120,200} × `-fparts` {1,2}, `tmp/remct2.tsv` the new content-type channel `-huge` 1…64.
+All `prod=200 cons=200 cookie=32`, `bytes=3713` producer / `3749` consumer, `decoded=32`,
+`ptrs=0`, `lhits=0`, and `tmp/pn/hits/` is still empty.
+
+**Two structural facts from that set.** A long submitted `PHPSESSID` (4096 A's) still yields a
+32-character cookie, so the long cookie really needs the corrupted `zend_string` length rather
+than a long submitted id. And `ct=` plus `pct=` are plain `text/html; charset=UTF-8` (39-char
+header line) at every `-huge`, so the junk `charset=` of §158 is the container's groomed
+`.htaccess.chain.keep`, not instance behaviour: the instance's own ini values are clean, and the
+`-ctdump` channel of `bin/dgwsleak3` only pays off once an `[heap]` ini entry is corrupted on the
+target.
+
+**The instance's front page is 3431 B of static markup** (`tmp/inst-index.php`) with no PHP
+upload or session code in it, so all four PoC paths exist in the image but only `/` and
+`/index.php` are routed; `/live.php /upload.php /heap.php /flag.php /shell.php /admin.php
+/info.php /test.php /old.php /god.php /nl.php /da.php /guestbook.php /gsta.php /counter.php
+/phpinfo.php /file.php /src.php` are 404.
+
+**Leading hypothesis for next session.** `dgwspoc10 -stage 1 -retries 3` hits the same three
+servers differently: instance 200/3713/32, PoC container 200/0/0 (EOF), my replica 500/841/0,
+while `exploit.py` gives 200/841/4096 on the replica. The Go driver's request shape is therefore
+not equivalent to `exploit.py`'s. Diff `tmp/gopoc.A` (12655437 B) and `tmp/gopoc.B` (93685 B)
+against the PoC's bodies before sweeping more knobs. Untested remotely: `-pgap`/`-predup`,
+`-chunk`/`-pvlen`.
+
+**Remote `exploit.py` with the cookie bypass** (see §160) reaches stage 2 and misses:
+`stage 1: reusing cookie tmp/labck-0-4096.bin (4096 bytes, base 0x7f1677c00000)` then
+`stage 2: libphp leak (attempt 1/3)` → `[-] libphp leak missed`. Both stages need a fresh long
+cookie from the target.
