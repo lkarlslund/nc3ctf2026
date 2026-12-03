@@ -3739,3 +3739,38 @@ MPM stays unknown.
 needs a second allocation on top of the body rather than a bigger field: the file parts,
 the upload-name set, or the query set must carry the difference. That is the axis to tune
 at a single `-huge` (1023) instead of widening `-huge` grids again.
+
+## 126. Gzip takes the producer past the body cap, and pacing is neutral (2026-12-03, 10:34-10:40Z)
+
+**Write pacing needs 1 MiB write records, not 4 KiB.** At `-huge 512 -n 841 -ulen 4096`
+with `-chunk 1048576`, every delay from 0 to 25 ms leaks with `cookie=4096 hits=98`, and the
+row cost scales exactly as `512 × delay`. Section 120's "any non-zero delay gives `cookie=0`"
+therefore belongs to `-chunk 4096`: over TLS the record size, not the pause, is what changes
+the outcome. Remote pacing at the same settings is flat (`-chunk` 1 MiB with 60, 70, 85, 120,
+150 and 200 ms, and 512 KiB with 40, 55, 90 and 120 ms), 78-204 s per row.
+
+**`-fill` does not close the gap to `memory_limit`.** `-huge` 1018, 1020 and 1022 crossed with
+`-fill` 1024, 2048 and 4096 at `-n 841`: nine rows, all `cookie=32` with the plain 3666-byte
+producer body, 174-185 s each.
+
+**New driver flag `-gz`, and what it revealed.** The producer body can now be sent with
+`Content-Encoding: gzip`, and `-gzcons` does the same for the consumer. The huge field is
+streamed through the compressor in 1 MiB pieces, so a 4 GiB field costs one buffer instead of
+4 GiB of heap. Three facts came out of it:
+
+* **Apache counts the compressed bytes.** `-huge` 1280, 1536, 1792, 2048, 2560, 3072, 3584,
+  4096 and 4352 MiB, which all 413 when uncompressed, return `prod=200` with the ordinary
+  3666-byte page. The 1 GiB `LimitRequestBody` is a limit on the wire body, not on the field.
+* **The server inflates the producer body.** With `-gz` on the producer and a plain consumer,
+  both lab and remote return a fresh 32-hex-digit session id rather than no `Set-Cookie`, and
+  the lab's `cookie=0` for an unknown progress-field name is the contrast that makes that
+  reading safe. So `mod_deflate`'s input filter is in play.
+* **The gzip producer sits on its own rung.** In the lab `-gz` with `-huge` from 1 to 4608 MiB
+  at `-n 841 -ulen 4096`, and a 14 × 6 `-huge` × `-n` grid, give `cookie=32` everywhere: the
+  uncompressed ladder (384 and 512 leak) does not transfer. Rows are 0.3 s in the lab and 1-3
+  s remotely, so this shape is cheap enough to search in two dimensions, which is what the
+  `-ulen` × `-n` grid at `-huge 512 -gz` is for.
+
+**Still open.** Whether the remote ever fatals at all, since `display_errors` may be off and
+the plain page then says nothing about the bailout. The MPM, which `/server-status` would
+answer, is still hidden behind a 403 that no client-IP header changes.
