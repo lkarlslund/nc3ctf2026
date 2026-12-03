@@ -5424,3 +5424,85 @@ contains a byte outside `[0-9a-f]`.
 
 Runs: `tmp/instrand.tsv` (400 rows, seed 1, before the re-dial fix), `tmp/instrand2.tsv`
 (250 rows, seed 7, with re-dial and the Cookie-id axis).
+
+## 150. Instance knob grid is flat at 32; the lab switch is the serialize handler
+
+Renewed the lease twice during this stretch; the final `create` gave
+`expires_at 2026-12-03T17:37:41Z` with the same hostname, so the two TLS bridges
+(`127.0.0.1:8444` mine, `127.0.0.1:8446` the sibling's) stayed valid across the resets.
+
+### Instance rows: every knob tuple printed 32
+
+| sweep | file | shape | result |
+|---|---|---|---|
+| producer duplication | `tmp/remdup.tsv` | `-predup` {1,2,3,5} x `-huge` {8,32,64}, 12 rows | all `cookie=32` |
+| small-class drain | `tmp/remdrain.tsv` | `-ulen` {24,32,40} x `-n` {4096,8192,16384,32768}, 12 rows | all `cookie=32` |
+| cold worker | `tmp/remcold.tsv` | pod reset per row, `-ulen` {31,32,33,34,36,40} x `-n` {2048,8192}, 12 rows | all `cookie=32`, `prod=200 cons=200` |
+| body size / memory | `tmp/remmem.tsv` | `-ulen` {4096,8192} x `-n` {4096..32768} = 16 MiB to 256 MiB body, 10 rows | all `cookie=32` |
+| lab recipe verbatim | inline | `-huge 64 -ulen 4096 -n 1489 -fsize 64 -foff 0 -rotate 0 -warmup 4 -pairs 4` | `prod=200 cons=200 cookie=32` |
+| cold 4k class | `tmp/remcold4k.tsv` | pod reset per row, `-ulen 4096` x `-huge` {16,64,128} x `-n` {841,1489} | in flight, first rows `cookie=32` |
+| randomised layout | `tmp/instrand2.tsv` | `-rand 250 -seed 7`, 191 rows logged | 118 x `cookie=32`, 73 x `cookie=0`, nothing else |
+
+That is more than 75 distinct knob tuples against the live instance, and the only
+printed lengths are 32 and 0 (0 meaning the row died before a response). Draining the
+id field's size class, extra producer passes, body size up to 256 MiB and a cold worker
+all leave the printed length at 32.
+
+### Local: the switch is an ini value, and `session.serialize_handler` decides serving
+
+Built `tmp/lab3/` as an independent copy of the leaking lab: `php.ini`, `htdocs/index.php`
+and `htdocs/.htaccess` copied from `tmp/lab2/`, and `httpd.conf` = `cmplive2.conf` with
+`tmp/lab2` replaced by `tmp/lab3` and `Listen 8373`. `tmp/lab/php.ini` and
+`tmp/lab2/php.ini` are byte-identical (`display_errors On`, `error_reporting E_ALL`,
+`memory_limit 8M`, `post_max_size 64M`, `upload_max_filesize 64M`, `session.save_path
+/tmp`, `session.use_strict_mode 1`, `session.upload_progress.enabled 1`, `.cleanup 1`,
+`.min_freq 1000000`), `htdocs/index.php` is identical in both (3431 bytes), and all three
+labs load the same module: `Apache/2.4.66 (Unix) PHP/8.5.11` from
+`work/libphp.so`. So the labs differ only in `.htaccess` and the listening port.
+
+Single-variable ini tests on 8140 (`-huge 64 -n 841 -ulen 4096`):
+
+| `.htaccess` | GET | row |
+|---|---|---|
+| `php_value memory_limit "4096M"` | 200 | `cookie=32` |
+| `php_value session.serialize_handler "php_serialize"` | 200 | `cookie=32` |
+| `php_value memory_limit "512M"` | 200 | `cookie=32` |
+
+Neither value alone moves the printed length. What the serialize handler does decide is
+whether a row is served at all: with an unknown handler every row ends
+`perr=EOF`/broken pipe, because PHP fatals at request shutdown with
+`Fatal error: PHP Request Shutdown: Serialization handler "CACACACACACACACACACACACA"
+cannot be found`. The same log also warns about `session.referer_check` (deprecated),
+`default_charset`/`mbstring.internal_encoding` (unknown encoding), `session.sid_length`
+(must be 22-256), `session.sid_bits_per_character` (4-6) and "no valid leading digits" for
+`gc_maxlifetime`, `cookie_lifetime`, `gc_divisor` and `gc_probability`, which confirms the
+`php_value` strings are parsed per request.
+
+Variant rows on my own lab3, same shape `-huge 64 -ulen 4096 -n 841 -fsize 64 -foff 0
+-pairs 2 -warmup 4`:
+
+| `.htaccess` variant | GET | row |
+|---|---|---|
+| `tmp/pn/htaccess.txt` (1804 B, 34 lines, `serialize_handler "CACA..."`) | 000 | `cookie=0` |
+| `tmp/lab2/htdocs/.htaccess.base` (399 B) | 200 | `cookie=32` |
+| `tmp/lab2/htdocs/.htaccess.chain.keep` (1818 B) | 500 | `cookie=0` |
+| lab2's current file (md5 `10ac5f2e...`, `serialize_handler "php_serialize"`) | 200 | `cookie=0` on both 8371 and 8373 |
+| single line `session.serialize_handler "CACA..."` | 500 | `cookie=0` |
+
+The 500 comes from Apache, not PHP: `[core:alert] ... .htaccess: php_value takes two
+arguments, PHP Value Modifier`, i.e. one line's value is split into more than two
+arguments, and the request kills its worker.
+
+Two conclusions. First, the 4096-byte capture at 17:06 (`tmp/labck-0-4096.bin`) came from
+a `.htaccess` variant that no longer exists on disk, so the leaking ini set has to be
+re-derived by bisecting the 34 lines on lab3 rather than trusting the current file.
+Second, an invalid serialize handler is a *serving* switch, not the leak switch: it costs
+a worker restart per row and still prints 32.
+
+### Still open
+
+Which allocation, present in the leaking lab and absent on the instance, takes the chunk
+the id lands in. Request-side knobs tried so far: `ulen`, `n`, `fill`, `foff`, `fsize`,
+`fname`, `fparts`, `pvlen`, `pname`, `sname`, `gn/glen`, `cn/clen`, `ck`, `sid`, `ppos`,
+`churn`, `predup`, `huge`, `pairs`, `warmup`, `rotate`, `keepalive`, `delay`, `chunk`,
+`expect`.
