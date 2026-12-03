@@ -4634,3 +4634,34 @@ move the container and none move the instance. The instance's session-id string
 appears to come from an allocation that the POST layout does not reach.
 
 
+
+## 142. Every knob leaks on the container, all flat on the instance (14:58)
+
+Summary of the shape sweep after six new driver knobs. Each row: container behaviour,
+instance behaviour (n = distinct parameter values tried, all single-shot).
+
+| knob | container | instance |
+|---|---|---|
+| `-progpos` / `-aprogpos` | LEAK at 0,1,2,50,250,500,700,900,1001,1100 | flat, 0…1010 step 10 + 10 A positions |
+| `-progval` | LEAK with a 64-char progress value | flat, 36 lengths 1…4096 |
+| `-sidpos` | LEAK at 0,1,2,3,5,10,50,100,250,500,750,1000,1002 | flat, ~40 positions |
+| `-namepad` | three regimes: 0 LEAK, 1-2 cookie 32, 4-48 no cookie, 64 LEAK | flat, 0…64 |
+| `-forge-size` with `-forgename` | LEAK at 32,33,34,36,38,39,40,44,48,64,79 | flat, 17 sizes |
+| `-forgename` × `-namepad` | LEAK at pad 0 and 64, no cookie at 4,16 | flat, 28 combinations |
+| `-sid`/`-asid` coupling | n/a | flat, 9 combinations |
+| strict-mode 32-hex id × `-namepad` × `-forge-size` | n/a | flat, 117 runs at `-stage1-n 841` |
+
+The container response for the no-cookie regime (`bytes=3713`, no `Set-Cookie`) is the
+signature of B's submitted id surviving with a length PHP can encode but not decode
+cleanly; the two leaking regimes are the two arena alignments where the freed filler
+chunks do land on the id chunk. That the instance never leaves the third regime,
+whatever the shape, is consistent with section 138's measurement: on the instance the
+forged block is never near the id chunk.
+
+The next mechanistic step is to stop guessing shapes and instrument the allocator in
+the container: `_emalloc`/`_efree` filtered on the 57-byte class the 32-char id needs,
+which tells us which bin the id lives in and what else of that size B frees. Then the
+driver can aim the forged block at that single size class. Also worth one check:
+whether the instance's Apache spreads successive connections over worker processes in
+a way `-ka 1` does not defeat, since every probe so far assumes B runs in the same
+worker as A.
