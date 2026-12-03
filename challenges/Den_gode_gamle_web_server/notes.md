@@ -4331,3 +4331,40 @@ and `0x7b47a0`). Saved as `tmp/pn/offsets-instance.env`; pass them with
 
 With the corrected driver the instance still returned only the 32-char class over
 `-huge-mb` {2,4,8,12,16,24} x `-stage1-n` {835,838,841,844,847}.
+
+## 135. The corrected driver leaks on the container first try, and its leak window is wide
+
+`bin/dgwspoc` with the real boundary prints `attempt 1 b1: HTTP/1.1 200 OK
+bytes=15911 cookie=11520 decoded=7808` plus `LEAK` against the container, so
+the tool is now equivalent to the PoC byte for byte. `display_errors` turned
+back `On` in `docker/php.ini` (from `docker/php.ini.bak-off`) makes no
+difference to the driver: four consecutive runs still leak at `-huge-mb 12
+-stage1-n 841`, so section 132's off-mode result was an artifact of the wrong
+boundary rather than of ini state.
+
+Measured leak windows on the container through `http://127.0.0.1:8088/live.php`
+(`bytes` is the reply page, `decoded` the cookie length):
+
+| knob | leaks | does not leak |
+| --- | --- | --- |
+| `-huge-mb` | 4, 8, 12, 16, 20, 24 | - |
+| `-stage1-n` | 841, 850, 860, 870 | 820, 830 |
+| `-forge-off` | 0x10 only | 0x00, 0x04, 0x08, 0x18, 0x20 (all `bytes=380 cookie=0`) |
+| `-forge-size` | 39, 47, 63, 79, 95 | 31, 111 |
+| page | `/live.php` 3431 B, `/index.php` 22 B | - |
+
+Two conclusions. The forged `len` really must sit at `+0x10`, which confirms
+the PoC's layout assumption for this PHP build, and the reply page's content is
+irrelevant, so a 22-byte page is a fine target. The `-stage1-n` boundary sits
+between 830 and 841: the first fillers that do not leak produce the short
+`bytes=380` page, i.e. the session never starts, while every count from 841 up
+leaks. That means the instance's flat 32 is a reuse miss rather than a broken
+request, because a broken request shape here would give 380 rather than 32.
+
+Sweeps launched on the instance with the corrected tool, all still
+`bytes=3713 cookie=32 decoded=32`: `-huge-mb` in 2..96 crossed with
+`-stage1-n` in 835, 838, 841, 844, 847; `-stage1-n` 780..950 step 3; and, in
+flight, `-stage1-n` 1000..1500 step 10 (which also shows the instance accepts
+far more than 1000 input variables), `-gcount` 1..12 with 48-byte GET values,
+`-ncookies` 1..8 with 10/40/48-byte cookie values, `-huge-mb` 40..192, and a
+dense 820..960 run with `-bcount 3` so each A state is sampled by three B's.
