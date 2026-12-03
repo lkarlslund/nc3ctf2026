@@ -5749,3 +5749,114 @@ the `cookie=0 cname=""` transport row. No `near` and no `LEAK` in the completed 
 with the fixed-shape grids, the instance has now been read flat across `-huge`, `-ulen`, `-n`,
 `-fsize`, `-foff`, `-fill`, `-pvlen`, `-cn/-clen`, `-ck`, `-sname`, `-sid`, `-ppos`, `-fparts`,
 `-chunk`, `-predup`, `-pgap`, `-delay`, `-warmup`, `-rotate`, `-churn`, `-plainprod` and `-keepalive`.
+
+## 153 - Lease extends without a pod reset; stride geometry is flat (2026-12-03 16:56Z)
+
+### `ctf instance 26 extend` keeps the warm worker
+
+```
+$ ./bin/ctf instance 26 extend
+status 200
+{"apiVersion":"v1",
+ "connection_strings":["wget https://den-gode-gamle-web-server-8c26bda6ba880cb3-ctf.challs.challenges-nc3ctf.dk:1337"],
+ "expires_at":"2026-12-03T17:39:59Z",
+ "flight_name":"den-gode-gamle-web-server-8c26bda6ba880cb3-ctf",
+ "flight_plan":"den-gode-gamle-web-server","kind":"flight-ops-sta..."}
+```
+
+`extend` is the cheaper renewal than `terminate` plus `create`: the same flight name survives, so the
+hostname is unchanged, the local TLS bridges on 8444 and 8446 keep working, and the Apache prefork
+children keep their already-grown `zend_alloc` mappings instead of starting cold. An extend bought
+about 45 minutes at 16:55Z. `./bin/ctf instance 26 status` is not a verb; the usage line is
+`ctf instance <id> [create|extend|terminate]`, and `ctf challenge 26` returns the HTML page rather
+than the JSON instance block.
+
+Renewal rule for this challenge: prefer `extend`, and use `terminate` plus `create` only when a cold
+worker pool is the variable under test.
+
+### Stride-aligned geometry, complete
+
+`tmp/remgeom.tsv` (exec_5658) finished all ten rows on the instance with `-huge 32 -n 200 -foff 0
+-rotate 0 -warmup 2 -pairs 2`:
+
+| `-fsize` | `-ulen 120` | `-ulen 4096` |
+|---|---|---|
+| 112 | `cookie=32 prod=200 cons=200` | `cookie=32` |
+| 118 | `cookie=32` | `cookie=32` |
+| 120 | `cookie=32` | `cookie=32` |
+| 122 | `cookie=32` | `cookie=32` |
+| 128 | `cookie=32` | `cookie=32` |
+
+The `0xa0`-stride length 120, both as the upload field name and as the file part size, behaves like
+every other length. Row times stay between 1.0 s and 4.6 s, so the shape is cheap enough to include
+in a wider randomised mix later.
+
+### Largest huge-page pool at the leaking upload length
+
+The `-ulen 4096` cold sweep covered `-huge` {16, 64, 128}. `tmp/remhuge512.tsv` (exec_5666) fills the
+gap at `-huge 512` with `-n` {841, 1489, 2048} and the lab's `-fsize 64 -foff 0 -warmup 4 -pairs 4`,
+one row per pool size. Rows at this pool size previously cost 34 to 58 seconds each.
+
+## 154 - Fine upload length, the huge-512 gap, the PoC's own stage-1 shape, and the lab3 pad target (2026-12-03 16:59Z)
+
+### Fine upload length on the instance is flat
+
+The one lab hit we ever recorded printed `cookie=4096` while the row ran `-ulen 4096`, so the leaked
+length tracked the upload length. If that link is real, sweeping the length finely should move the
+leak. `tmp/remulfine.tsv` (exec_5675) ran `-huge 32 -n 200 -fsize 64 -foff 0 -rotate 0 -warmup 2
+-pairs 2` at `-ulen` 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 256, 512, 1024.
+All eighteen rows read `cookie=32 prod=200 cons=200` in 1.0 to 3.0 seconds. The length axis does not
+move the printed cookie length on the instance.
+
+### Largest huge-page pool at the leaking upload length
+
+`tmp/remhuge512.tsv` (exec_5666) filled the gap the earlier cold sweep left at `-huge 512` with
+`-ulen 4096 -fsize 64 -foff 0 -warmup 4 -pairs 4`:
+
+| `-n` | row |
+|---|---|
+| 841 | `cookie=32 prod=200 cons=200`, 42.4 s |
+| 1489 | `cookie=32`, 49.9 s |
+| 2048 | `cookie=32`, 46.7 s |
+
+### The PoC driver reaches the instance and reads the same cookie
+
+The driver takes `-host` and `-port` separately; `-host 127.0.0.1:8444` fails with
+`dial tcp: lookup 127.0.0.1:8444: no such host`. With `-host 127.0.0.1 -port 8444` it runs:
+
+```
+$ ./bin/dgwspoc10 -host 127.0.0.1 -port 8444 -path /index.php
+attempt 1 b1: HTTP/1.1 200 OK bytes=3713 cookie=32 decoded=32
+```
+
+So "just use the PoC" and "use the harness" see the same instance state. Sweeping the driver's own
+stage-1 knobs, which the harness does not expose (`-stage1-n` filler count, `-afields` A field count,
+`-ka` same-connection), gives the same answer in all twelve completed rows of `tmp/rimpoc.tsv`
+(exec_5689): `bytes=3713 cookie=32 decoded=32`, and `ptrs=0` when `-ka` is on. Rows with `-ka` carry
+36 extra response bytes and still report 32 cookie characters.
+
+### The lab3 ini pad target does not decide the leak either
+
+`tmp/lab/mkhtclean.py` writes the eight base ini lines plus the 26 groomer `php_value` strings, each
+padded so every stored value lands in the same ZendMM chunk, which is what fixes the stride between
+consecutive ini values. `VL` sets that padded length. Two sweeps on lab3 (port 8373), one row per
+value with the recipe `-huge 64 -ulen 4096 -n 841 -fsize 64 -foff 0 -pairs 4 -warmup 4`:
+
+| sweep | `VL` | row |
+|---|---|---|
+| `tmp/lab3vl.tsv` (default `-sname`) | 16, 24, 32 | `GET=200 cookie=0 cname=""` |
+| `tmp/lab3vl2.tsv` (`-sname` set to the padded stored name) | 24, 40, 56, 72, 88, 104, 120, 136, 168 | `GET=200 cookie=0 cname=""` |
+
+Matching `-sname` to the stored value matters for reading the cookie, but it does not change the
+outcome: with the generator's ini the instance-equivalent lab reports no `Set-Cookie` at all, while
+the 399-byte `.htaccess.base` reports `cookie=32`. The generator is therefore not the configuration
+behind the 17:06 4096-byte capture, and the minimum ini set behind that capture is still unproven.
+
+Two scripts were needed because a `pkill` pattern inside a shell loop also matches the loop's own
+command line: `tmp/lab3/vlsweep.sh` and `tmp/lab3/vlsweep2.sh` keep the pattern out of the parent by
+running from a file.
+
+### Randomised hunt
+
+`tmp/remrand99.tsv` (exec_5611) is past 125 rows with no `near` and no `LEAK`. Its only non-32 rows
+are the transport rows already described in section 152.
