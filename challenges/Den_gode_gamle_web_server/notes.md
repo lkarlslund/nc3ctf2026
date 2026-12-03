@@ -3774,3 +3774,24 @@ streamed through the compressor in 1 MiB pieces, so a 4 GiB field costs one buff
 **Still open.** Whether the remote ever fatals at all, since `display_errors` may be off and
 the plain page then says nothing about the bailout. The MPM, which `/server-status` would
 answer, is still hidden behind a 403 that no client-IP header changes.
+
+**One connection is one child, proven by the keep-alive counter.** `tmp/pn/kahead.go` plus
+`bin/kahead` sends the same progress POST twelve times over a single TLS connection and prints
+each response's `Keep-Alive` header. The remote answers `timeout=5, max=100` on the first and
+counts down monotonically to `max=89` on the twelfth, while the lab counts down from its
+configured 10000. A restart per request would reset that counter, so there is no proxy opening
+a fresh backend connection per request: the producer and consumer of a keep-alive pair really
+do share one child. That retires the "pair lands on two children" explanation for the flat
+remote and leaves per-request heap contention as the remaining candidate.
+
+**The gzip shape is cheap enough to sample hard.** Rows cost 1.2 s instead of 90 s, so two new
+grids ran against the live instance in about two minutes each:
+
+* `-huge` 1024 to 2112 MiB at 32 MiB steps, 35 rows, every one `cookie=32 mode=0x0 hits=0`.
+* `-huge` 384, 512, 768 and 1024 crossed with five repeats at `-pairs 16 -pgap 0`, i.e. 20 rows
+  and 320 producer/consumer pairs, again every one `cookie=32`.
+
+**The gzip producer has its own third state.** In the lab at `-huge 512 -gz`, `-n` below 1000
+gives `cookie=32` and `-n` 1000 and above gives `cookie=0` at every `-ulen` from 4096 to 131072,
+whereas uncompressed gives 32, LEAK and 48 across the same range. So compression changes the
+allocation order enough to move the rungs, and the leaking gzip rung is still unmapped.
