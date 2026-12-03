@@ -56,6 +56,11 @@ var (
 	// prodGap is the pause between the producer's response and the consumer
 	// request on the same keep-alive connection.
 	prodGap = 200 * time.Millisecond
+	// hdrN extra request headers of hdrLen bytes each, to match the allocations
+	// the ingress proxy's X-Forwarded-* headers cost the child per request.
+	hdrN    = 0
+	hdrLen  = 8
+	hdrName = "X-Pad"
 )
 
 func buildMultipart(parts []part, boundary string) []byte {
@@ -374,6 +379,9 @@ func post(conn net.Conn, br *bufio.Reader, host, path string, body []byte, bound
 	hdr := "POST " + path + queryExtra + " HTTP/1.1\r\n" +
 		"Host: " + host + "\r\n" +
 		"Content-Type: multipart/form-data; boundary=" + boundary + "\r\n"
+	for i := 0; i < hdrN; i++ {
+		hdr += hdrName + strconv.Itoa(i) + ": " + string(bytes.Repeat([]byte{'v'}, hdrLen)) + "\r\n"
+	}
 	if gz {
 		hdr += "Content-Encoding: gzip\r\n"
 	}
@@ -594,6 +602,9 @@ func main() {
 	cn := flag.Int("cn", 0, "extra Cookie header pairs; allocates cookie entries")
 	clen := flag.Int("clen", 8, "extra Cookie header pair value length")
 	ck := flag.String("ck", "", "also present the session id in the Cookie header, with this value")
+	hn := flag.Int("hn", 0, "extra request headers to send, matching the proxy's forwarded headers")
+	hlen := flag.Int("hlen", 8, "value length of each extra request header")
+	hname := flag.String("hname", "X-Pad", "name prefix of the extra request headers")
 	flag.Parse()
 	gzipBody = *gz
 	gzipCons = *gzcons
@@ -635,6 +646,11 @@ func main() {
 	}
 	writeDelay = *delay
 	prodGap = *pgap
+	hdrN = *hn
+	hdrLen = *hlen
+	if *hname != "" {
+		hdrName = *hname
+	}
 	if *host == "" {
 		fmt.Fprintln(os.Stderr, "-host required")
 		os.Exit(2)

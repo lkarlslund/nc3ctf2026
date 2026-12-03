@@ -3795,3 +3795,60 @@ grids ran against the live instance in about two minutes each:
 gives `cookie=32` and `-n` 1000 and above gives `cookie=0` at every `-ulen` from 4096 to 131072,
 whereas uncompressed gives 32, LEAK and 48 across the same range. So compression changes the
 allocation order enough to move the rungs, and the leaking gzip rung is still unmapped.
+
+## 127. Memory is not the lever, strict mode is not either, and 600 randomized rows stay flat (2026-12-03, 10:45-10:55Z)
+
+**`memory_limit` is at least 20 GiB, so the OOM producer is the wrong lever.** With `-gz` and
+the streaming writer, single fields of 4608, 6144, 8192, 10240, 12288, 16384 and 20480 MiB all
+return `prod=200 cons=200 cookie=32`, and 24576, 32768, 49152 and 65536 MiB close the connection
+(`perr=EOF cerr=EOF`). None of the saved `.pro` bodies carries a `<b>Warning</b>`,
+`<b>Fatal error</b>` or `<b>Notice</b>`, and every accepted one is the same 3666-byte page. So
+the child really does allocate a 20 GiB string, and the earlier plan of walking `-huge` up until
+`Allowed memory size of N bytes exhausted` names the limit will not pay off: the ceiling sits far
+above anything the leak geometry needs.
+
+**The remote regenerates the session id, and that is not the discriminator either.** Presenting
+a Cookie of 8, 16, 24, 32, 40, 48, 64, 128 or 256 characters always comes back as a fresh
+32-hex `PHPSESSID`, so `session.use_strict_mode=1` on the live instance while the lab, with an
+empty `php.ini`, adopts the presented value. Setting `session.use_strict_mode=1` in the lab
+changes nothing: `-huge 384` and `-huge 512` at `-n 841 -ulen 4096` still give
+`cookie=4096 mode=0x7f5e0e600000 hits=98 LEAK`, `-n 900` still gives 48 and `-n 1000` still
+gives 0, and `-ulen` 512/2048/8192 still scale the leaked length. The serialize handler is also
+neutral: `php`, `php_binary` and `json` each leak at `-n 841` and go quiet at `-n 1000`. Two
+candidate config differences, both eliminated.
+
+**Request headers are a free lever that does not move the ladder.** New flags `-hn`, `-hlen` and
+`-hname` add N extra request headers, to match the allocations the ingress proxy's forwarded
+headers cost the child. In the lab, `hn` from 0 to 64 leaves the leak untouched at
+`cookie=4096 hits=98`. On the remote, 60 cells of `hn` 0..128 crossed with `hlen` 8..4096 give
+`cookie=32` except where the request itself stops fitting (`prod=400` at `hn` 96/128 with 4 KiB
+values, `perr=EOF` when header and body together overflow the buffer).
+
+**Write chunking below the proxy's buffer size is flat too.** `-chunk` 4096, 8192, 65536 and
+262144 at the leak geometry all give `cookie=32`, one row each at 16384 and 32768 dying with
+`perr=EOF` mid-upload. Small writes do not change what the child has allocated when the consumer
+arrives.
+
+**Consumer field sizes near the session id itself are flat.** A 45-cell grid of `-ulen`
+8, 16, 24, 32, 40, 48, 56, 64, 96, 128, 192, 256, 384, 512 and 1024 crossed with `-n` 841, 2000
+and 8000 under `-gz` is uniformly `cookie=32`, as is a 36-cell `-huge` 0..2048 by `-ulen`
+2048..16384 grid and a 16-cell `-huge` 128..1024 by `-ulen` 65536..524288 grid. A 154-cell
+`-pname` by `-pvlen` grid instead reports `cookie=0` everywhere, which is the known rung for a
+progress field name the handler does not recognise.
+
+**600 randomized joint rows found nothing.** `tmp/pn/search.sh` draws one row from
+`-ulen` (eleven classes from 512 to 32768), `-n` 800..979, `-pvlen` 1..24, `-foff` 0/16/32/48/64,
+`-huge` 384..1536, `-fill` 16..79, `-fsize` 8..255, `-gn` 0/25/50/75, `-cn` 0/8/16/24 and random
+`-rotate`/`-warmup`. Five copies of 120 rows finished in 2m43s against the live instance and every
+single row was `cookie=32 mode=0x0 hits=0`. The joint distribution of the knobs the lab ladder is
+sensitive to is therefore covered, not just the marginals.
+
+**Still open.** The MPM question, which the keep-alive counter narrowed to one child per
+connection: the probe now runs the leak geometry while eight other connections upload gigabytes,
+to see whether foreign per-request allocations in the same heap move the rung. Instance renewed
+to `2026-12-03T11:49:57Z`.
+
+**Foreign load does not move the rung either.** Six probes at `-huge 512 -n 841 -ulen 4096 -gz`
+while eight other connections uploaded 1 GiB each all returned `cookie=32 mode=0x0 hits=0` in
+0.4-0.5 s, identical to the two probes run with no load. Foreign per-request allocations in the
+child's heap, if any are shared, do not reach the slot the consumer's field wants.
