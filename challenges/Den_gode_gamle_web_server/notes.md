@@ -4411,3 +4411,69 @@ with `-glen 48`; `-ncookies` 1..8 with `-cookielen` 10, 40, 48; `-ka -bcount 3`
 dense over 820..920; `-bcount 8` over four sizes times four filler counts; a
 6x4 grid of `-flen` against `-forge-size`; and 100+ randomized combinations of
 all of it. Nothing has produced a cookie longer than 32 characters.
+
+## 137. Stage 2 shape, session-id shape, priming order: all flat on the instance
+
+Added `-stage 2` to the Go driver, which reproduces the PoC's second request
+shape instead of the first: A posts `-s2fields` (default 1001) fields named
+`f%04d`[:5] with `-s2aval` (39) byte values plus the session fields, the file
+part and `big`; B posts no forged part at all but `-s2n` (983) array groups
+`a%04d[%d]` with `-s2v` (16) byte values, where group `-s2t` (406) is repeated
+`-s2v` times so one bucket holds sixteen values. On the container that shape
+leaks on the first try with its own signature, `bytes=4437 cookie=46
+decoded=31`: a 56-byte HashTable page that ends at its first NUL byte, so the
+cookie is far shorter than stage 1's 7808. Stage 2 is therefore a second,
+independent oracle, and it fails on the instance in exactly the same way as
+stage 1.
+
+Instance runs with the stage-2 shape, all `bytes=3713 cookie=32 decoded=32`:
+`-huge-mb` 8, 12, 16 and 24 twice each; `-s2t` 400, 402, 404, 405, 406, 407,
+408, 410, 412; `-s2v` 8, 16, 24, 32, 48; and `-s2n` 975, 980, 983, 990, 995.
+
+Session-id shape turned out to be a real knob on the container and a dead one
+on the instance. On the container, with everything else at the leaking default:
+
+| `-sid` | container cookie |
+| --- | --- |
+| `attacksessionid0001` (19, PoC) | 7930 chars, 6013 decoded |
+| 26 hex chars | 7690 chars, 5893 decoded |
+| 32 hex chars | 48 chars, 48 decoded |
+| 64 hex chars | 48 chars, 48 decoded |
+
+On the instance every one of those, and lengths 8, 16, 24, 40, 48, 64, 96,
+128, 200, 400, 800, 1600 and 3200, gives the same 32 characters. A 32-character
+hex id is the only one `session.use_strict_mode` accepts as submitted, so the
+instance's answer is always PHP's own freshly generated id: the forged
+`zend_string` header never reaches the cookie slot there, whatever the shape.
+
+A second priming knob behaves the same way. `-asid` sets the `PHPSESSID` field
+of request A, i.e. the length of the cookie string A leaves behind when it
+frees. Container: 1 byte gives 32 characters, and 8, 32, 100, 1000, 4000, 8000
+and 16000 all make B reuse A's id so no `Set-Cookie` is sent at all. Instance:
+32 for every length from 1 to 4096.
+
+Two more controls, both on the container. `session.use_only_cookies` does not
+matter: with 0 and with 1, B leaks. Dropping the priming request with
+`-acount 0` does: the leak disappears, which confirms B alone cannot lay out
+the chunk it later reuses.
+
+On the instance, `-ba` (send a B request before the A requests, so the worker
+sees the leaking shape first), `-acount 0`, `-ba -acount 0` and `-ka -acount 2`
+(two priming A's then B's pinned to one connection) are all flat at 32 as
+well, over `-huge-mb` 8, 12 and 24.
+
+Running the actual PoC against the instance, with the instance's own offsets
+(`--zif-offset 0x59d8e0 --dtor-offset 0x7b2dd0 --htdata-offset 0x690d8`, four
+retries, 25 s timeout) reproduces the driver's result exactly: four stage-1
+attempts, four misses, `HEAP_LEAK_FAILED`.
+
+So the picture after this stretch is that stage 1 and stage 2 each leak on the
+container across wide windows, and on the instance both are pinned to a single
+32-character answer no matter which of fifteen request axes is moved. The
+remaining differences between the two targets are the platform, not the
+request: the instance runs Apache 2.4.66 on Ubuntu with a non-ZTS PHP 8.5.11
+built `no-debug-non-zts-20250925`, the container Apache 2.4.69 on Debian with
+the same PHP version. That points at the C library's malloc bin state rather
+than at the POST layout, and the next useful step is to find which chunk the
+cookie slot actually reuses on the instance, by watching the container under a
+debugger and reproducing that single size class.
