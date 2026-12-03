@@ -4773,3 +4773,75 @@ container is flat too, at `-huge-mb` 0/4/8/12 and `n` 841/892, so the earlier
 leaks at `-huge-mb` 4/8/12 belong to the official-module configuration.
 
 
+
+## 143. Environment identification: instance vs container vs lab
+
+Instance response headers (`openssl s_client` via the 8444 bridge, saved to
+`tmp/pn/inst_headers.resp`):
+
+```
+HTTP/1.1 200 OK
+Date: Thu, 03 Dec 2026 15:12:06 GMT
+Server: Apache/2.4.66 (Ubuntu)
+X-Powered-By: PHP/8.5.11
+Vary: Accept-Encoding
+Content-Length: 3431
+Connection: close
+Content-Type: text/html;charset=UTF-8
+```
+
+Total bytes with headers: 3713 (the Go driver's `bytes=` includes headers).
+
+Container (`php2shell-8426`, now on `127.0.0.1:8089`, bridged as `8443`):
+
+```
+HTTP/1.1 200 OK
+Server: Apache/2.4.66 (Ubuntu)
+X-Powered-By: PHP/8.5.11
+Content-Length: 259
+```
+
+Note: `Vary: Accept-Encoding` is present on the instance but **not** on the
+container, so the instance has `mod_deflate` active for `text/html` while the
+container (as restarted) does not. That is the first concrete difference
+between the leaking and flat setups.
+
+Two environment changes since the leak was first observed:
+
+* The container's PHP module changed. It now serves the **challenge** module
+  (`libphp.so` with `zif_system` at `0x59d8e0`, i.e. the file the PoC reads
+  offsets from, 91 MiB) instead of the official one. It also lost `gdb`
+  (`docker exec ... gdb` → executable not found).
+* Lab `8138` (`tmp/lab/gdb.conf`) uses the 19-module build; `8139`
+  (`gdb3.conf`) uses `tmp/lab/libphp-official.so`.
+
+Leak behaviour at the time of writing:
+
+| setup | modules | deflate | `-huge-mb` that leaks |
+|---|---|---|---|
+| container `8443`→`8089` | challenge | no | 4, 8, 12 (flat now) |
+| lab `8138` | 19-module | no | flat |
+| lab `8139` | official | no | flat |
+| instance `8444` | challenge | yes | flat |
+
+The `libphp.so` the container needs `GLIBC_2.43` and `libxml2.so.16`, which
+matches the instance being a newer Ubuntu than the lab host's build.
+
+## 144. Stage 1 hit definition (corrected)
+
+`chunk_base_from_cookie()` (`~/github-others/php2shell/exploit.py:318`) accepts
+a cookie only when:
+
+* the decoded cookie is **≥ 1000 bytes**, and
+* at least 8 little-endian words fall in
+  `0x7F0000000000 .. 0x800000000000`, and
+* ≥ 8 of those share the same 2 MiB-aligned mode (`v >> 21`).
+
+So a hit is a *long* cookie. The normal cookie is the 32-char hex id
+(`decoded=32`), which is why every `decoded=32` result in the sweeps above is a
+miss, not a partial hit. The Go driver's test (`len != 32 && len != len(sid)`)
+is a correct superset of that rule.
+
+Stage 2 additionally needs `raw[8:16]` to be a `0x7f...` pointer with
+`& 0xFFF == 0xdd0` (`libphp_base_from_cookie`, line 333), i.e. the 2nd leaked
+word must point at `libphp.so`'s data page.
