@@ -148,6 +148,12 @@ func buildB(c config, boundary string) string {
 		}
 		if c.bHdr == 0 {
 			put(c.bValOff, uint64(c.bValLen))
+		} else if c.bHdr == 2 {
+			// gc, h and len at the very start of the value: this is the shape a
+			// freed multipart temp needs so PS(id) can take the chunk over.
+			put(c.bValOff, 0x4141414141414141)
+			put(c.bValOff+8, 0)
+			put(c.bValOff+16, uint64(c.bValLen))
 		} else {
 			if c.bValOff >= 24 {
 				put(c.bValOff-24, 0x4141414141414141) // gc: refcount 1 + flags
