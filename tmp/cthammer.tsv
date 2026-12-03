@@ -1,0 +1,9 @@
+pairs=200 pair=192 ka=true huge=32M n=841 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x1000 foff=0 fsize=64 pvlen=3 fill=48 ckx=0 cklen=0 parts=1 nonhex=0 perr=EOF cerr=EOF t=1.4s
+pair=193 ka=true huge=32M n=841 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x1000 foff=0 fsize=64 pvlen=3 fill=48 ckx=0 cklen=0 parts=1 nonhex=0 perr=EOF cerr=EOF t=1.4s
+pair=194 ka=true huge=32M n=841 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x1000 foff=0 fsize=64 pvlen=3 fill=48 ckx=0 cklen=0 parts=1 nonhex=0 perr=EOF cerr=EOF t=1.4s
+pair=195 ka=true huge=32M n=841 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x1000 foff=0 fsize=64 pvlen=3 fill=48 ckx=0 cklen=0 parts=1 nonhex=0 perr=EOF cerr=EOF t=1.4s
+pair=196 ka=true huge=32M n=841 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x1000 foff=0 fsize=64 pvlen=3 fill=48 ckx=0 cklen=0 parts=1 nonhex=0 perr=EOF cerr=EOF t=1.5s
+pair=197 ka=true huge=32M n=841 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x1000 foff=0 fsize=64 pvlen=3 fill=48 ckx=0 cklen=0 parts=1 nonhex=0 perr=EOF cerr=EOF t=1.5s
+pair=198 ka=true huge=32M n=841 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x1000 foff=0 fsize=64 pvlen=3 fill=48 ckx=0 cklen=0 parts=1 nonhex=0 perr=EOF cerr=EOF t=1.4s
+pair=199 ka=true huge=32M n=841 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x1000 foff=0 fsize=64 pvlen=3 fill=48 ckx=0 cklen=0 parts=1 nonhex=0 perr=EOF cerr=EOF t=1.5s
+HAMMER-done

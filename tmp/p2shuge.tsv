@@ -1,0 +1,43 @@
+## huge-mb=1
+[*] stage 1: heap leak (attempt 1/2)
+[-] heap leak missed
+[*] stage 1: heap leak (attempt 2/2)
+[-] heap leak missed
+HEAP_LEAK_FAILED
+## huge-mb=2
+[*] stage 1: heap leak (attempt 1/2)
+[-] heap leak missed
+[*] stage 1: heap leak (attempt 2/2)
+[-] heap leak missed
+HEAP_LEAK_FAILED
+## huge-mb=3
+[*] stage 1: heap leak (attempt 1/2)
+[-] heap leak missed
+[*] stage 1: heap leak (attempt 2/2)
+[-] heap leak missed
+HEAP_LEAK_FAILED
+## huge-mb=4
+[*] stage 1: heap leak (attempt 1/2)
+[-] heap leak missed
+[*] stage 1: heap leak (attempt 2/2)
+[-] heap leak missed
+HEAP_LEAK_FAILED
+## huge-mb=5
+[*] stage 1: heap leak (attempt 1/2)
+[-] heap leak missed
+[*] stage 1: heap leak (attempt 2/2)
+[-] heap leak missed
+HEAP_LEAK_FAILED
+## huge-mb=6
+[*] stage 1: heap leak (attempt 1/2)
+[-] heap leak missed
+[*] stage 1: heap leak (attempt 2/2)
+[-] heap leak missed
+HEAP_LEAK_FAILED
+## huge-mb=7
+[*] stage 1: heap leak (attempt 1/2)
+[-] heap leak missed
+[*] stage 1: heap leak (attempt 2/2)
+[-] heap leak missed
+HEAP_LEAK_FAILED
+P2SHUGE-done

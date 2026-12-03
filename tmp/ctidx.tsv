@@ -1,0 +1,36 @@
+n=32	pair=0 ka=true huge=32M n=32 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x1000 foff=0 fsize=64 pvlen=3 fill=48 ckx=0 cklen=0 parts=1 nonhex=0 perr=EOF cerr=EOF t=0.2s
+pair=1 ka=true huge=32M n=32 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x1000 foff=0 fsize=64 pvlen=3 fill=48 ckx=0 cklen=0 parts=1 nonhex=0 perr=EOF cerr=EOF t=0.8s
+n=128	pair=0 ka=true huge=32M n=128 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x1000 foff=0 fsize=64 pvlen=3 fill=48 ckx=0 cklen=0 parts=1 nonhex=0 perr=EOF cerr=EOF t=0.2s
+pair=1 ka=true huge=32M n=128 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x1000 foff=0 fsize=64 pvlen=3 fill=48 ckx=0 cklen=0 parts=1 nonhex=0 perr=EOF cerr=EOF t=0.7s
+n=500	pair=0 ka=true huge=32M n=500 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x1000 foff=0 fsize=64 pvlen=3 fill=48 ckx=0 cklen=0 parts=1 nonhex=0 perr=EOF cerr=EOF t=0.2s
+pair=1 ka=true huge=32M n=500 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x1000 foff=0 fsize=64 pvlen=3 fill=48 ckx=0 cklen=0 parts=1 nonhex=0 perr=EOF cerr=EOF t=0.8s
+n=841	pair=0 ka=true huge=32M n=841 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x1000 foff=0 fsize=64 pvlen=3 fill=48 ckx=0 cklen=0 parts=1 nonhex=0 perr=EOF cerr=EOF t=0.2s
+pair=1 ka=true huge=32M n=841 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x1000 foff=0 fsize=64 pvlen=3 fill=48 ckx=0 cklen=0 parts=1 nonhex=0 perr=EOF cerr=EOF t=0.7s
+n=983	pair=0 ka=true huge=32M n=983 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x1000 foff=0 fsize=64 pvlen=3 fill=48 ckx=0 cklen=0 parts=1 nonhex=0 perr=EOF cerr=EOF t=0.2s
+pair=1 ka=true huge=32M n=983 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x1000 foff=0 fsize=64 pvlen=3 fill=48 ckx=0 cklen=0 parts=1 nonhex=0 perr=EOF cerr=EOF t=0.7s
+n=1489	pair=0 ka=true huge=32M n=1489 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x1000 foff=0 fsize=64 pvlen=3 fill=48 ckx=0 cklen=0 parts=1 nonhex=0 perr=EOF cerr=EOF t=0.2s
+pair=1 ka=true huge=32M n=1489 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x1000 foff=0 fsize=64 pvlen=3 fill=48 ckx=0 cklen=0 parts=1 nonhex=0 perr=EOF cerr=EOF t=0.7s
+ul=24	pair=0 ka=true huge=32M n=841 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x18 foff=0 fsize=64 pvlen=3 fill=48 ckx=0 cklen=0 parts=1 nonhex=0 perr=EOF cerr=EOF t=0.2s
+pair=1 ka=true huge=32M n=841 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x18 foff=0 fsize=64 pvlen=3 fill=48 ckx=0 cklen=0 parts=1 nonhex=0 perr=EOF cerr=EOF t=0.7s
+ul=64	pair=0 ka=true huge=32M n=841 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x40 foff=0 fsize=64 pvlen=3 fill=48 ckx=0 cklen=0 parts=1 nonhex=0 perr=EOF cerr=EOF t=0.2s
+pair=1 ka=true huge=32M n=841 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x40 foff=0 fsize=64 pvlen=3 fill=48 ckx=0 cklen=0 parts=1 nonhex=0 perr=EOF cerr=EOF t=0.7s
+ul=256	pair=0 ka=true huge=32M n=841 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x100 foff=0 fsize=64 pvlen=3 fill=48 ckx=0 cklen=0 parts=1 nonhex=0 perr=EOF cerr=EOF t=0.2s
+pair=1 ka=true huge=32M n=841 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x100 foff=0 fsize=64 pvlen=3 fill=48 ckx=0 cklen=0 parts=1 nonhex=0 perr=EOF cerr=EOF t=0.7s
+ul=1024	pair=0 ka=true huge=32M n=841 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x400 foff=0 fsize=64 pvlen=3 fill=48 ckx=0 cklen=0 parts=1 nonhex=0 perr=EOF cerr=EOF t=0.2s
+pair=1 ka=true huge=32M n=841 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x400 foff=0 fsize=64 pvlen=3 fill=48 ckx=0 cklen=0 parts=1 nonhex=0 perr=EOF cerr=EOF t=0.7s
+ul=4096	pair=0 ka=true huge=32M n=841 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x1000 foff=0 fsize=64 pvlen=3 fill=48 ckx=0 cklen=0 parts=1 nonhex=0 perr=EOF cerr=EOF t=0.2s
+pair=1 ka=true huge=32M n=841 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x1000 foff=0 fsize=64 pvlen=3 fill=48 ckx=0 cklen=0 parts=1 nonhex=0 perr=EOF cerr=EOF t=0.7s
+ul=8192	pair=0 ka=true huge=32M n=841 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x2000 foff=0 fsize=64 pvlen=3 fill=48 ckx=0 cklen=0 parts=1 nonhex=0 perr=EOF cerr=EOF t=0.2s
+pair=1 ka=true huge=32M n=841 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x2000 foff=0 fsize=64 pvlen=3 fill=48 ckx=0 cklen=0 parts=1 nonhex=0 perr=EOF cerr=EOF t=0.7s
+fill=1	pair=0 ka=true huge=32M n=841 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x400 foff=0 fsize=128 pvlen=3 fill=6 ckx=0 cklen=0 parts=1 nonhex=0 perr=EOF cerr=EOF t=0.2s
+pair=1 ka=true huge=32M n=841 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x400 foff=0 fsize=128 pvlen=3 fill=6 ckx=0 cklen=0 parts=1 nonhex=0 perr=EOF cerr=EOF t=0.7s
+fill=8	pair=0 ka=true huge=32M n=841 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x400 foff=0 fsize=128 pvlen=3 fill=8 ckx=0 cklen=0 parts=1 nonhex=0 perr=EOF cerr=EOF t=0.2s
+pair=1 ka=true huge=32M n=841 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x400 foff=0 fsize=128 pvlen=3 fill=8 ckx=0 cklen=0 parts=1 nonhex=0 perr=EOF cerr=EOF t=0.7s
+fill=48	pair=0 ka=true huge=32M n=841 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x400 foff=0 fsize=128 pvlen=3 fill=48 ckx=0 cklen=0 parts=1 nonhex=0 perr=EOF cerr=EOF t=0.2s
+pair=1 ka=true huge=32M n=841 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x400 foff=0 fsize=128 pvlen=3 fill=48 ckx=0 cklen=0 parts=1 nonhex=0 perr=EOF cerr=EOF t=0.7s
+fill=256	pair=0 ka=true huge=32M n=841 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x400 foff=0 fsize=128 pvlen=3 fill=256 ckx=0 cklen=0 parts=1 nonhex=0 perr=EOF cerr=EOF t=0.2s
+pair=1 ka=true huge=32M n=841 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x400 foff=0 fsize=128 pvlen=3 fill=256 ckx=0 cklen=0 parts=1 nonhex=0 perr=EOF cerr=EOF t=0.7s
+pair=1197 ka=true huge=24M n=4096 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x40 foff=96 fsize=79 pvlen=0 fill=96 ckx=5118 cklen=128 parts=3 nonhex=0 perr=EOF cerr=EOF t=0.7s
+pair=1198 ka=true huge=64M n=841 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x300 foff=80 fsize=12 pvlen=192 fill=12 ckx=6142 cklen=32 parts=1 nonhex=0 perr=EOF cerr=EOF t=0.7s
+pair=1199 ka=true huge=64M n=841 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x800 foff=80 fsize=40 pvlen=24 fill=40 ckx=766 cklen=1024 parts=2 nonhex=0 perr=EOF cerr=EOF t=0.7s
+CTIDX-done

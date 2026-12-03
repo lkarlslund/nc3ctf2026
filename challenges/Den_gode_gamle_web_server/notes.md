@@ -6173,3 +6173,54 @@ note should state both the field count and the filler length.
 Next: re-run the container sweeps against `/index.php` on `:8089` so the 0.2 s oracle
 matches the file the instance actually serves, then treat stages 2 and 3 as the live
 target once one stage-1 cookie is captured on either bridge.
+
+## 160. The oracle is faithful, the shape axes are flat, and only the build leaks (2026-12-03 17:41Z)
+
+Container `dgws8426` (my instance replica, `:8092 -> :80`, `live.php` only, plain HTTP) is
+now the 0.2 s oracle. Installing lab3's groomed `.htaccess` into it reproduced lab3 exactly
+(`ct="text/html; charset=UTF-8ABCDEFGHIJKLMNOPABC"`, `sets=-`), so the oracle is faithful to
+the leaking lab whenever the ini matches. Restoring the 399-byte `.htaccess.base` made both
+the container and lab3 read flat `cookie=32`.
+
+**The PoC carries its own ini.** `php2shell-8426` ships
+`/usr/local/etc/php/conf.d/zz-php2shell.ini`: `memory_limit 8M`, `post_max_size 64M`,
+`upload_max_filesize 64M`, `session.use_strict_mode 1`, `output_buffering 0`,
+`use_only_cookies 0`, `max_input_vars 1000`. My replica had `128M / 8M / 2M` and strict off.
+Copying that file in plus `apache2ctl graceful` (verified applied) gives `cookie=32` at
+`-huge 1` and producer 500 plus consumer EOF at `-huge 4/6/16`. Still no leak.
+
+**Every `Set-Cookie` is now reported.** `tmp/dgwsleak/main.go` gained `longestCookie()` and
+`cookieList()`, so a row prints `sets=`/`psets=` (every header as `name:len`) and
+`lcookie=`/`lmode=`/`lhits=`, and `-ckdump` saves the longest cookie. The consumer emits
+exactly one header (`PHPSESSID=32`; the producer also emits one under `use_strict_mode=On`),
+so no leak was hiding behind the first header. `nonHex` is now measured on the longest cookie.
+
+**Shape axes measured flat on the oracle** (`cookie=32` in every row):
+
+| axis | rows | file |
+| --- | --- | --- |
+| `-ulen` x `-foff` | 360 | `tmp/cthammer.tsv` |
+| `-fill` x `-ulen` | 288 | `tmp/ctfill.tsv` |
+| serializer php / php_binary / php_serialize | 36 | `tmp/ctser.tsv` |
+| `-churnsize` x `-churnfields` x `-churn` | 100 | `tmp/ctchurn.tsv` |
+| fresh child, one pair per `docker restart` | 12 | `tmp/ctfresh.tsv` |
+| randomised shapes | 3718 | `tmp/ctrand.tsv` (2984 x `cookie=0`, 1794 x `cookie=32`) |
+| `-sname` 26 chars, `-ck` fill, `-ppos`, `-pgap` | 40 | `tmp/ctall.tsv`, `tmp/ctgap.tsv` |
+
+**Instance** stays flat too: `--huge-mb` 1..7 under the instance's `post_max_size=8M` all
+miss stage 1 (`tmp/p2shuge.tsv`), and a 500-row random hunt gave only `cookie=32` or 0
+(`tmp/remrand99.tsv`). Uploads are not served (`POST -F f=@...;filename=probe<N>.txt` then
+GET of `probe<N>.txt`, `uploads/...`, `files/...` -> 404, 313 B), so a `.htaccess` cannot be
+pushed to the live target by upload.
+
+**New axis found:** the instance serves a third page the PoC container does not have -
+`upload.php` (`php2shell-8426` has `index.php`, `live.php`, `live.php.bak3431`, `probe.gdb`).
+Every container sweep so far used pages the PoC container has, so `/upload.php` is untested
+there. Path sweep against the live instance is in `tmp/rempath.tsv`.
+
+**Reading of the evidence.** The leak is a property of the *build and child state*, not of the
+request shape: lab3 (own httpd plus own PHP 8.4.26 build) yields `cookie=4096`, the official
+`php:8.4.26-apache` image (container and instance alike) yields 32 or 0 across ~4900 rows.
+That means stages 2 and 3 should be unblocked by injecting a known chunk rather than waiting
+for a fresh leak, which is the `--cookie-file` bypass in `exploit.py` (load raw bytes into
+`chunk` before the stage-1 loop at ~line 663 of `main()`).

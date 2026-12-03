@@ -1,0 +1,3 @@
+huge=1	shell/out/offsets.env [*] offsets: zif=0x59d8e0 dtor=0x7b2dd0 htdata=0x690d8 [*] rotating worker over HTTP [*] stage 1: heap leak (attempt 1/2) [-] heap leak missed [*] rotating worker over HTTP [*] stage 1: heap leak (attempt 2/2) [-] heap leak missed [*] rotating worker over HTTP HEAP_LEAK_FAILED 
+huge=2	shell/out/offsets.env [*] offsets: zif=0x59d8e0 dtor=0x7b2dd0 htdata=0x690d8 [*] rotating worker over HTTP [*] stage 1: heap leak (attempt 1/2) [-] heap leak missed [*] rotating worker over HTTP [*] stage 1: heap leak (attempt 2/2) [-] heap leak missed [*] rotating worker over HTTP HEAP_LEAK_FAILED 
+huge=3	
