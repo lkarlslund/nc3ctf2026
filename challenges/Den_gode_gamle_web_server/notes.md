@@ -4107,3 +4107,65 @@ The A shape itself has three distinct signatures, which is why "did A OOM?" cann
 | no reply (`bytes=0`) | worker reset, usually the same OOM but the reply is lost |
 
 Conclusion so far: with the published off-mode constants, phase B is flat at `cookie=32` on the container and on the live instance across every knob above. The gdb view (`=== UE ...`) shows why - the cookie is a fresh 32-hex-char `php_session_create_id()` string in a 64-byte chunk, so a reclaimed chunk has to come from the *bin 64* list, which the `S` (103/8) fields and the transient per field are supposed to steer. The unpublished `tools/send_a_oom5.py` / `send_b_open.py` hold that pairing.
+
+## 131. Where the session id actually comes from, and the PoC's real stage-1 shape
+
+Fresh instance `den-gode-gamle-web-server-8c26bda6ba880cb3` created 13:42:04Z, expires 14:42:04Z, bridged through socat `8444` (exec_4630).
+
+### Reading the PHP 8.5.11 source (`tmp/phpsrc/php-8.5.11`)
+
+`ext/session/session.c`:
+
+| line | what it does |
+| --- | --- |
+| 1393 | `e_id = php_url_encode(ZSTR_VAL(PS(id)), ZSTR_LEN(PS(id)))` - the only thing that decides the reply cookie, so the leak is always `ZSTR_LEN(PS(id))` |
+| 1556 | `try_find_session_id_in_cookies()` - `PS(id) = zend_string_copy($_COOKIE["PHPSESSID"])`, `send_cookie = 0`; only runs while `PS(id)` is still NULL |
+| 1571 | `proposed_session_id_to_session_id()` - the shared copy, non-string falls back to generate + `send_cookie = 1` |
+| 1571-1590 | `php_session_initialize()` - no id: `s_create_sid()` + `send_cookie = 1`; with `use_strict_mode` a missing session file also regenerates |
+| 3200 | `MULTIPART_EVENT_FORMDATA` - a POST field named `PHPSESSID` sets `progress->sid = ZVAL_STRINGL(value)`; the `PHP_SESSION_UPLOAD_PROGRESS` field sets `progress->key` and calls `php_session_rfc1867_early_find_sid()`, which looks in COOKIE then GET and sets `apply_trans_sid` |
+| 3233 | `MULTIPART_EVENT_FILE_START` - on the *first* file: `php_rinit_session(0); PS(id) = zend_string_copy(progress->sid); PS(send_cookie) = 0;` |
+
+Consequences, all confirmed by gdb (`tmp/pn/ue4.gdb`, `tmp/pn/ue5.gdb`):
+
+- `php_session_create_id()` fires on every B even when a `Cookie: PHPSESSID=<98 chars>` is supplied, so the reply is the generated id, not our token. `session.c:1556` never finds `$_COOKIE` because the challenge page (`work/index.php`, 105 lines) is pure static HTML and never touches a PHP superglobal.
+- Field order in B decides which branch runs. With the file part **before** `PHPSESSID`/`PHP_SESSION_UPLOAD_PROGRESS` (the old default) `FILE_START` runs while `progress->sid` is still undefined, so the session is created normally: `cookie=32`. With the file part **after** both fields (`-border`) the branch runs and clears `send_cookie`: `cookie=0`.
+- The generated id's header is written by `zend_string_alloc(32)`, so a long cookie needs the *forged* 8 bytes to land on that chunk's `len`, i.e. it is a positional problem, not a bin-selection problem.
+
+### Container configuration truth
+
+`/usr/local/etc/php/conf.d/zz-php2shell.ini` (mounted read-only, so `sed -i` fails; rewrite with `sed ... > /tmp/zz.ini && cat /tmp/zz.ini > file`, and note `/var/www/html` is also read-only so `.htaccess` needs a container restart):
+
+```
+display_errors = Off        (restored to On at the end of the session)
+memory_limit = 8M
+session.save_path = "/tmp"
+session.use_strict_mode = 0
+session.use_cookies = 1
+session.upload_progress.enabled = On, cleanup = On
+session.auto_start = Off
+session.sid_length = 32
+```
+
+### New tool `bin/dgwspoc` - a faithful Go port of `exploit.py` stage 1
+
+`challenges/Den_gode_gamle_web_server/solver/dgwspoc/main.go`. It sends exactly the pair the PoC sends, which differs from our reconstruction:
+
+- **A**: 1001 fields `p%04d` = `"x"`, then `PHPSESSID` = `"\x00"`, then `PHP_SESSION_UPLOAD_PROGRESS` = `"pwn"`, then a file part `f` / `a.txt` / 64 × `A`, then one field `big` = `huge_mb` (default 12) MiB of `B`.
+- **B**: `PHPSESSID` = `SID` = `attacksessionid0001` (19 chars), `PHP_SESSION_UPLOAD_PROGRESS` = `"pwn"`, then `stage1_n` (841 on the `official` profile, 892 on `lab`) filler fields named `1000..`, values `(f"v%04d" + "x"*44)[:48]`, and finally field `1999` = a 79-byte value with `<Q 0x1000` at offset `0x10` and `'L'` at `0x18`.
+
+The per-profile `stage1_n` is the tuning knob that slides that 79-byte value onto the id chunk's `len`; it is the unpublished part of `tools/send_b_open.py`.
+
+Results: container (off mode) `200 / 3649 B / cookie=0`; instance `200 / 3750 B / cookie=32 decoded=32`, cookie `7d76828b61e0e91459ed2c254c7a99a9` (the generated id).
+
+### dgwsoff additions this stretch
+
+`-sidch` (fill character of the supplied cookie token), `-pslen` / `-psch` (length and fill of the POST `PHPSESSID` field, i.e. `progress->sid`), `-border` (emit the file part after the session fields in B).
+
+### Grids run this stretch, all `cookie=32 decoded=32`
+
+| shape | values |
+| --- | --- |
+| chunk-matched `-sidlen L -bvl L -bhdr 2 -bvaloff 0 -bvallen 16384`, instance, `-single` | L = 39, 98, 103, 231 |
+| same on the container | L = 39, 98, 103, 231 × `-bhdr` 1, 2 |
+| `-aulen` (progress value length) | 3, 8, 32, 40, 98, 127, 231, 400 |
+| `-pslen` (POST `PHPSESSID` length) × `-border` | 1, 8, 32, 40, 98, 103, 127, 231 × 0, 1 (`pslen=98 border=1` reset the worker once) |
