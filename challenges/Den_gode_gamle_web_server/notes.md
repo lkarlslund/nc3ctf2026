@@ -4750,3 +4750,26 @@ Instance docroot check: only `/index.php` exists. `/a/ /b/ /cfg.php /heap.php
 /leak.php /probe.php` each answer 404 with a 493-byte error page, so the page
 itself cannot be varied.
 
+## 144. What a stage-1 hit actually looks like
+
+The PoC's test (`chunk_base_from_cookie`, `exploit.py:318`) is not a short
+cookie: it needs the decoded cookie to be at least 1000 bytes and to contain at
+least eight little-endian words in `0x7F0000000000..0x800000000000` sharing one
+2 MiB-aligned mode. A miss is the normal 32-character hex id. So every probe
+that printed `decoded=32` was a miss, and the driver's test (`len != 32 && len
+!= len(sid)`, `main.go:511`) is a correct superset: any long cookie is a hit.
+
+This also explains why the leak is sensitive to the filler count: the reused
+chunk is the session-id *struct*, whose stale `len` field decides how many
+bytes the `Set-Cookie` header prints. A hit is a cookie of roughly the length
+of the last big string freed in that slot, and its bytes are the previous
+occupant's pointers.
+
+Container state note: `php2shell-target` now runs the challenge `libphp.so`
+(the PoC read `zif_system 0x59d8e0`, `zval_ptr_dtor 0x7b2dd0` from it, the
+instance offsets), and the container's published port moved to `127.0.0.1:8089`
+with the TLS front re-created on `8443` against it. With that module the
+container is flat too, at `-huge-mb` 0/4/8/12 and `n` 841/892, so the earlier
+leaks at `-huge-mb` 4/8/12 belong to the official-module configuration.
+
+
