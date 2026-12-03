@@ -4290,3 +4290,44 @@ length classes on the instance: `32` (PoC shape, `-huge-mb 12`, `stage1_n` 820..
 
 `bin/dgwspoc` gained `-hex`, `-bcount`, `-dumpA` (write A's response, which is how the
 warning check was done) and `-ncookies`/`-cookielen`.
+
+## 134. The Go driver's B boundary was wrong, and the instance needs its own offsets
+
+`post()` took three arguments and used the third as the multipart boundary in the
+`Content-Type` header, while `buildB()` emitted its own `BBBBBBBBBB` delimiters in the
+body. The call site passed `extraCookies(bc)` there, so for over a hundred runs B was
+sent with `boundary=o0=BBBBBBBBBB`: the parser accepted it, but every one of B's parts
+carried 11 extra bytes, which is exactly the kind of shift that decides whether the
+forged header lands on the session id.
+
+Three more small divergences from the PoC sat behind it, all now matched:
+
+- field parts now send no `Content-Type` line (only the file part sends
+  `application/octet-stream`), where the driver had added `text/plain` to every part;
+- `Connection: close` instead of `keep-alive`;
+- `Host: host:port` instead of `Host: x`.
+
+`-ncookies` now defaults to 0, so the default run really is the PoC's request pair.
+
+How it was found, which is worth repeating: `tmp/pn/cap.py` monkeypatches
+`exploit.Target.post` to record the two bodies the PoC would send, and
+`bin/dgwspoc -emit <prefix>` writes the driver's A and B. `cmp` said the bodies were
+identical, so `tmp/pn/echo.py` (a one-shot TCP sink) captured the request headers from
+each client and the diff showed the boundary at a glance.
+
+With the fix, the driver reproduces the PoC's leak on the container at the first
+attempt: `cookie=11520 decoded=7808` on `/live.php`, i.e. the same ~7.7 KB of heap the
+Python exploit reads.
+
+The leak window on the container is wide in one axis and narrow in the other. `-huge-mb`
+{4,8,12,16,20,24} all leak, so the OOM field size barely matters. `-stage1-n` does:
+841, 850, 860 and 870 leak, while 820 and 830 return the plain 32-char id.
+
+The instance carries a different `libphp.so` build than the container, so the stage-2/3
+offsets are not the ones the container run used. From `work/libphp.so`:
+`zif_system = 0x59d8e0` and `zval_ptr_dtor = 0x7b2dd0` (the container has `0x5996e0`
+and `0x7b47a0`). Saved as `tmp/pn/offsets-instance.env`; pass them with
+`--zif-offset`/`--dtor-offset` and `--no-auto-offsets` rather than `--offsets-file`.
+
+With the corrected driver the instance still returned only the 32-char class over
+`-huge-mb` {2,4,8,12,16,24} x `-stage1-n` {835,838,841,844,847}.
