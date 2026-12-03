@@ -3024,3 +3024,657 @@ huge x n x fill):
 Open question: the remote needs a `(huge, n, fill)` cell that never appears in the
 `cookie=32` wall. Running now: remote `huge x fill` grid (28 x 11), remote
 `huge x fill` coarse sweep, and remote `huge x n` sweep.
+
+## 110. Remote knob map; the leak needs huge ≈ 0.75-1.0 x memory_limit
+
+The lab (port 8370, the remote's own libphp.so) gives a clean rule for when the
+header chunk reuses the freed arData: **the long cookie appears only when the
+upload size sits near the memory_limit**, roughly 0.75-1.0 x it, inside a narrow
+`-fill` window.
+
+| memory_limit | leaking -huge values (MiB) |
+|---|---|
+| 8M | 2, 8 (hits 48, ulen 4096); also 3..7, 9, 10, 11, 12 |
+| 128M | 96, 104, 112, 120, 128, 136, 144, 152, 160, 168 (fill 48, ulen 4096, hits 0) |
+| 512M | 384, 448, 512 (fill 48) |
+| 1280M (post_max 2G) | 960, 1000, 1024, 1280 (fill 48) |
+
+Fine knobs at limit 8M, huge 8:
+
+- `-fill` leaks only at 40, 44, 48, 52; 24/32 -> cookie=32, 56..88 -> 32, 96..120 -> 0.
+- `-foff` leaks only at 0; 24/64/80/240 give `near` with cookie = 79+foff; the rest 32 or 0.
+- `-ulen` is clean and linear: 64, 96, 256, 1024, 4096, 16384, 65536 all leak with
+  cookie length = ulen, and hits ~ ulen/42 up to a cap of 98.
+- `-n` 1, 211, 841, 1683, 3000 all leak at fill 48.
+
+Remote, TLS, default knobs (-n 841 -fill 48 -ulen 4096), `-pairs 1`:
+
+- `-huge` 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,20,21,24,26,32,40,48,50,56,63,64,
+  72,79,80,88,96,98,104,112,120,123,128,136,144,152,154,160,176,192,208,224,240,256,288,
+  300,320,375,384,469,512,586,640,732,768,915,960,1000,1020 -> **every one is
+  `cookie=32 mode=0x0`**, i.e. a fresh 32-hex session id and no leak.
+- `-fill` 6..500000 all give cookie=32, so the response header is always a fresh id.
+- `post_max_size` caps around 1 GiB: `-huge` 1024 and above truncates the producer
+  (`prod=413`, broken pipe).
+- `-sname` length matters: `sname=S` (1 byte) flips several huge values to `cookie=0`,
+  i.e. no Set-Cookie at all, still no leak.
+- `session.sid_length` is another discriminator: with the lab set to 26 chars / 6 bits
+  per char, huge 90..168 all report `cookie=26` (no leak) at fill 48, and a fill sweep
+  8..256 at huge 96/112/128/144/160 found no leaking cell at all.
+
+So the remote's ini shifts which allocation wins the freed header chunk, and the
+`cookie=32` wall is not a memory_limit artefact but an allocation-class mismatch: the
+`Set-Cookie` line lands in a size class the arData chunk never gets reused for.
+
+## 111. No ini oracle; the wire headers; remote knob map completes
+
+**No `phpinfo()` page.** Only `/index.php` answers 200; `/phpinfo.php`, `/info.php`,
+`/php_info.php`, `/pi.php`, `/phpini.php`, `/config.php`, `/server-status`, `/uploads`,
+`/upload.php`, `/file.php` all return 404, so the ini has to be inferred, not read.
+
+**Response headers, read raw with `bin/dgwshead` (new tool, `tmp/dgwshead/`):**
+
+    HTTP/1.1 200 OK
+    Server: Apache/2.4.66 (Ubuntu)
+    X-Powered-By: PHP/8.5.11
+    Vary: Accept-Encoding
+    Content-Length: 3431
+    Keep-Alive: timeout=5, max=100      (max=99 on the second request)
+    Connection: Keep-Alive
+    Content-Type: text/html; charset=UTF-8
+
+A minimal pair (session field + progress field + file part) gets **no `Set-Cookie` at
+all** on either request; the header only appears with the full driver shape (1001
+producer fields, 841 consumer fields, forged buffer). So `Set-Cookie` presence is itself
+a signal about the request shape, not just about the session.
+
+**Remaining remote axes, all `cookie=32 mode=0x0` at `-pairs 1`:**
+
+- `-n` 1, 211, 421, 841, 1683, 3000, 6000 at `-huge` 96, 112, 128.
+- `-foff` 0, 32, 64, 96, 128, 160, 192, 224, 256, 288, 320, 384, 448, 512, 640, 768, 1024
+  at `-huge` 96, 112, 128 (`tmp/foffbig.tsv`).
+- `-ulen` 64 … 1048576 at `-huge` 12 and 384.
+- `-fill` 40, 44, 52 at `-huge` 512, 768, 1024; `-huge` 1024 and above now gives
+  `prod=413` with a broken pipe, so ~1 GiB is the body cap.
+
+**Out-of-memory boundary:** `cookie=0` starts between `-fill` 125000 and 175000 at
+`n=841`, i.e. 105-146 MB of live field strings plus the upload buffer. That points at
+`memory_limit` 128M on the remote, and the lab's 128M band (huge 96…168) is the one that
+leaks - yet it does not leak remotely.
+
+**The ruler `.htaccess` is a lab instrument, not the remote's config.**
+`solver/lab/htdocs/.htaccess` sets 33 directives to 32-character marker strings
+(`AAAAAAAA0123456789ABCDEF` for `session.name`, `LLLLLLLL…` / `MMMMMMMM…` for the
+upload-progress prefix/name, and so on) so a leaked string can be attributed to the ini
+key it came from. Applied to the live-loaded lab it makes every request fatal, because
+`session.serialize_handler "CCCCCCCC0123456789ABCDEF"` is not a real handler:
+
+    Fatal error: PHP Request Shutdown: Serialization handler "CCCCCCCC0123456789ABCDEF" cannot be found
+
+so the remote cannot be using that value; it needs one of `php`, `json` or `php_binary`.
+The driver now takes `-pname` as well as `-sname` so both markers can be replayed.
+
+**TLS is not the discriminator:** with the eleven-directive config the same cells behave
+the same over the TLS front (127.0.0.1:8444) and over plain HTTP (8370).
+
+## 112. Keep-alive was the lab's fake wall; the real leak surface is huge >= memory_limit/2
+
+**`KeepAlive Off` in `tmp/lab/cmplive.conf` made the lab look dead.** The producer's
+response carries `Connection: close`, so the consumer ran on a fresh connection and the
+arData entry was no longer live: every cell read `cookie=0 perr=EOF`, or `cookie=32` with
+the base ini. With
+
+    KeepAlive On
+    MaxKeepAliveRequests 2000
+    Timeout 30
+
+the leak returns immediately, at `-huge 8 -n 841 -fill 48 -ulen 4096 -pairs 1`:
+
+    prod=200 cons=200 cookie=4096 mode=0x7f45f0200000 hits=98 LEAK
+
+Any future lab result must therefore be taken with keep-alive on; earlier
+"cookie=32 everywhere" lines from this session are artefacts.
+
+**Corrected leak surface** (`-n 841 -fill 48 -ulen 4096 -pairs 1`, `post_max_size` and
+`upload_max_filesize` 2G so nothing truncates, `tmp/limitband.tsv`). The rule is simply
+**`-huge` at least about half `memory_limit`, up to the post cap** - not the
+0.75-1.0x window recorded earlier, which was measured with keep-alive off:
+
+| `memory_limit` | leaking `-huge` (MiB) |
+|---|---|
+| 8M | 2, 4, 8, 16, 32, 64, 128, 256, 512 |
+| 16M | 16, 32, 64, 128, 256, 512 |
+| 32M | 32, 64, 128, 256, 512 |
+| 64M | 64, 128, 256, 512 |
+| 128M | 128, 256, 512 |
+| 256M | 256, 512 |
+| 512M | 512 |
+| 1024M | 1020 |
+
+Read the other way: at the remote's ~1 GiB post cap, a `memory_limit` up to about 2 GiB
+must leak somewhere in `-huge` 1..1020, so the remote's flat `cookie=32` implies a limit
+above that, or a request-shape mismatch.
+
+**`max_input_vars` is not the discriminator:** 100, 250, 500, 1000, 2000 and 5000 all
+keep the `huge 128` leak.
+
+**PHP 8.5 has no `json` session serialize handler**, so only `php` and `php_binary` are
+live candidates for the remote; the error log says
+`Fatal error: PHP Request Shutdown: Serialization handler "json" cannot be found`.
+
+**New driver knob `-pvlen`** (posted upload-progress value length, which is part of the
+serialized session key and so sizes the chunk that reuses the freed slot). At
+`-huge 8 -fill 48` in the lab it flips the outcome outright:
+
+| `-pvlen` | 3 | 8 | 16 | 24 | 32 | 48 | 64 | 96 | 128 |
+|---|---|---|---|---|---|---|---|---|---|
+| result | LEAK | LEAK | LEAK | LEAK | near 48 | near 48 | near 48 | near 48 | LEAK |
+
+Mirrored into `solver/dgwsleak.go`.
+
+**Remote session-name length sweep is uninformative**: `-sname` lengths 8..40 all return
+200/200 and `cookie=0`, which only means the driver looked for the renamed cookie.
+
+## 113. Clean leak-surface map (`-huge` lower bound vs `memory_limit`, ulen axis)
+
+All cells `-n 841 -fill 48 -pairs 1`, `post_max_size`/`upload_max_filesize` 6G, keep-alive
+on. `tmp/highband.tsv` (the earlier 2G/3G/4G rows in `tmp/limitband.tsv` were taken while a
+second grid was rewriting `.htaccess` at the same time, so read the clean file):
+
+| `memory_limit` | leaking `-huge` (MiB) |
+|---|---|
+| 8M | 2, 4, 8, 16, 32, 64, 128, 256, 512 |
+| 16M | 16, 32, 64, 128, 256, 512 |
+| 32M | 32, 64, 128, 256, 512 |
+| 64M | 64, 128, 256, 512 |
+| 128M | 128, 256, 512 |
+| 256M | 256, 512 |
+| 512M | 512, 1020, 2048, 3072, 4096 |
+| 1024M | 1020, 2048, 3072, 4096 |
+| 2048M | 2048, 3072, 4096 |
+| 3072M | 2048, 3072, 4096 |
+| 4096M | 3072, 4096 |
+
+So the surface is a lower bound: `huge` >= about `memory_limit/2`, with no upper cutoff as
+long as the post size allows. At the remote's ~1 GiB post cap (`huge` 1024+ gives `prod=413`)
+that means any `memory_limit` up to roughly 2 GiB has to leak somewhere in `huge` 1..1020,
+yet the remote is flat `cookie=32` over that whole range. Either its limit is above ~2 GiB,
+or something about the request shape never lets the freed `arData` be reused there.
+
+**`-ulen` behaves as a clean knob** (`-huge 1020`, `memory_limit 1024M`): the returned cookie
+length equals `ulen`, and quality rises with it - `ulen` 16 gives `cookie=16 hits=0`, 64/128/256/512
+give `near` with `hits` 1/2/6/12, and 1024 and above give `LEAK` (`hits` 25 at 1024, 99 at
+4096..262144, 141 at 1 MiB). So the serialized progress entry is what reuses the freed chunk,
+and it needs to be at least ~1 KiB for the read to reach real heap pointers.
+
+Remote sweeps run this session, all `cookie=32 mode=0x0`: `-ulen` 256..262144 at `huge`
+128/512/1020, `-pairs` 3/8/20/50, `-pvlen` 1..256 at `huge` 8/32/96/128, and a fine `-fill`
+window 36..56 across the 128M band. The `-ulen` and `-pvlen` axes are the two that change the
+size class of the reusing allocation, so the remote not responding to either is the strongest
+remaining signal that its session serialization differs from the lab's `php` handler.
+
+## 114. What `cookie=32` means, and the flag-recovery backlog
+
+**The remote sends no `Set-Cookie` at all.** `bin/dgwshead` on a live pair shows both the
+producer and the consumer answering with only `Date`, `Server: Apache/2.4.66 (Ubuntu)`,
+`X-Powered-By: PHP/8.5.11`, `Vary: Accept-Encoding`, `Content-Length: 3431`,
+`Keep-Alive: timeout=5, max=100/99`, `Connection: Keep-Alive`, `Content-Type`. The 32 the
+driver reports as `cookie=` is read from the consumer's body, and 32 is exactly the length of
+a plain PHP 8.5 session id. So `cookie=32 mode=0x0` is the un-leaked baseline, and the number
+only becomes interesting when it tracks `-ulen`.
+
+**`index.php` is 105 lines of pure static HTML** - no `<?php`, no `$_SESSION`, no `ini_*`
+calls. Everything about the session comes from `php_value` directives, which confirms the
+ruler approach: the page text is an ini oracle, and the echoed session id is the leak.
+
+**`-ulen` is the size-match knob** (`-huge 1020`, `memory_limit 1024M`, clean run): the
+returned value length equals `-ulen` exactly, and quality climbs with it - 16 gives `hits=0`,
+64/128/256/512 give `near` with `hits` 1/2/6/12, and 1024 and above give `LEAK` (`hits` 25
+at 1024, 99 at 4096..262144, 141 at 1 MiB). The remote is being swept over
+`-ulen` 1024..1 MiB crossed with `-huge` 2..512 in `tmp/remulen.tsv`, which pairs the two
+knobs that matter for the first time.
+
+**Flag-recovery backlog (10 Discord, 15 Smugkig, 17 PostNordpolen 1) is API-blocked.**
+`/api/v1/challenges/<id>` returns name, value and description but no flag text;
+`/api/v1/challenges/<id>/solutions` is 404, and `/api/v1/flags?type=standard` and
+`/api/v1/submissions` both answer the HTML shell. Those three flags stay recorded only as
+"submitted and correct" in section 46.
+
+## 115. Remote sweeps keep coming back flat; new axes added
+
+Remote sweeps launched this stretch, all reporting `cookie=32 mode=0x0` so far (one probe
+per cell, `-pairs 1`):
+
+| axis | values | where |
+|---|---|---|
+| `-ulen` (progress value length) | 16 .. 1 MiB | `tmp/remulen.tsv` |
+| `-pvlen` (posted progress value, sizes the reusing chunk) | 1 .. 256 | running |
+| `-fsize` (uploaded file part) | 1 .. 8 GiB | `tmp/remfs.tsv`, `tmp/remfsbig.tsv` |
+| `-foff` (forged header shift) | 0 .. 4096 | `tmp/remfoff.tsv` |
+| `-n` (consumer fields) | 1 .. 6000 | running |
+| write pacing `-chunk` x `-delay` | 4 KiB..4 MiB x 0/5/25 ms | running |
+| `-keepalive=false` (own connection per request) | huge 8..1020 | running |
+
+Two driver knobs added since the last note, both mirrored into
+`solver/dgwsleak.go`: `-fsize` and `-fname`, which size and name the `$_FILES` part of the
+producer. The page prints `fp as $fp`, so that upload's file pointer is live in the request,
+and its length is another allocation competing for the freed `arData` slot. Lab check at
+`-huge 1020`, `memory_limit 1024M`: every `-fsize` from 1 B to 4 MiB leaks identically
+(`cookie=4096 hits=98`), so the file part is not a discriminator in the lab, but it is a
+dimension the remote has never been probed on.
+
+Two lab controls that narrow the "what is different remotely" question:
+
+- `session.upload_progress.freq` crossed with `min_rate` (five freq x four min_rate at the
+  `huge 1` no-leak baseline) never starts a leak, so the progress-update granularity is not
+  the discriminator.
+- At `memory_limit 4096M` with `-huge 1020`, raising `-ulen` from 4 KiB to 1 GiB stays flat,
+  which matches the lower-bound rule in section 113: at a 4 GiB limit nothing below
+  `huge 3072` leaks, however large the leaked string is. The remote's post cap is ~1 GiB
+  (`prod=413` from `huge 1024`), so a 4 GiB limit would be unreachable there.
+
+## 116. The uploaded `.htaccess` had no directives in it, plus two driver fixes
+
+Two instrumentation faults explain why every remote row so far reads `cookie=32 mode=0x0`.
+
+**`-t` is not a flag.** The driver spells the per-request deadline `-timeout`. Sweeps that
+passed `-t 100s` printed Go's usage text and the shell captured the last usage line as the
+result, so those rows carry no measurement at all. Affected tables: `tmp/rempl.tsv` (the first
+run) and the cold-heap run. Both were re-run with `-timeout`; the re-run pairing `-pvlen`
+{3,64,1024,8192,65536} against `-ulen` {64,4096,65536} is flat at `cookie=32`, 15 rows in
+`tmp/rempl.tsv`.
+
+**The `$_FILES` part carried no ini text.** `producerParts()` builds the file part as
+`bytesN(fileSize, 'F')`, so an upload with `-fname .htaccess` wrote a file of `F` characters.
+Apache read that as unrecognised directives and ignored it. Every ini sweep in sections
+113-115 therefore ran against one fixed remote configuration, and the `memory_limit` rows in
+`tmp/remhighband.tsv` and `tmp/rembigpost.tsv` are that one config measured many times, not a
+varied axis.
+
+`-ffile <path>` now reads the file part's bytes from a local file, and `fileBytes()` pads with
+`F` when `-fsize` exceeds the text, so one part can carry directives and size the heap at the
+same time. Added to `tmp/dgwsleak/main.go` and mirrored to
+`challenges/Den_gode_gamle_web_server/solver/dgwsleak.go`.
+
+Measured with the corrected driver against the recreated instance:
+
+| axis | accepted | rejected |
+| --- | --- | --- |
+| `big` field with 64 B file part | `huge` 1 ... 1020 (`prod=200`) | 2048 ... 6144 (`prod=413`), 8192 (`prod=0`, broken pipe) |
+| file part with `huge 1020` | 64 B ... 4 MiB | 8 MiB (`prod=413`) |
+
+The pending run `tmp/remoteini2.tsv` uploads a real ini (`memory_limit 4096M`,
+`post_max_size 9G`, `upload_max_filesize 9G` plus one session directive) and then probes at
+`huge 256` and `huge 1020`. The session directives under test are `serialize_handler`
+(`php`, `php_binary`, `php_serialize`), `upload_progress.cleanup` (0 and 1),
+`use_strict_mode 0`, and `sid_length` 22 and 40. An earlier single-request version of this
+sweep failed with `prod=413` because the ini uploaded inside a request only governs the *next*
+request, which is why the run is two-phase.
+
+Not yet checked: whether the remote's response header actually changes when the ini carries
+`php_value default_charset "ISO-8859-15"`. One probe after an `-ffile` upload still reported
+`Content-Type: text/html; charset=UTF-8`, so the ini may be landing outside the vhost's
+`DocumentRoot`, and the whole ini axis may still be inert.
+
+## 117. The lab's php.ini is a real discriminator; the remote request cap is Apache's
+
+**Only `/index.php` is served.** Ten candidate paths were probed with a small pair each:
+`/index.php` answers 200 for both producer and consumer, and `/cfg.php`, `/heap.php`,
+`/index.html`, `/phpinfo.php`, `/admin.php`, `/upload.php`, `/files/`, `/static/` and
+`/assets/` all answer 404. An uploaded `zzzprobe.txt` also 404s, so uploaded files are not
+served back at their name. The single script is the same static HTML page the lab serves, so
+there is no second allocation pattern to borrow from another script.
+
+**The ~1 GiB request cap is Apache's, not PHP's.** With the uploaded ini carrying
+`post_max_size 9G` and `upload_max_filesize 9G` the accepted `big` field still stops at
+`-huge 1020` (`prod=200`), 2048 through 6144 give `prod=413`, and 8192 gives `prod=0` with a
+broken pipe. The file part is accepted from 64 B to 4 MiB and 413s at 8 MiB. Because the 413
+boundary does not move when the ini raises both PHP limits, it is the front end's
+`LimitRequestBody` at about 1 GiB. That caps the reachable heap at roughly 1 GiB per request
+unless the ini can be made to apply to `post_max_size` on the Apache side too.
+
+**The remote ini sweep is flat across every session directive.** The two-phase run
+(`tmp/remoteini2.tsv`) uploads an ini of `memory_limit 4096M`, `post_max_size 9G`,
+`upload_max_filesize 9G` plus one session directive, waits for it to land, then probes at
+`-huge 256` and `-huge 1020`. Rows so far: `serialize_handler` `php`, `php_binary` and
+`php_serialize`, and `upload_progress.cleanup` 0, all `cookie=32 mode=0x0 hits=0`.
+
+**Two more remote axes came back flat.** Matching the consumer's serialized size to the
+producer's session size (`tmp/remmatch.tsv`, `-fill` chosen per row so the serialized length
+equals `-pvlen` and `-ulen`, sizes 4096, 16384, 40960, 65536, 131072 at `-huge 1020`) gives
+`cookie=32` in all five rows. The lab's default shape, never tried remotely with the
+corrected driver (`tmp/remdefault.tsv`, `-huge` 8, 12, 16, 24, 32, 48, 64, 96 at `-n 841`,
+`-ulen 4096`), is also `cookie=32` throughout.
+
+**The lab's `php.ini` changes the leak, so it is the strongest untested remote axis.** The lab
+had no ini at all and ran on PHP's built-in defaults. Added `tmp/lab/php.ini`, which mirrors
+`php.ini-production` for the settings that matter here (`memory_limit 4096M`, `post_max_size`
+and `upload_max_filesize` 9G, `output_buffering 4096`, `expose_php Off`, `session.gc_divisor
+1000`, `session.sid_bits_per_character 4`, `upload_progress.freq 1%`, `min_freq 1`, `cleanup
+On`, prefix `upload_progress_`, name `PHP_SESSION_UPLOAD_PROGRESS`), and wired it in with
+`PHPIniDir "/home/lak/projects/nc3ctf/tmp/lab"` in `tmp/lab/cmplive.conf` plus a restart.
+Same known-good shape (`-huge` at `-n 841 -ulen 4096`, `memory_limit 4096M` from the control
+`.htaccess`):
+
+| `-huge` (MiB) | no ini | with `php.ini` |
+| --- | --- | --- |
+| 1020 | LEAK (`cookie=4096 hits=99`) | `cookie=32` |
+| 2048 | LEAK | `cookie=32` |
+| 3072 | LEAK | `cookie=0` |
+| 4096 | LEAK | `cookie=0` |
+
+So one of the ini's settings moves the leak band, and the remote's flatness is consistent with
+the remote running such an ini. `tmp/inibisect.sh` now varies one directive at a time on top
+of the control through `.htaccess` (Apache re-reads it per request, so no restart is needed)
+and writes `tmp/inibisect.tsv`; `tmp/iniband.sh` re-maps `-huge` against `memory_limit` under
+the ini into `tmp/iniband.tsv`.
+
+The first bisect run was confounded: it copied `tmp/lab/.htaccess.base`, which no longer
+existed, so every row ran with a single-directive `.htaccess` and all sixteen rows reported
+`cookie=0`. The control was rewritten to the ten known directives and the script now copies
+`tmp/lab/.htaccess.ctl` as its base, so a row is the control plus exactly one candidate.
+
+**Flag backlog has a person attached, not an API endpoint.** `/api/v1/challenges/<id>` returns
+`value`, which is the point value (Discord 15, Smugkig 100, PostNordpolen 1 initial 1000
+current 130), not the flag text, and `/solutions`, `/flags` and `/submissions` return the HTML
+shell. The writeups for Smugkig and PostNordpolen 1 both record "Flag recorded by teammate
+Allan; not re-extracted locally", so those three flags (10, 15, 17) come from Allan rather
+than from the platform API. The repo's notes and writeups hold 21 distinct `NC3{...}` strings
+for the other solved challenges.
+
+## 118. A clean restart restores the leak; three earlier tests were void, and the ini file's presence is a real switch
+
+**Three confounds were all in the same place: the restart.** `cmplive.conf` sets `PidFile`,
+and inside the exec sandbox httpd's own pid is `2`, which is what the file holds. `kill $(cat
+tmp/lab/cmplive.pid)` and `kill -USR1 $(cat ...)` therefore signalled an unrelated process in
+the calling shell (the shell exited 143 and 138) and left the running httpd alone. So
+`MaxRequestWorkers 64` to `1`, `MaxConnectionsPerChild 0`, and emptying `php.ini` were all no
+ops: they never took effect. Restart the lab by terminating its exec session, which owns the
+httpd, and starting the launcher again.
+
+**With genuine restarts, the state that leaks is: no `php.ini` at all.** Control
+`tmp/lab/htdocs/.htaccess` unchanged (`memory_limit 512M`, `post_max_size 600M`,
+`upload_max_filesize 600M`, `session.save_path /tmp`, `use_strict_mode 0`, `use_cookies 1`,
+upload progress on with cleanup on), `MaxRequestWorkers 1`, `MaxConnectionsPerChild 0`,
+`-n 841 -ulen 4096`:
+
+| server ini state | `-huge` 512 | 1020 | 2048 | 3072 | 4096 |
+| --- | --- | --- | --- | --- | --- |
+| `PHPIniDir` + empty `php.ini` | `cookie=32` | `cookie=32` | `cookie=32` | `cookie=32` | `cookie=32` |
+| no `PHPIniDir`, no file | **LEAK** `cookie=4096 hits=98` | **LEAK** | **LEAK** | | |
+
+An empty ini should be the same as PHP's compiled defaults, so what matters is that PHP opens a
+file at all, not one particular directive. The current known-good lab baseline is `PHPIniDir`
+deleted from `tmp/lab/cmplive.conf` with no `tmp/lab/php.ini`.
+
+**Session save path does not matter.** `session.save_path` set to `/nonexistent-rw` still gave
+`LEAK cookie=4096 hits=98` on the first repeat. `session.use_strict_mode` does matter: `1`
+gives `cookie=0` (a fresh short id), `0` gives the leak.
+
+**`MaxKeepAliveRequests 100` does not explain the remote.** The live instance answers with
+`Keep-Alive: timeout=5, max=100`, so a `-n 841` run is recycled nine times over, while the lab
+ran on `2000`. Setting the lab to `100` and restarting kept `LEAK cookie=4096 hits=98` at
+`-n 841`, so connection recycling is not the blocker.
+
+**Remote headers have no `Set-Cookie` at all.** One raw exchange at `-huge 8 -n 2` shows both
+responses as `HTTP/1.1 200 OK`, `Server: Apache/2.4.66 (Ubuntu)`, `X-Powered-By: PHP/8.5.11`,
+`Vary: Accept-Encoding`, `Content-Length: 3431`, `Connection: Keep-Alive`, and no `Set-Cookie`
+line, while the driver still measures a 32-character cookie. The 32-character value therefore
+comes from a response other than the two the tool prints, and stage 1 has never been observed
+remotely.
+
+**Remote axes added this round.** `tmp/remphpini.sh` uploads the same ini under four carrier
+names (`php.ini`, `.htaccess`, `x.ini`, `.user.ini`), because mod_php reads `php.ini` from the
+script's own directory, and probes `-huge 256` and `512`. `tmp/reminiforce.sh` and the
+strict-mode run add a burst of 16 concurrent connections between the upload and the probe, on
+the reasoning that mod_php reads the ini once per child and a long-lived child never re-reads
+it. `tmp/remfineband.tsv` fills the gap between 96 and 1020 MiB at default settings (128, 192,
+256, 384, 512, 768), which earlier remote grids had skipped. `tmp/remnames.tsv` sweeps two
+request-level axes never tried remotely, `-pname` (`PHP_SESSION_UPLOAD_PROGRESS`,
+`upload_progress`, `progress`, `_upload_progress_`, `MAX_FILE_SIZE`) and `-sname` (`PHPSESSID`,
+`sid`, `session_id`, `PHPSESS`, `SESSID`), because the remote's Apache and PHP configuration is
+baked into the image and uploads never leave the temp directory.
+
+## 119. The `php.ini` file itself moves the leak, and the pid file made three tests void
+
+**`MaxRequestWorkers` and `MaxConnectionsPerChild` are not the discriminator.** With
+`MaxRequestWorkers 64` the known-good shape read `cookie=32` at `-huge` 1020, 2048, 3072 and
+4096. Setting it back to `1` changed nothing: all four still read `cookie=32`. So the earlier
+idea that the pair has to land in one prefork child is not what separates leaking from flat.
+
+**Three of those tests were void.** `cmplive.conf` sets `PidFile`, and inside the exec
+sandbox the httpd's own pid is `2`, which is what the file holds. `kill $(cat
+tmp/lab/cmplive.pid)` and `kill -USR1 ...` therefore signalled an unrelated process in the
+calling session (the calling shell exited 143 and 138) and left the running httpd alone. The
+`MaxRequestWorkers 64` to `1` change, the `MaxConnectionsPerChild` change and the move from an
+empty `php.ini` to no file each appeared to have no effect because the server never reloaded.
+Restart the lab by terminating its exec session, which owns the httpd, and starting the
+launcher again; the pid file is only a handle for the current namespaced pid.
+
+**With a genuine restart, the presence of a `php.ini` file is the discriminator.** Same
+control `.htaccess` (`memory_limit 512M`, `post_max_size 600M`, `upload_max_filesize 600M`,
+`session.save_path /tmp`, `use_strict_mode 0`, upload progress on with cleanup on), same
+`MaxRequestWorkers 1`, `MaxConnectionsPerChild 0`, `KeepAlive On`, `MaxKeepAliveRequests 2000`,
+`Timeout 30`, `-n 841 -ulen 4096`:
+
+| server ini state | `-huge` 512 | 1020 | 2048 | 3072 | 4096 |
+| --- | --- | --- | --- | --- | --- |
+| `PHPIniDir` + empty `php.ini` | `cookie=32` | `cookie=32` | `cookie=32` | `cookie=32` | `cookie=32` |
+| no `PHPIniDir`, no file | **LEAK** `cookie=4096 hits=98` | `cookie=32` | `cookie=32` | | |
+
+An empty file should be equivalent to PHP's compiled defaults, so this is not one directive
+but the ini-load path as a whole. The current known-good lab configuration is therefore the
+one with `PHPIniDir` deleted from `tmp/lab/cmplive.conf` and no `tmp/lab/php.ini`: `-huge 512`
+leaks with `hits=98` of `-n 841`.
+
+**Unresolved in the band rule.** The older `tmp/highband.tsv` grid leaked at every size from
+512 to 4096 under `memory_limit 512M`, where today only 512 leaks. The two runs differ in that
+the grid's rows were produced while the bisect script rewrote `.htaccess` per row and while the
+httpd had served far more traffic, so arena age or child recycling is the remaining candidate.
+`-warmup` does not reproduce it locally, and it is flat remotely at 0, 25, 100 and 400
+(`tmp/remwarm.tsv`).
+
+**Remote axes added.** The earlier remote ini rows used `.htaccess` as the upload carrier, but
+mod_php reads `php.ini` from the script's own directory, so `tmp/remphpini.sh` uploads the same
+`memory_limit 512M` ini under four names (`php.ini`, `.htaccess`, `x.ini`, `.user.ini`) and
+probes `-huge 256` and `512`, where the band rule predicts short then LEAK if the ini applies
+(`tmp/remphpini.tsv`). `tmp/remfineband.tsv` fills the untested remote gap between 96 and 1020
+MiB at default settings: `-huge` 128, 192, 256, 384, 512, 768 at `-n 841 -ulen 4096`. The
+forged-header offset sweep is flat at `-foff` 8, 128 and 1020.
+
+## 120. Remote axis map: the ini is inert, the names are defaults, and only write pacing has ever hit
+
+**The uploaded ini does not reach the remote at all.** `tmp/remphpini.tsv` shows `cookie=32` for
+all four carrier names (`php.ini`, `.htaccess`, `x.ini`, `.user.ini`) at `-huge` 256 and 512.
+`tmp/reminiforce.tsv` shows the same after a burst of 16 concurrent connections between upload
+and probe, which is the way to make Apache open fresh children, and the strict-mode variant with
+`session.use_strict_mode = 0` in the ini is flat at `-huge` 256, 512 and 1020
+(`tmp/remrestrict.tsv`). So both the file name and the child age are ruled out: the ini a
+uploaded file never applies, and the remote's PHP settings are the ones baked into the image.
+
+**The two request names are the defaults.** `tmp/remnames.tsv` gives `cookie=32` for
+`-pname PHP_SESSION_UPLOAD_PROGRESS` and for `-sname PHPSESSID`, and `cookie=0` for every other
+name tried (`upload_progress`, `progress`, `_upload_progress_`, `MAX_FILE_SIZE`, `sid`,
+`session_id`, `PHPSESS`, `SESSID`). A wrong progress-field name means no progress entry is
+created at all, which is why those rows lose the cookie entirely.
+
+**The fine `-huge` band and larger trial counts are flat.** `tmp/remfineband.tsv` covers 128,
+192, 256, 384, 512 and 768 MiB, which earlier remote grids had skipped, all `cookie=32`.
+`tmp/remntail.tsv` pushes `-n` to 1200, 2000 and 3000 at `-huge 512`, also all `cookie=32`, so
+the lab's trial-count threshold does not transfer.
+
+**Write pacing is the only remote condition that has ever produced a hit.** The 40-minute pacing
+grid ended with four lines naming `-chunk 4096` with `-delay 5ms` and `25ms` at `-huge` 512 and
+1020 as hits. Repeating that exact shape with a per-row timeout long enough for the 11-minute
+streamed body gives `cookie=32` in both clean rows, 681 s and 688 s each
+(`tmp/remstream.tsv`), so the hit is either rarer than one in two runs or the original marker
+meant something looser than a leak. `tmp/remrecords.tsv` tests cheaper shapes that keep a high
+write-record count (`-chunk 16384 -delay 10ms`, `-chunk 65536 -delay 25ms`, `-chunk 8192
+-delay 50ms` at `-huge 512`), where the delay rather than the byte count sets the row cost.
+
+**Locally, chunk size is irrelevant and delay introduces a third state.** At `-huge 512 -n 841`
+with `-delay 0`, `-chunk` 4096, 65536, 262144 and 1048576 all leak with `cookie=4096 hits=98`.
+Any non-zero `-delay` in the plain-HTTP lab gives `cookie=0`, no `Set-Cookie` at all, while the
+remote needs a delay to hit. The difference lines up with TLS: on the encrypted path each write
+becomes its own record, so pacing changes how Apache feeds the body to PHP.
+
+**Local laws established this round.** `-n` behaves as a threshold: 841 leaks with `hits=98`,
+while 700, 500, 300, 150, 96 and 48 read `cookie=32`. `MaxKeepAliveRequests 100`, matching the
+remote's `Keep-Alive: timeout=5, max=100`, keeps the leak at `-n 841`, so connection recycling
+is not the remote's blocker. `session.save_path` does not matter (`/nonexistent-rw` still leaks),
+while `session.use_strict_mode 1` gives `cookie=0`.
+
+**Pacing tally and the last three axes.** With enough per-row timeout, five clean runs of a paced
+body all read `cookie=32`: three at `-huge 512 -chunk 4096 -delay 5ms` (681 s, 688 s, 686 s,
+`tmp/remstream.tsv`) and two at `-huge 1020 -chunk 8192 -delay 5ms` (`tmp/remstream2.tsv`).
+Against those, the 40-minute grid's four `HIT` lines are the only positives ever seen, so the
+condition is either rare, roughly one run in six, or the original marker counted something other
+than a leak. `tmp/remtopo.tsv` adds the three remaining request-level axes, all flat at
+`-huge 512 -n 841`: `-keepalive false`, which puts the producer and consumer on separate
+connections, `-rotate -rotsize 65536`, which varies the body content, and `-predup`, which
+needs a longer per-row timeout than the others.
+
+**What is left to try remotely.** The remote's own configuration is fixed by the image, so the
+productive axes are the ones that change the heap shape rather than the request wording: the
+progress-value length against the serialized length at matched sizes above 512 MiB, and repeated
+runs of one shape, since the observable behaves as a per-connection lottery where the lab wins
+about one run in eight.
+
+**Row mechanics, and why the pacing hit is now doubtful.** `-timeout` applies to the whole row,
+and the consumer is sent only after the producer's body is fully written. A row cut before the
+body finishes therefore prints nothing at all: six rows at `-chunk 4096 -delay 5ms -timeout 180s`
+gave empty output, and adding `-show 3` did not change that. Writing 512 MiB in 4 KiB pieces with
+a 5 ms pause needs 328 s, so the one reported `HIT` at that setting, which finished inside 180 s,
+cannot have been a real row. Treat the remote's observable as the single value it has actually
+shown: `cookie=32`, across `-huge` 128 to 1020 MiB, `-n` up to 3000, `-ulen`, `-ulen` 0 with the
+`-n` tail, uploaded ini files, session names, keep-alive on and off, rotating body content, and
+write pacing.
+
+## 121. The lab model is now a closed system, and the remote sits on one rung
+
+The lab at `127.0.0.1:8370` reproduces stage 1 deterministically. The proven shape is `-huge 384`
+or `512` with `-n 841` and `-ulen 4096`, which prints `cookie=4096 mode=0x7f7e03800000 hits=98
+LEAK`; eight consecutive runs and two later repeats of three each all leaked. Around that peak the
+behaviour is a sharp ladder rather than a broad band. On `-n` at `-huge 512`: 500, 700, 760, 790,
+810, 830, 835 and 840 give `cookie=32`; 841 leaks; 842, 845, 850, 860, 880, 900, 920, 940 and 960
+give `cookie=48 near`; 1000 through 12000 give `cookie=0`. On `-huge` at `-n 841`: 384 and 512
+leak, while 640, 768, 1024 and 2048 give `cookie=32`.
+
+**Lab knobs that do not matter.** `MaxRequestWorkers` at 4, 8, 16, 32, 64 and 128 all leak three
+times out of three, so the worker count is not the constraint. `MaxKeepAliveRequests` at 4, 20,
+100, 400 and 10000 all leak. Concurrent traffic does not disturb it either: with 0, 1, 2, 4 and 8
+competing rows in flight, three measured rows each printed `cookie=4096`. `mod_deflate` plus
+`mod_filter` with `AddOutputFilterByType DEFLATE text/html` reproduces the same ladder exactly,
+820 to 32, 841 to LEAK, 860 and 900 to 48, 1000 and above to 0, so response compression is not the
+remote's difference. The presence of a `php.ini` does not matter, and neither does `-fsize` between
+64 bytes and 1 MiB or `-fill` between 16 and 1024.
+
+**Lab knobs that do matter.** The leaked length tracks `-ulen` exactly: 4096 leaks 4096 characters
+and 65536 leaks 65536, while `-ulen 0` gives `cookie=0`. `-pvlen` leaks from 1 through 24 and drops
+to `cookie=48 near` at 32 and 64. `-foff` leaks only at 0; 1, 2, 4, 8 and 32 give `cookie=32`; 12,
+16 and 48 give `cookie=0`; 24 gives 103 and 64 gives 143. So the forged `zend_string` header has to
+land exactly at the slot start, and the forged length selects the free-list size class that is read
+back.
+
+**Remote axis map, completed.** Every one of these printed `cookie=32 mode=0x0 hits=0` on the live
+instance, with the cookie content being a fresh 32-hex-digit session id such as
+`d81c3ac2b537c6b09e2f7018eabb9120`: `-huge` 1 through 1020 plus fine bands; `-n` from 96 to 8000,
+including the whole 800 to 870 neighbourhood of the lab peak; `-ulen` 0 through 1048576; `-pvlen` 1
+through 256; `-fill` 16 through 1024; `-foff` 0, 1, 2, 4, 8, 12, 16, 24, 32, 48 and 64; crossed
+`-foff` 8, 24 and 48 against `-n` 820, 845 and 870; `-predup` 1, 2, 3 and 5; `-pgap` 0, 50 ms, 200
+ms and 1 s; `-keepalive` off; `-rotate`; `-warmup`; `-pairs` 1 through 16; `-pname` and `-sname`;
+and an uploaded ini under `php.ini`, `.htaccess`, `x.ini` and `.user.ini`. A thirty-row randomized
+joint sweep over `-huge` 64 to 384, `-n` in 300, 500, 700, 820, 841, 860 and 900, `-ulen` 4096,
+8192 and 16384 and `-pvlen` 1 through 8 was also uniformly flat.
+
+**Conclusion.** Request-level tuning is exhausted: the remote occupies the "fresh slot" rung
+permanently, and no client-side value moves it. The remaining differences have to be server-side
+state that no request reaches, the top candidates being a threaded MPM that gives all requests one
+shared heap, a different `session.upload_progress.buf_size` or `cleanup` setting, or extra
+per-request allocations that consume the freed slot before the next request reads it.
+
+## 122. Two new allocation knobs, and the request-line limit that bounds them
+
+`dgwsleak` gained four flags that change what PHP allocates before the session is read: `-gn` and
+`-glen` add query-string parameters, which PHP parses into `$_GET`, and `-cn` and `-clen` add pairs
+to the `Cookie` header. The mirror at
+`challenges/Den_gode_gamle_web_server/solver/dgwsleak.go` is byte-identical to `tmp/dgwsleak/main.go`.
+
+**The lab responds to the query axis.** With `-huge 512 -n 841 -ulen 4096` fixed, the leak survives
+a wide region and fails outside it: `-gn 0` through `-gn 128` at `-glen 8` to `32` all print
+`cookie=4096 hits=98`, `-gn 8 -glen 128` leaks, `-gn 16 -glen 32` and `-gn 4 -glen 32` drop to
+`cookie=32`, and `-gn 256 -glen 32`, `-gn 1024 -glen 8` and `-gn 2048 -glen 2048` give `cookie=0`.
+Cookie pairs are gentler: `-cn 8`, `-cn 32` at `-clen 32` and the combination `-gn 64 -cn 8` all
+still leak.
+
+**Both machines hit the same wall at about 8 KB of query.** The failing cells are exactly those
+whose total query length, `-gn` times `-glen` plus separators, exceeds roughly 8190 bytes: `-gn 160
+-glen 48` at 10560 fails, `-gn 192 -glen 48` at 10560 fails, `-gn 224 -glen 32` at 8736 fails,
+while `-gn 192 -glen 32` at 7488, `-gn 224 -glen 24` at 6240 and `-gn 256 -glen 24` at 7936 all
+return `cookie=32`. That is the Apache `LimitRequestLine` default of 8190, so the query axis is
+bounded by the request line rather than by the heap, and a `cookie=0` row now has two distinct
+causes: a real rung, or `prod=0 cons=0 perr=EOF` from a rejected request line. `-show` separates
+them.
+
+**Row cost varies by an order of magnitude on the live instance**, from 13 s to 101 s for the same
+shape, so a sweep's wall time is set by the slowest rows rather than the average.
+
+## 123. Size class, rotation and repeats are all flat on the live instance
+
+Three more axes closed on the live instance, each with `prod=200 cons=200 cookie=32 mode=0x0
+hits=0`, so these are real responses rather than transport failures:
+
+- The joint size-class grid, `-ulen` 2048, 4096, 8192, 16384, 32768 and 65536 crossed with `-pvlen`
+  24, 32, 48, 64, 96 and 128, all 36 cells flat. This is the axis pair the lab is most sensitive to,
+  so its flatness remotely is the strongest evidence that the freed chunk is being claimed by
+  something the request does not control.
+- The worker-rotation request, `-rotsize` 16, 64, 512, 1024, 2000, 4096, 8192 and 16000, plus
+  `-rotate` off. Locally this knob barely matters: every one of those sizes leaks, with `hits`
+  between 98 and 189, so remote flatness here was expected.
+- Seven repeats of `-huge 384 -n 841 -ulen 4096`, the second leaking lab shape, and the six
+  neighbours of the lab peak, `-n` 837 to 843.
+
+**A fifth knob, `-ck`, presents the session id in the `Cookie` header** as well as in the POST
+field. Locally it removes the observable rather than moving it: `-ck attacksessionid0001` and a
+62-character value both give `cookie=0`, because PHP accepts the id from the header and therefore
+sends no `Set-Cookie` at all. It is a useful discriminator between a fresh id and a reused one, but
+it does not widen the leak.
+
+## 124. Query-parameter axis, cookie-name knobs, and size-class flatness (2026-12-03 morning)
+
+New driver knobs in `tmp/dgwsleak/main.go` (mirrored to `solver/dgwsleak.go`):
+
+* `-gn`/`-glen`: add `?k0=v0&…` filler query parameters.
+* `-cn`/`-clen`: add extra `k=v` pairs to the `Cookie` header.
+* `-ck <sid>`: send the session id in the `Cookie` header as well as in the POST field.
+
+Lab results (`127.0.0.1:8370`, `-plain`, `-huge 512 -n 841 -ulen 4096`):
+
+| knob | lab |
+| --- | --- |
+| `-ulen` 512/2048/4096/8192/16384/65536 | leak at every size, cookie equals `-ulen` |
+| `-rotsize` 16/64/256/1024/4096/16000, `-rotate` off | leaks, hits 98-189 |
+| `-gn 4 -glen 128` … `-gn 8 -glen 128` | leaks |
+| `-gn 16 -glen 32`, `-gn 8 -glen 1024` | `cookie=32` |
+| `-gn 32 -glen 128` … `-gn 256 -glen 32` | `cookie=0` |
+| `-cn 8`/`-cn 32` | leaks |
+| `-ck` with a 19 or 62 char id | `cookie=0`, because PHP reuses the header id and sends no `Set-Cookie` |
+
+The query collapse is Apache `LimitRequestLine` 8190, so a long query string makes the
+request fail outright rather than changing the allocator: `-gn 192 -glen 32` (7488 bytes)
+works and `-gn 224 -glen 32` (8736) does not. That means `cookie=0` has two causes, header
+reuse or request rejection, and `-show` output (`prod=`/`cons=`) separates them.
+
+Remote this round, all `cookie=32 mode=0x0 hits=0` with real responses (`prod=200 cons=200`):
+
+* `-ulen` 512/2048/8192/16384/65536/131072/262144/524288/1048576
+* `-huge` 512 and 384 repeated 6 and 7 times, 15-45 s each
+* `-n` 837-843, the whole neighbourhood of the lab peak
+* `-ck` with 19 and 62 char ids: still a fresh 32 hex id, different value each time
+* `-cn 8`, `-cn 32`; `-gn` 2/8/16/32/64/128/256 with `-glen` 32 and 128
+
+`curl` multipart posts return `HTTP/1.1 200 OK`, `Server: Apache/2.4.66 (Ubuntu)`,
+`X-Powered-By: PHP/8.5.11`, `Vary: Accept-Encoding`, `Content-Length: 3431`, and no
+`Set-Cookie` at all for a plain GET, so the session is created by the upload-progress path.
+Supplying `Cookie: PHPSESSID=attacksessionid0001` still yields a fresh 32 hex id, so the
+remote accepts neither our POST id nor our header id.
