@@ -5860,3 +5860,113 @@ running from a file.
 
 `tmp/remrand99.tsv` (exec_5611) is past 125 rows with no `near` and no `LEAK`. Its only non-32 rows
 are the transport rows already described in section 152.
+
+## 155. Two live axes on the stage-2 response: the value fill byte and the knob index
+
+The stage-2 response in the private lab had been stuck on one pair of observations, `500 571
+ef5cc4926e43f52c` or the baseline `200 3431 865d9a2f3a09e5bd`, and eleven parameter combinations
+reproduced the 500 exactly. Two new axes in `chainbuild` separate them.
+
+**Axis one: `-fill`.** `chainbuild` builds each `php_value` string as `make([]byte, valueLen)`, so
+every byte the chain does not write was zero. The new `-fill <byte>` flag pre-fills the fresh value
+before any word lands on it. Sweeping the fill byte with everything else fixed (libphp base
+`0x7fb87f400000`, anchor `0x7fb882e08158`, `-stride 0xa0 -voff 24 -text-off 24 -vlen 120 -ptrbytes
+6`, table `tmp/lab/vals-a0.txt`) gives a clean split:
+
+| `-fill` | response |
+|---|---|
+| `0x00` | `500 571 ef5cc4926e43f52c` |
+| `0x41`, `0x7f`, `0x30`, `0xc3`, `0x01` | `200 3431 865d9a2f3a09e5bd` |
+
+So the 500 is not the chain running: it is the value's *untouched tail*. A run of zeros there makes
+Apache store the string as effectively empty, and the empty `php_value` is what produces the error
+page. Any non-zero fill gives the ordinary page. That also means the 571-byte digest was never
+evidence about the chain, which is why eleven chain variations shared it.
+
+**Axis two: which knob carries the chain.** With `-fill 65` fixed, moving the chain to a different
+`php_value` changes the response, so the knob index is real information. `chainbuild` takes the
+chain anchor from `-heap`, and value `k` sits at `anchor + 0xa0*(k-3)`, so each knob is one flag
+change.
+
+| knob | name | response with `-fill 65` |
+|---|---|---|
+| 3 | `session.referer_check` | `200 3431` |
+| 4 | `session.cookie_path` | `200 3431` |
+| 5 | `session.cookie_domain` | `200 3431` |
+| 8 | `include_path` | `500 571` |
+| 9 | `default_charset` | `500 571` |
+| 11 | `session.upload_progress.prefix` | `200 3431` |
+| 12 | `session.upload_progress.name` | `200 3431` |
+
+`include_path` and `default_charset` are the two knobs whose corrupted entry changes what the
+request returns. Both are `PHP_INI_ALL` entries with an `on_modify` that affects request handling
+(`default_charset` sets the output encoding), which fits a corrupted entry being read during the
+request rather than only at config parse. These two are the knobs to work: a third response digest
+on one of them would be the chain actually producing output.
+
+Current best invocation, recorded so a re-measure reproduces it:
+
+```
+./bin/chainbuild -stage chain -base $((16#7fb87f400000)) -heap $((16#<anchor+0xa0*(k-3)-24>)) \
+  -stride $((16#0a0)) -voff 24 -text-off 24 -vlen 120 -fill 65 -ptrbytes 6 \
+  -vals tmp/lab/vals-a0.txt -flag-path /etc/flag.txt -out tmp/lab/spec-k<k>.json
+python3 -c "import json;json.dump(json.load(open('tmp/lab/spec-k<k>.json'))['values'],open('tmp/lab/ovr-k<k>.json','w'))"
+VL=120 DOC=$PWD/tmp/lab2/htdocs OVERRIDES=$PWD/tmp/lab/ovr-k<k>.json python3 tmp/lab/mkhtclean.py
+```
+
+The instance lease was extended and now runs to `2026-12-03T18:01:49Z`.
+
+## 155 - Additive ini search, the randomised-hunt correlations, and the layout axes (2026-12-03 17:05Z)
+
+Lease: `extend` at 17:01:48Z gave `expires_at 2026-12-03T17:55:31Z`, same
+hostname, so the pod and its warm prefork children were kept. Two bridges are
+still live and usable in parallel: my socat on `127.0.0.1:8444`
+(`exec_5278`) and the sibling's on `127.0.0.1:8446` (`exec_5191`).
+
+### Additive ini search on lab3 (`tmp/lab3add.tsv`)
+
+`tmp/lab3/addht.py` writes the 8 accepted base `php_value` lines from
+`tmp/lab/mkhtclean.py` plus exactly **one** of the 26 padded groomer lines, so
+the question was whether a single ini entry is what turns the leak on. One leak
+row per variant (`-huge 64 -ulen 4096 -n 841 -fsize 64 -foff 0 -pairs 4
+-warmup 4 -plain`, lab3 on 8373):
+
+| variant | cookie |
+|---|---|
+| `base` (8 lines only) | 32 |
+| `add=0` (`session.name`, padded) | 0 (`cname=""`, the name changed) |
+| `add=1` … `add=25` (one groomer line each) | 32 |
+
+Conclusion: no single groomer entry produces the long cookie, so the recorded
+`cookie=4096` capture needs either a combination of groomer lines or something
+that is not in this 26-line list at all. `add=0` only shows that `-sname` must
+match the padded stored `session.name` to read any cookie.
+
+### Randomised hunt correlations (`tmp/remrand99.tsv`, 189 rows)
+
+`-rand 500 -seed 99` against 8444 finished with **0 rows outside
+{cookie=32, cookie=0}**, so the instance still never returns a long or non-hex
+cookie. Correlating the cookie class against each randomised knob shows the
+axes are uncorrelated (every value appears in both classes), except the known
+`ckx` cliff: `ckx` up to 6142 keeps the 200/200 round trip, `ckx=9214` rows are
+the reset class (`cookie=0`).
+
+### Layout axes now covered on the instance
+
+* Query-string axis `tmp/remq.tsv` (`-gn` {0,1,8,64,256,1001,2048} x `-glen`
+  {8,64,256}, cheap shape `-huge 32 -ulen 4096 -n 841 -fsize 64 -foff 0 -pairs
+  4 -warmup 4`): every row `cookie=32 prod=200 cons=200`, 1.8-5.2 s. `$_GET`
+  entries are allocated before the script starts the session, so this was the
+  cleanest remaining "what sits in front of the id chunk" knob and it is flat.
+* Exact lab leak tuple across `huge` `tmp/remhg.tsv` (`-huge`
+  {8,16,24,32,48,64,96,128,192,256} x `-n` {500,841,1489}, `-ulen 4096 -fsize
+  64 -foff 0 -pairs 4 -warmup 4` via 8446): every row `cookie=32`, 0.9-2.4 s
+  for the small sizes. So the tuple that leaks in a single-worker lab does not
+  leak in any of the ten `huge` sizes on the instance either.
+
+Together with §152-§154 (extra-cookie bytes, upload length fine sweep,
+stride-aligned `-fsize`, huge-512 gap, the PoC's own stage-1 knobs) the
+instance's stage-1 response is `cookie=32` for every request-shape choice
+tested, while the same binaries leak in the private lab. The remaining
+unexplained variable is therefore per-child heap state, not request shape and
+not a single ini entry.
