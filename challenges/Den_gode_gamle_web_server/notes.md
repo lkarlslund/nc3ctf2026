@@ -5506,3 +5506,120 @@ the id lands in. Request-side knobs tried so far: `ulen`, `n`, `fill`, `foff`, `
 `fname`, `fparts`, `pvlen`, `pname`, `sname`, `gn/glen`, `cn/clen`, `ck`, `sid`, `ppos`,
 `churn`, `predup`, `huge`, `pairs`, `warmup`, `rotate`, `keepalive`, `delay`, `chunk`,
 `expect`.
+
+## 134 zend_alloc layout, stride 0x38, and the -vlen axis
+
+`tmp/lab2/htdocs/heap.php` (copy of the lab copy, served on 8371) reads the live prefork worker over HTTP, so layout is measured, not modelled.
+
+- Worker maps this boot: `libphp.so` text base `0x7f1947e00000` (`r--p` at file offset 0, `r-xp` at `+0x178000`), `[heap]` = brk heap `55f3c6154000`-`55f3c646c000` (3.2 MB), `[anon:zend_alloc]` = `7f194b600000`-`7f194b800000`. The `.htaccess` `php_value` strings live in `zend_alloc`, not in `[heap]`, which is why the old needle search over `[heap]` returned nothing.
+- Needle sweep `?arange=7f194b600000:200000:40000&alen=40000&n=<26 ruler strings>&pre=32&post=48` found 17 of the 26 values (the missing 9 are the five explicit hex values of the chain spec plus four that fell back to the default ruler). They sit at stride `0x38` (56): first hits `idx4 = 0x7f194b603050`, `idx5 = 0x7f194b603088`, `idx6 = 0x7f194b6030c0`, every delta `0x38`. Table saved as `tmp/lab/vals-zend.txt` (one hex address per line, in value order).
+- Consequence: 24 of every 56 bytes are ini text; the other 32 bytes per stride are the chunk header plus the `zend_string` header (chunk header word, refcount = 1, hash computed from the string, length = 24). A `ret`-chain that pops 8 bytes at a time therefore hits 3 controllable words then 4 fixed header words per chunk. Raising the value length keeps the junk at 4 pops per chunk but makes our words dominate (L = 120 gives 15 ours against 4 junk).
+- `chainbuild` gained `-vlen` (package var `valueLen`, default 24) which now drives `spec["len"]`, both branches of `place()`, `writeSpan()` and the `-out-hex` padding, so the controllable run inside one allocator stride is a tunable axis. Built `BUILD-OK`.
+- Firing the measured model `-base 0x7f1947e00000 -heap 0x7f194b603018 -stride 0x38 -voff 32 -text-off 32 -vlen 24 -vals tmp/lab/vals-zend.txt` answers `500 571 ef5cc4926e43f52c` on all four streams, where the static baseline is `200 3431 865d9a2f3a09e5bd`. The error log calls it `php_value takes two arguments, PHP Value Modifier`, which is the quote-splitting failure: a pointer byte equal to `"` (0x22) inside a quoted value closes the string early. Pointer bytes to avoid are `0x00`, `0x22` and `0x5c`.
+- Remote 2-D sweep `-huge` 16/32/64/128/256/512/1024 by `-ulen` 512/1024/4096/8192 through bridge 8446, `tmp/rem2d.tsv`: every row is `cookie=32 mode=0x0 hits=0` or a transport EOF row; no long cookie in 28 rows.
+- Lab process rule: `pkill -x -f "<conf name>"`, because `pkill -x httpd -f conf` fails with "only one pattern can be provided". Keep exactly one instance per port or requests split across two servers and results alternate.
+
+## 151 - Instance cookie-name axis, supplied-id axis, and the ini-slot clobber (2026-12-03 16:48Z)
+
+Authoritative instance state for this section: lease renewed, `expires_at 2026-12-03T17:37:41Z`,
+hostname `den-gode-gamle-web-server-8c26bda6ba880cb3-ctf.challs.challenges-nc3ctf.dk:1337`,
+bridged locally to `127.0.0.1:8444` (exec_5278) and `127.0.0.1:8446` (exec_5191, sibling). The
+hostname did not change across the renewals, so both bridges are still valid and usable in parallel.
+
+### Cookie name is an observable, the value is not controllable
+
+`-sname` sets both the POST session field name and the request `Cookie:` name. Swept 14 lengths
+{1,4,8,12,16,20,22,24,26,28,32,40,48,64} at `-huge 32 -ulen 4096` (`tmp/remsnamelen.tsv`,
+exec_5588) and three names again after the harness change:
+
+| `-sname` | row |
+|---|---|
+| `PHPSESSID` | `cookie=32 cname="PHPSESSID"` |
+| `ZZZZZZZZ` | `cookie=0 cname=""` |
+| `Z`x24, and every other length | `cookie=0 cname=""` |
+
+`cname=""` means the response carries no `Set-Cookie` at all, so a non-`PHPSESSID` name does not
+produce a differently-sized cookie, it suppresses the cookie. `cookieValue()` reads the value of the
+*first* `Set-Cookie` whatever its name, which is why the earlier `tmp/remsname.tsv` readings looked
+like "wrong name = empty cookie". The row print now carries `cname=%q` (`cookieName(craw)`, row
+printf in `tmp/dgwsleak/main.go`) so a name reading and a missing cookie are distinguishable.
+Rebuilt `bin/dgwsleak3`.
+
+### The supplied session id does not set the printed length
+
+`-sid` swept to 32/40/64/128/256/512/1024/4096 characters, twice: once with `A` (hex alphabet) and
+once with `u` (valid under `sid_bits_per_character=6`, not hex). Every row is `cookie=32 ...
+nonhex=0`. Because a `u`-filled id would echo back non-hex characters, the server regenerates the id
+on every request: `session.use_strict_mode` is on and the printed length is `PS(sid_length)` = 32.
+So the leak cannot be steered by sending a longer id; it has to come from the id `zend_string`'s
+`len` being clobbered.
+
+### Memory pressure is not the switch
+
+`tmp/remmem.tsv` (exec_5533): `-ulen` {4096,8192} x `-n` {4096,8192,16384,24576,32768} = 16 MiB to
+256 MiB of POST body per row, 10 rows, all `cookie=32 prod=200 cons=200`. `tmp/remcold.tsv`
+(exec_5523) resets the pod before each row over `-ulen` {31,32,33,34,36,40} x `-n` {2048,8192}: 12
+rows, all 32. `tmp/remcold4k.tsv` (exec_5565) resets the pod per row at `-ulen 4096` over `-huge`
+{16,64,128} x `-n` {841,1489} - the lab's leaking size class, cold: 6 rows, all 32. A verbatim
+replay of the lab recipe (`-huge 64 -ulen 4096 -n 1489 -fsize 64 -foff 0 -rotate 0 -warmup 4 -pairs
+4`) gives `prod=200 cons=200 cookie=32`.
+
+### The ini value slot itself is clobbered
+
+`tmp/lab3/cmplive-error.log` from the groomer run does not only show the 26 ruler strings. It also
+shows the serialize-handler slot holding raw heap bytes:
+
+```
+Fatal error: PHP Request Shutdown: Serialization handler "@..." cannot be found
+Fatal error: PHP Request Shutdown: Serialization handler "...\x19\x7f" cannot be found
+```
+
+`0x...7f` tail is a `0x7F...` pointer, so `PS(serialization_handler)` was read out of a `zend_string`
+whose contents had been overwritten by heap data. Same mechanism as the cookie leak: the ini entry
+value `zend_string` is a reusable block. This is why the handler name is a good secondary read of
+worker state, and why the `CACA...` handler costs a worker restart on every row (the fatal happens at
+request shutdown).
+
+### lab3 is a faithful leak lab
+
+`tmp/lab3/` is my own copy of the leak lab (lab2's `php.ini` and `htdocs/index.php`, conf derived
+from `cmplive2.conf` with `tmp/lab2` -> `tmp/lab3` and `Listen 8373`). It behaves identically to
+lab2, and every lab (8140, 8371, 8373) loads `work/libphp.so` and reports `Apache/2.4.66 (Unix)
+PHP/8.5.11`, the same PHP as the instance. The two Docker containers are 8.4.26.
+
+Variant probes with `tmp/lab3/matrix.sh` (shape `-huge 64 -ulen 4096 -n 841 -fsize 64 -foff 0 -pairs
+4 -warmup 4 -plain`); the source file is `tmp/lab3/htaccess.clean`, 34 ASCII lines = 8 base lines
+plus 26 groomer strings of 24 chars, variant files under `tmp/lab3/variants/`:
+
+| variant | content | result |
+|---|---|---|
+| `htaccess.clean` | 8 base incl. `serialize_handler "CACA..."` + 26 groomers | GET 000/200, rows `cookie=0` (worker restarts per row) |
+| `.htaccess.base` (399 B) | base only | GET 200, `cookie=32` |
+| `.htaccess.chain.keep` (1818 B) | chain spec | GET 500, `cookie=0` |
+| serialize handler only (`CACA`) | 1 line | `cookie=0`, fatal at shutdown every row |
+| drop one of `memory_limit`, `post_max_size`, `upload_max_filesize`, `upload_progress.enabled`, `html_errors` | 33 lines | all `cookie=32` |
+| `base8` (first 8 lines) | incl. CACA handler | GET 500, `cookie=0` |
+| `groomers` (lines 9-34) | 26 strings only | GET 000, `cookie=0` |
+
+Single-variable probes on 8140 (instance ini + libphp 8.5.11): `memory_limit "4096M"` -> 32,
+`session.serialize_handler "php_serialize"` -> 32, `memory_limit "512M"` -> 32. Neither value is the
+switch; the handler only decides whether a row is served.
+
+Open caveat: `tmp/lab2/htdocs/.htaccess` (1818 B, md5 `10ac5f2ee710a3155939aec8494a007c`) is a
+*binary* file and Apache logs `php_value takes two arguments, PHP Value Modifier`, so the file that
+produced the 17:06 `cookie=4096 mode=0x7f1b55800000 hits=99` capture is not the file on disk now. The
+4096-byte capture in `tmp/labck-0-4096.bin` is still the reference for what a hit looks like, but the
+minimum ini set that produced it has to be re-derived before it can be mapped to a request knob.
+
+### Harness / process rules learned
+
+- Build the harness from inside its package dir: `cd tmp/dgwsleak && CGO_ENABLED=0 GOPROXY=off go
+  build -o ../../bin/dgwsleak3 .`. `go build ./tmp/dgwsleak/` from the repo root fails with "main
+  module (nc3ctf) does not contain package".
+- `tmp/lab3/matrix.sh` restarts the single-worker httpd per variant with `kill $(cat
+  tmp/lab3/cmplive.pid)`; two runs of it were killed by SIGTERM (exit 143) at ~440 ms and one probe
+  got `get=000` because `( ... & )` needs a longer settle than 2 s to bind 8373. Prefer one variant
+  per `exec_command` so a failed restart costs one row.
+- A long randomised hunt is in flight: `-rand 500 -seed 99` through 8444 into `tmp/remrand99.tsv`
+  (exec_5611). Rows tagged `near` (32 chars but not plain hex) are the candidate observable, since
+  `use_strict_mode` fixes the length at 32 and only the bytes can be clobbered.

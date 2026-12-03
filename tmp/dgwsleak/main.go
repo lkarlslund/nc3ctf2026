@@ -772,8 +772,8 @@ func main() {
 			}
 			fmt.Printf("cookie_prefix=%q pcname=%q ccname=%q\n", ck[:n], cookieName(praw), cookieName(craw))
 		}
-		fmt.Printf("pair=%d ka=%v huge=%dM n=%d prod=%d cons=%d cookie=%d mode=%#x hits=%d %s ulen=%#x foff=%d fsize=%d pvlen=%d fill=%d ckx=%d cklen=%d parts=%d nonhex=%d",
-			p, *keepalive, huge, cnt, pstat, cstat, len(ck), base, hits, tag, ulen, foff, fileSize, pvLen, fillN, len(cookieExtra), len(cookieSession), fileParts, nonHex)
+		fmt.Printf("pair=%d ka=%v huge=%dM n=%d prod=%d cons=%d cookie=%d mode=%#x hits=%d %s cname=%q ulen=%#x foff=%d fsize=%d pvlen=%d fill=%d ckx=%d cklen=%d parts=%d nonhex=%d",
+			p, *keepalive, huge, cnt, pstat, cstat, len(ck), base, hits, tag, cookieName(craw), ulen, foff, fileSize, pvLen, fillN, len(cookieExtra), len(cookieSession), fileParts, nonHex)
 		if perr != nil {
 			fmt.Printf(" perr=%v", perr)
 		}
