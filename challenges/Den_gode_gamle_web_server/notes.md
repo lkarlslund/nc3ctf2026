@@ -4000,3 +4000,46 @@ The remaining work is to walk A's fill to the instance's own limit with the 4 Mi
 `500`, and only then run B at that `(NB, X)`. The oracle in the container is the fast loop for
 re-tuning the B sizes, because it reports `URL_ENCODE len=` directly instead of leaving the length
 to be inferred from the cookie.
+
+## 130 Live-instance fill map, a second PHP version, and the B header-patch grid
+
+Instance `den-gode-gamle-web-server-8c26bda6ba880cb3` (TLS via socat `8444`, expires 2026-12-03T13:44:12Z):
+
+* `Server: Apache/2.4.66 (Ubuntu)`, `X-Powered-By: PHP/8.5.11` - same versions as the container.
+* `/` and `/index.php` both answer `200` with the same 3431-byte page; `/live.php` is `404`. The page body is byte-for-byte the container `live.php` output with `display_errors` off (`<h1>NC3 Web Server</h1>` + `PHP Version: 8.5.11` + 512 x `A`) and the classic leak gives `cookie=32 decoded=32` there too, so the instance and the container are the same target, off mode on both.
+* Fill sweep at `BL = 4*1024*1024-25`: `NB=200` and `NB=240` -> `200`, body 3682 B, `cookie=0` (no OOM); `NB=256` -> `413` (so the post/body cap is about 1 GB); `NB=236, 240, 244` with `-ax 204 -axl 231`, and `NB=246..252`, return **no response at all** (`bytes=0`), which is the worker reset that the author documents as the OOM. The author off-mode A constants (`-awarm 60 -aw64 32 -ax 204`, `NB=235`) give `200 / 3746 B / cookie=32`, i.e. no OOM, on the instance.
+* Phase B stays flat at `cookie=32 decoded=32` on the instance in every configuration tried (forge with `BB1/BF`, shift with `BVAL_OFF=0x78 BVAL_LEN=0x4000`, small A, single connection): nothing is reclaimed because A did not produce an OOM.
+
+**Second PHP version.** Started `php2shell-8426` (`php:8.4.26-apache`, the pin in the upstream `docker-compose.yml`) on `127.0.0.1:8089`, same bind mounts (`docker/www`, `out`, `docker/php.ini`, `docker/apache.conf`). It behaves **identically** to 8.5.11 in off mode:
+
+```
+A HTTP/1.0 500 Internal Server Error bytes=271 warns=0 cookie=32
+B HTTP/1.1 200 OK bytes=3691 warns=0 cookie=32 decoded=32
+```
+
+and the author`s own `exploit.py` also fails there 3/3 with `HEAP_LEAK_FAILED`, same as on 8.5.11. Version drift is therefore not the reason the published off-mode constants miss; the missing `tools/*.py` (single commit `e0c786b`, branch `main` only) hold the real A/B shapes.
+
+**Tool additions in `solver/dgwsoff`.**
+
+* `-bhdr` (default 1) writes the full 24-byte `zend_string` header in B at `off-24`: `gc = 0x4141414141414141` (so `ZEND_GC_TYPE` stays IS_STRING), `h = 0`, `len` at `off`; `-bhdr 0` patches `len` only.
+* `-single` sends A and B on one keep-alive connection (`pair()`/`roundTrip()`), so both requests hit the same prefork worker on a multi-worker target. It falls back to a fresh connection when A closes.
+* Gotcha worth remembering: `-b none` means **skip B entirely**, so the early "B is flat at 32" grids only exercised A. `-b shift` and `-b forge` are the B variants.
+* With the header patch, B`s outcome now depends on `-bvaloff`: at `-bvallen 40` **every** offset from 24 to 216 in steps of 8 returns `bytes=0 / cookie=0 / decoded=0` (worker reset, i.e. the forged length is being consumed), and at `-bvallen 4000` most offsets do the same while a few give `200 / cookie=32`. No offset has produced a long cookie yet.
+* `gdb` with a `SIGSEGV`/`SIGBUS` catchpoint attached to the container worker shows **no signal** during B, so the reset is a clean `zend_mm` free-path restart rather than a segfault in the encoded copy.
+
+### PHP 8.5.11 source: what actually produces the off-mode cookie
+
+The source tarball is inside the image (`/usr/src/php.tar.xz`), extracted to `tmp/phpsrc/php-8.5.11`. The printed cookie is produced in `ext/session/session.c:1393`:
+
+```c
+e_id = php_url_encode(ZSTR_VAL(PS(id)), ZSTR_LEN(PS(id)));   /* php_session_send_cookie() */
+```
+
+so the leak is entirely about which chunk `PS(id)` points at when the header is written, exactly as the doc says. Two assignments matter:
+
+* `session.c:1585` `PS(id) = zend_string_copy(Z_STR_P(proposed_session_id));` in `php_session_initialize()` - the normal path, taken when the script calls `session_start()`, i.e. **after** the whole `$_POST` array has been built.
+* `session.c:3265` `PS(id) = zend_string_copy(Z_STR(progress->sid)); PS(send_cookie) = 0;` in the `MULTIPART_EVENT_FILE_START` branch of `php_session_rfc1867_...`, i.e. during the multipart scan, when a `PHP_SESSION_UPLOAD_PROGRESS` field is present. That branch re-runs `php_rinit_session(0)` and suppresses the cookie for the progress session, so the cookie the client sees comes from the later `session_start()` copy.
+
+Both are copies (`zend_string_copy`), so the length cannot be forged from the request side: it is `strlen(sid)` = 32. The off-mode trick has to make the *chunk* be reused by something whose `len` field we wrote, which is why the recipe needs a specific free/reuse sequence, not just a big POST.
+
+**PoC against the live instance**: `exploit.py -u https://localhost:8444/index.php -c PHPSESSID --retries 2 --no-auto-offsets` -> `HEAP_LEAK_FAILED` after 2 attempts, the same as on both containers. The classic (display_errors On style) probe on the instance also stays at `cookie=32 decoded=32` with `hits=0`.
