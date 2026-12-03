@@ -4083,3 +4083,27 @@ PS(send_cookie) = 0;
 ```
 
 so the shape has to make that assignment happen and then have the chunk it released be taken by something whose `len` we wrote. B currently has no file part, so `MULTIPART_EVENT_FILE_START` never runs and `PS(id)` is set exactly once - the next experiment is a B that carries a small file part with a long `filename` (the branch copies `data->name` and `*data->filename` into fresh strings right next to the `PS(id)` release), with the field name lengths matched to the bin of the supplied `Cookie` token.
+
+### Shape search on the container after the source reading (13:36-13:42Z)
+
+All runs are A (the OOM fill) followed by B on one keep-alive connection (`-single`), target `php2shell-target` (PHP 8.5.11, `display_errors = Off`), A = `-anb 248 -abl 4194303 -ax 204 -axl 231`, B = `-bn 160` with one patched element. Every line below is the B result:
+
+| knob | values tried | B |
+| --- | --- | --- |
+| `-bvl` (element length) | 32, 39, 40, 96, 103, 104, 231 | `200 / cookie=32` |
+| `-bhdr` (header placement) | 0 = `len` at `-bvaloff`; 1 = `gc`,`h`,`len` at off-24/-16/0; 2 = `gc`,`h`,`len` at off/off+8/off+16 | `200 / cookie=32` |
+| `-bfile` (file part inside B) | 0, 8, 1024 | `200 / cookie=32` |
+| `-bfn` (B file part name length) | 8, 32, 39, 63, 96, 103, 127 | `200 / cookie=32` (only `-bfile 8 -bfn 8 -sidlen 32` reset the worker once) |
+| `-sidlen` (supplied `Cookie: PHPSESSID=`) | 0, 32, 64, 98, 128, 231, 255 | `200 / cookie=32` |
+| `-btn/-btv` (trailing field before `PHPSESSID`) | names 39..127, values 8/97 | `200 / cookie=32` |
+
+The A shape itself has three distinct signatures, which is why "did A OOM?" cannot be answered from the status line alone:
+
+| A | meaning |
+| --- | --- |
+| `200 / 3645 B / cookie=0` | no session cookie echoed, so the `PHP_SESSION_UPLOAD_PROGRESS` field never ran (variable count above `max_input_vars`) |
+| `200 / 3746 B / cookie=32` | session started, no OOM |
+| `HTTP/1.0 500 / 271 B / cookie=32` | the documented OOM, reply still arrives |
+| no reply (`bytes=0`) | worker reset, usually the same OOM but the reply is lost |
+
+Conclusion so far: with the published off-mode constants, phase B is flat at `cookie=32` on the container and on the live instance across every knob above. The gdb view (`=== UE ...`) shows why - the cookie is a fresh 32-hex-char `php_session_create_id()` string in a 64-byte chunk, so a reclaimed chunk has to come from the *bin 64* list, which the `S` (103/8) fields and the transient per field are supposed to steer. The unpublished `tools/send_a_oom5.py` / `send_b_open.py` hold that pairing.
