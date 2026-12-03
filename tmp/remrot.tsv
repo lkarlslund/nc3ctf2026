@@ -1,0 +1,2 @@
+huge=4 rotsize=200	pair=29 ka=true huge=4M n=841 prod=200 cons=200 cookie=32 mode=0x0 hits=0 short cname="PHPSESSID" ct="text/html; charset=UTF-8" pct="text/html; charset=UTF-8" ulen=0x1000 foff=0 fsize=64 pvlen=3 fill=48 ckx=0 cklen=0 parts=1 nonhex=0 sets=PHPSESSID=32 psets=PHPSESSID=32 lcookie=32 lmode=0x0 lhits=0 t=0.6s
+huge=4 rotsize=2000	
