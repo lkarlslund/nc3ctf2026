@@ -4477,3 +4477,129 @@ the same PHP version. That points at the C library's malloc bin state rather
 than at the POST layout, and the next useful step is to find which chunk the
 cookie slot actually reuses on the instance, by watching the container under a
 debugger and reproducing that single size class.
+
+## 138. Five more axes, all flat: header session id, A ordering, priming count, dense value lengths, low filler counts
+
+Added `-sidhdr` and `-asidhdr`, which put the session id in the `Cookie:`
+header of B and A instead of only in the `PHPSESSID` POST part. This matters
+because PHP prefers the header over the POST field when
+`session.use_only_cookies` is on. On the container the header path leaks on its
+own, with `-sidhdr attacksessionid0001` giving `bytes=15782 cookie=11384
+decoded=7740`. On the instance, header lengths 8, 16, 24, 32, 40, 48, 64, 96,
+128, 192, 256, 384, 512, 768, 1024, 1536 and 2048, and the same lengths set on
+both A and B together, all returned `bytes=3713 cookie=32 decoded=32`.
+
+Also closed out on the instance: `-aval` filled in densely at 3, 5, 6, 7, 9,
+11..24, 26, 28, 30, 33, 34, 35, 36, 37..47, 49, 50, 52, 56 and 60, covering the
+chunk class a 32-character id lands in; `-stage1-n` from 60 to 800 in steps of
+ten and twenty, in case the instance truncates `max_input_vars` earlier than
+the container and moves the leaking window down; `-ba`, `-acount 0`,
+`-ba -acount 0` and `-ka -acount 2` at three sizes; and the 21 stage-2 group
+settings of section 137.
+
+Two wide blind searches over all of these at once found nothing either: a
+500-sample randomized run across `-huge-mb`, `-stage1-n`, `-flen`,
+`-forge-size`, `-forge-off`, ordering, `-asid` lengths and the stage-2 knobs,
+and a 40-retry run of the PoC itself, which additionally exercises its own
+`rotate()` request shape. The PoC printed stage 1 attempt 1 through 40 and
+ended in `HEAP_LEAK_FAILED`, exactly as the Go driver does.
+
+The instance was renewed three times during this stretch, at 14:24, 14:37 and
+14:39 UTC, each time keeping the same hostname
+`den-gode-gamle-web-server-8c26bda6ba880cb3-ctf.challs.challenges-nc3ctf.dk:1337`
+so the local TLS bridge on port 8444 kept working. Runs immediately after a
+renewal, when the worker is cold, look the same as warm ones: 32 characters.
+
+that is now roughly six hundred distinct request shapes on the instance with
+one answer. The short list of things still worth trying: read the container
+under a debugger to learn which chunk the cookie slot reuses there, then drive
+the instance towards that one size class; and check whether the instance's
+Apache hands successive connections to different worker processes in a way the
+keep-alive path does not defeat.
+
+## 139. What the cookie really is, and what starts the session
+
+Two facts from a debugger on the container change the model.
+
+First, the leaked cookie is not a fresh 32-character id with a stale length.
+Under gdb, `php_url_encode` is entered with `len = 4096` and the six words in
+front of the string are exactly the bytes the PoC writes into the forged part:
+
+```
+=== UE s=0x7fe688aa7018 len=4096
+0x7fe688aa7000: 0x00007fe688aa7050 0x4141414141414141
+0x7fe688aa7010: 0x0000000000001000 0x414141414141414c
+0x7fe688aa7020: 0x4141414141414141 0x4141414141414141
+```
+
+That is a `zend_string` header written by us: refcount holding a heap pointer,
+`h` filled with A's, `len = 0x1000` from `-forge-len`, and the value starting
+with the `L` the driver puts at offset `0x18`. So the session-id string *is*
+the memory of our forged part. The instance's 32-character answer therefore
+means the forged block never overlaps that memory, not that a length field
+reads wrong.
+
+Second, the session is started by the `PHP_SESSION_UPLOAD_PROGRESS` field, not
+by the page and not by `session.auto_start`. The instance's `/index.php` is the
+3431-byte pure-HTML page, so nothing in user code calls `session_start()`. A
+plain `application/x-www-form-urlencoded` POST, and a multipart POST with one
+field, with a file part, or with a thousand filler fields, all return the page
+with **no `Set-Cookie` header at all**. Add the progress field and every
+request answers with a 32-character cookie. That function is also what makes
+PHP call `ps_create_sid_files`, which the debugger shows as the only caller of
+`php_session_create_id` per request.
+
+That gives two knobs that had never been turned, because both fields were fixed
+in the PoC's shape: where in the body the progress field sits, and how long its
+value is. The progress field is what triggers the id allocation, so its position
+decides how many allocations happen first, which is exactly the thing that
+decides whether the id lands on our forged block. Added `-progpos` (position of
+the progress field among B's filler fields), `-aprogpos` (same for A) and
+`-progval` (the field's value, `pwn` by default), rebuilt, and confirmed the
+container still leaks at `-progpos` 0, 1, 2, 50, 250, 500, 700, 900, 1001 and
+1100, so on the container the window is wide enough that none of these matter.
+Both knobs are now being swept on the instance.
+
+## 140. Four new axes, and one of them really moves the container
+
+The new knobs and what they did.
+
+`-sidpos` places the `PHPSESSID` field anywhere in B's part list instead of
+always first. On the container it leaks at every position tried: 0, 1, 2, 3, 5,
+10, 50, 100, 250, 500, 750, 1000 and 1002. Swept on the instance across 0 to
+1010 in steps of five, plus 200, 300, 400, 500, 600, 700, 800, 841, 880, 900,
+950, 991, 1000, 1001, 1002 and 1005: flat at 32 characters.
+
+`-namepad` appends padding characters to every filler field name in B, so one
+step shifts the whole arena by about a thousand bytes. This one genuinely moves
+the container: padding 0 leaks, 1 and 2 give a plain 32-character cookie, 4, 8,
+16, 32 and 48 give no `Set-Cookie` at all, and 64 leaks again. Three regimes
+from one knob, so the filler name length clearly matters to the layout. On the
+instance, padding 0 through 64 all returned `bytes=3713 cookie=32 decoded=32`.
+
+`-progpos`, `-aprogpos` and `-progval` were swept as described: `-progpos` 0 to
+1010 in steps of ten, `-aprogpos` at 0, 1, 5, 20, 100, 300, 500, 700, 900 and
+1000, `-progval` at 36 lengths from 1 to 4096. Flat on the instance, and the
+container still leaks with a 64-character progress value.
+
+Also tested a combination the earlier sweeps could not express, because the
+driver had never tied A's priming id to B's submitted id: `-sid` and `-asid`
+set to the same string, with and without `-ka`, and with the same value in the
+`Cookie:` header on both requests (`-sidhdr`, `-asidhdr`). Ids tried were the
+PoC's 19-character `attacksessionid0001`, and 26-, 32- and 80-character hex
+strings. Nine combinations at two retries each, all `bytes=3713 cookie=32
+decoded=32`.
+
+The joint sweep over the truncation length, the filler count and A's file length
+also finished: 300 samples with `-huge-mb` in 2, 3, 6, 10, 14, 20, 32 and 64,
+`-stage1-n` in 600 to 1019, `-afile` in 64 to 2048, `-forge-size` in 32 to 96,
+`-forge-off` in 0, 8 and 16 and `-flen` in 32, 48 and 64. Nothing left 32
+characters. A second joint hunt over all four new axes at once is running.
+
+The reading after this stretch: the container's answer is sensitive to the
+filler name length, the session-id field's position and the filler count, while
+the instance's is not sensitive to any of them. That is a difference in the
+allocator state at session start rather than in the request grammar, and the
+grid over the axes that do matter on the container is the way to find the
+instance's own window.
+
