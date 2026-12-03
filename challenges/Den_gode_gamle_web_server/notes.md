@@ -4603,3 +4603,34 @@ allocator state at session start rather than in the request grammar, and the
 grid over the axes that do matter on the container is the way to find the
 instance's own window.
 
+## 141. Forged block as a field name, and a valid 32-hex session id
+
+Two more shapes, both from the observation that PHP frees each POST bucket's
+value and then its key, so the key of the last part is the last chunk released
+before the worker goes idle.
+
+`-forgename` carries the same 79-byte forged header in a trailing field *name*
+instead of only in a field value. On the container this leaks at every size
+tried: `-forge-size` 32, 33, 34, 36, 38, 39, 40, 44, 48, 64 and 79. On the
+instance, 17 sizes from 24 to 112 and then 28 combinations of four sizes with
+seven name paddings all returned 32 characters.
+
+The other shape matters because of an ambiguity in everything above. A
+32-character cookie is what PHP answers with both when it generates a fresh id
+and when it *keeps* the id we submitted, if that id happens to be 32 characters
+of the alphabet. Every grid so far used the PoC's 19-character
+`attacksessionid0001`, where the two cases look different, so the "kept" case
+was never swept jointly. A grid of 117 runs set `-sid`, `-asid`, `-sidhdr` and
+`-asidhdr` all to `deadbeefdeadbeefdeadbeefdeadbeef`, so the id is valid for
+strict mode and primed by A on the same connection, and varied `-namepad`
+across 0, 1, 2, 3, 4, 6, 8, 12, 16, 20, 24, 32 and 40 against `-forge-size`
+across 32, 39, 48, 56, 64, 72, 79, 88 and 96 at `-stage1-n` 841. Still 32
+characters.
+
+So nine axes now - filler count, filler value length, filler name padding,
+session-id field position, session-progress field position, progress value
+length, forged block length, forged block offset, forged block as a name - each
+move the container and none move the instance. The instance's session-id string
+appears to come from an allocation that the POST layout does not reach.
+
+
