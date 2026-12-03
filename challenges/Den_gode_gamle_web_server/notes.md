@@ -4705,3 +4705,48 @@ the driver sends A and B on **separate connections** unless `-ka` is given
 instance may have several, and then B's id allocation happens in a different heap from
 A's freed chunks. A `-ka` sweep over `n` 800 to 1019 step 3 at `-huge-mb` 0, 8, 12 is
 running.
+
+## 143. The environment decides: the leak tracks the web server, not PHP
+
+Response headers pin the instance's stack exactly:
+
+```
+HTTP/1.1 200 OK
+Server: Apache/2.4.66 (Ubuntu)
+X-Powered-By: PHP/8.5.11
+Set-Cookie: PHPSESSID=...; path=/
+Vary: Accept-Encoding
+Content-Length: 3431
+Connection: close
+Content-Type: text/html; charset=UTF-8
+```
+
+Running the same driver with the same `-stage1-n 841` against four servers:
+
+| server | Apache | PHP module | result |
+|---|---|---|---|
+| container `php2shell-target` | 2.4.69 Debian, prefork, 13 modules | official `php:8.5.11-apache` | **LEAK** at `-huge-mb` 4, 8, 12 |
+| lab port 8139 (`gdb3.conf`) | 2.4.66 self-built, 7 modules | that official module copied in | flat |
+| lab port 8138 (`gdb.conf`) | 2.4.66 self-built, 1 child | challenge `work/libphp.so` | flat |
+| live instance | 2.4.66 **(Ubuntu)** | challenge `work/libphp.so` | flat |
+
+The leak follows the **web server**, not the PHP build: the official module
+leaks under Debian's Apache 2.4.69 and is flat under the host-built 2.4.66.
+The challenge module needs `GLIBC_2.43` and `libxml2.so.16`, so the instance
+image is a newer rolling/Ubuntu release, not Debian bookworm. The host lab is
+therefore the instance's environment twin and its flat answer is informative,
+not a lab quirk.
+
+The header diff also gives a concrete second difference: the instance sends
+`Vary: Accept-Encoding` and its response is 14 bytes longer (3713 against the
+lab's 3699), which is exactly that header. So **mod_deflate is active on the
+instance** and adds a compression allocation per request that no lab instance
+had. Port 8140 (`gdb4.conf`, challenge module, the 19-module Arch-style set)
+now adds `AddOutputFilterByType DEFLATE text/html` and returns the same header
+set as the instance. Probes there with `-huge-mb` 0/4/8/12 and `n` 841/892
+were still flat, so deflate alone does not explain the gap.
+
+Instance docroot check: only `/index.php` exists. `/a/ /b/ /cfg.php /heap.php
+/leak.php /probe.php` each answer 404 with a 493-byte error page, so the page
+itself cannot be varied.
+
