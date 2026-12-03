@@ -5623,3 +5623,129 @@ minimum ini set that produced it has to be re-derived before it can be mapped to
 - A long randomised hunt is in flight: `-rand 500 -seed 99` through 8444 into `tmp/remrand99.tsv`
   (exec_5611). Rows tagged `near` (32 chars but not plain hex) are the candidate observable, since
   `use_strict_mode` fixes the length at 32 and only the bytes can be clobbered.
+
+## 135. ZendMM chunk geometry is the real axis (2026-12-03 17:51)
+
+`heap.php` on the private lab worker gave the first *measured* view of where the
+`.htaccess` `php_value` strings live, and it replaces the modelled layout:
+
+- The strings are in the `[anon:zend_alloc]` mapping (this worker
+  `7fb882e00000-7fb883000000`), not in `[heap]`. Searches that only read `[heap]`
+  come back empty, which is why early needle sweeps found nothing.
+- A stored value is a ZendMM chunk: three header words (`0000006100000010`,
+  `0`, length `0x87`) followed by the text, so **text = chunk + 0x18**, not +0x20.
+- **Chunk stride = align16(32 + stored length).** Measured: 24-byte values sit at
+  stride `0x38` (56) and 120-byte values at stride `0xa0` (160). This single rule
+  explains the earlier `0x38` measurement and predicts any value length.
+- Consequence for the chain: a value of length L gives `(L)/8` contiguous
+  controllable words before the next chunk's three header words. A chain of about
+  312 bytes therefore fits in **three** 120-byte values, with no junk pops, so
+  `chainbuild` should run `-stride 0xa0 -voff 24 -text-off 24 -vlen 120` and let
+  the chain span three consecutive ini values.
+
+Firing the measured geometry (base `0x7fb87f400000`, anchor = `session.referer_check`
+text at `0x7fb882e08158`, table `tmp/lab/vals-a0.txt`) puts the chain into values
+3, 4 and 5 plus the flag path at 20, and the body digest changes from
+`865d9a2f3a09e5bd` to `ef5cc4926e43f52c` (500, 571 bytes). The error log says the
+500 is only Apache parsing the file:
+
+    [core:alert] .htaccess: php_value takes two arguments, PHP Value Modifier
+
+so the current blocker is quoting, not the chain: a 120-byte value holding pointer
+bytes contains `"` (0x22) and the value is split at parse time. `-entry-shift`
+72/80/88/96 all return the identical digest, i.e. the shift does not reach the
+fault; the bytes that survive the split are what runs.
+
+`mkhtclean.py` now takes `VL` (pad target) and `OVERRIDES` (JSON
+`{"<index>": "<hex>"}`) so one generator produces both the plain ini and the
+chain-carrying ini, and its values are backslash-escaped. Escaping does not remove
+the 500, so the value must be chosen to avoid 0x22 outright (`-ptrbytes 6` and
+picking the value length that keeps pointer bytes clear of 0x22 is the next lever).
+
+Two worker-side facts to keep in mind: Apache caches the per-directory config, so a
+value string only changes when the child re-reads `.htaccess`, and prefork children
+each own a separate `zend_alloc` mapping, so a maps read and a needle search must
+land on the same child (retry until the search returns hits).
+
+Also `session.name` sets the emitted `Set-Cookie` name verbatim, so `dgwsleak` must
+be given `-sname` equal to the stored (padded) value or rows read `cookie=0`.
+
+## 152 - Instance header-size cliff, GET has no cookie, and the htdata candidates (2026-12-03 16:55Z)
+
+### Response headers of a plain GET
+
+```
+HTTP/1.1 200 OK
+Date: Thu, 03 Dec 2026 16:50:38 GMT
+Server: Apache/2.4.66 (Ubuntu)
+X-Powered-By: PHP/8.5.11
+Vary: Accept-Encoding
+Content-Length: 3431
+Content-Type: text/html; charset=UTF-8
+```
+
+No `Set-Cookie`, with or without a `Cookie: PHPSESSID=<32 hex>` request header. The cookie only
+appears on the producer/consumer POST flow, so every candidate row must come from a pair. Note the
+`(Ubuntu)` build tag; the labs report `(Unix)` for the same `Apache/2.4.66` plus `PHP/8.5.11`.
+
+### Extra cookie bytes: flat, then a cliff
+
+`tmp/remck3.tsv` (exec_5631), `-huge 32 -n 200 -ulen 4096 -cn 16 -clen <L>`, one pair per row:
+
+| `-clen` | `ckx` (extra cookie bytes) | row |
+|---|---|---|
+| 0 | 142 | `cookie=32 prod=200 cons=200` |
+| 32 | 638 | `cookie=32` |
+| 64 | 1150 | `cookie=32` |
+| 128 | 2174 | `cookie=32` |
+| 192 | 3198 | `cookie=32` |
+| 256 | 4222 | `cookie=32` |
+| 384 | 6270 | `cookie=32` |
+| 512 | 8318 | `cookie=0` + write reset by peer |
+| 768 | 12414 | `cookie=0` + reset |
+| 1024 | 16510 | `cookie=0` + reset |
+
+The header-size axis is flat below the cliff and kills the connection above it; the cliff sits
+between 6270 and 8318 bytes. The same regime appeared in the randomised hunt, which is how the axis
+was found.
+
+### Stride-aligned upload and file geometry
+
+The lab geometry says a stored value is a ZendMM chunk of `align16(32 + len)`, so a 120-byte value
+has a clean `0xa0` stride with no header pops. `120` was not in the earlier `-fsize` lists, so
+`tmp/remgeom.tsv` (exec_5658) sweeps `-fsize` {112,118,120,122,128} x `-ulen` {120,4096} on the
+instance. Rows so far `cookie=32 prod=200 cons=200`.
+
+### ini routes on the instance
+
+| route | result |
+|---|---|
+| `PUT /.user.ini` | `405 Method Not Allowed` |
+| `GET /.user.ini` | `404`, 313-byte body: the file does not exist |
+| upload with `-fname .user.ini -ffile tmp/user.ini.probe` | served, row `cookie=32 cname="PHPSESSID"`, and `GET /.user.ini` still 404 |
+| `GET /.htaccess` | `403` (earlier lease), no ini effect |
+
+So the file-part name does not create a `.user.ini` in the served directory, and the instance's ini
+is fixed for this lease: the 26 groomer strings cannot be injected from the request side beyond the
+cookie grooming already swept.
+
+### htdata is a runtime choice, not a symbol
+
+`exploit.py` documents `htdata_offset` as "the Zend MM chunk-relative offset of the live 167-byte
+string used as fake HashTable", with three built-in profiles `0x690D8`, `0x6A0D8`, `0x6E0D8` (the
+profiles differ by `0x1000` because of a per-image layout shift), and `--htdata-offset` overrides it.
+`nm -D` on `work/libphp.so` (8.5.11) exposes no `upload_progress` symbol, so it cannot be verified
+statically. `tmp/pn/offsets-instance.env` currently carries the container-derived `0x690d8`.
+
+Rule for the stage-2 run: do not trust one `htdata` value. When a hit lands, try the three candidates
+in order `{0x690d8, 0x6a0d8, 0x6e0d8}` against the same leaked cookie, since a wrong choice shows up
+as stage 2 not sticking rather than as a clean failure. `ZIF_OFFSET=0x59d8e0` and `DTOR_OFFSET=0x7b2dd0`
+stay as recorded.
+
+### Randomised hunt state
+
+`tmp/remrand99.tsv` (exec_5611, `-rand 500 -seed 99`): every row is `cookie=32 cname="PHPSESSID"` or
+the `cookie=0 cname=""` transport row. No `near` and no `LEAK` in the completed portion. Combined
+with the fixed-shape grids, the instance has now been read flat across `-huge`, `-ulen`, `-n`,
+`-fsize`, `-foff`, `-fill`, `-pvlen`, `-cn/-clen`, `-ck`, `-sname`, `-sid`, `-ppos`, `-fparts`,
+`-chunk`, `-predup`, `-pgap`, `-delay`, `-warmup`, `-rotate`, `-churn`, `-plainprod` and `-keepalive`.
