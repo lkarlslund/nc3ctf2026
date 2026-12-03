@@ -3852,3 +3852,151 @@ to `2026-12-03T11:49:57Z`.
 while eight other connections uploaded 1 GiB each all returned `cookie=32 mode=0x0 hits=0` in
 0.4-0.5 s, identical to the two probes run with no load. Foreign per-request allocations in the
 child's heap, if any are shared, do not reach the slot the consumer's field wants.
+
+## 128. The progress-update cadence is not the lever, 900 more rows are flat, and 1337 is TLS-only (2026-12-03, 10:55-11:10Z)
+
+**`session.upload_progress.min_freq` does not matter.** The upload-progress handler decides how
+often it copies another slice of the body into the progress field from two ini values, `freq`
+(bytes) and `min_freq` (microseconds), and both are readable through the lab's `php.ini`, which is
+the same `libphp.so` build the instance loads. Setting `min_freq` to 0, 1000, 10000, 100000 and
+1000000 µs, each at write pacing 0 and 20 ms, with `-huge 512 -n 841 -ulen 4096`, gave
+`cookie=4096 mode=0x7f5e0e600000 hits=98 LEAK` in all ten cells. So the number of realloc cycles
+the handler performs per request is not what separates the lab from the instance, which removes
+the last untested member of the upload-progress ini family (`name`, `prefix` and `cleanup` were
+covered earlier, and `name` is the only one with an effect at all: an unrecognised name gives
+`cookie=0`).
+
+**900 more randomized joint rows are flat.** A second, larger pass of `tmp/pn/search.sh` ran six
+copies against the instance, this time drawing `-hn` 0/4/8/12/16 and `-hlen`
+8/16/32/64/128/512 as well, so the forwarded-header shape the ingress proxy adds is inside the
+joint distribution. Not one row left `cookie=32 mode=0x0 hits=0`.
+
+**Port 1337 speaks TLS only.** Three probes with `-plain` at `-huge` 384, 512 and 768 got
+`prod=0 cons=0 cookie=0 perr=EOF cerr=EOF` in 0.4-0.6 s, where the same geometry over TLS gets
+200/200 in the same time. The listener therefore terminates TLS in front of Apache rather than in
+the child, which is the one structural difference from the lab that the local build cannot
+reproduce: `tmp/httpd-lab` has no `mod_ssl`, so the lab's children always read a plain socket while
+the instance's children read either a TLS-wrapped socket or a proxy's re-emitted stream. That also
+means the bucket sizes the child sees are chosen by a component we cannot see, and no client-side
+knob reaches them directly.
+
+**The two sides of a pair can be shaped apart, and that moves the lab's rung.** Every knob swept so
+far is applied to the producer and the consumer identically, so an offset added on one side is
+cancelled by the same offset on the other. The driver therefore grew six producer-only overrides -
+`-pgn`/`-pglen` (query string), `-pcn`/`-pclen` (Cookie header) and `-phn`/`-phlen` (extra request
+headers) - which replace the shared value for the producer request alone. In the lab, at the leaking
+geometry `-huge 512 -n 841 -ulen 4096`:
+
+| producer-only padding | result |
+| --- | --- |
+| `-pgn` 0, 5, 10, 15, 20 | `cookie=4096 ... hits=98 LEAK` |
+| `-pgn` 30, 40, 60, 80, 100, 120, 160, 200, 250, 300, 400, 500 | `cookie=32 mode=0x0 hits=0` |
+| `-pgn` 600 | `prod=414` (Request-URI Too Long, so the URI budget is about 8 KiB) |
+| `-pcn` 0 | `cookie=4096 ... LEAK` |
+| `-pcn` 100 | `cookie=32` |
+| `-pcn` 500 | `cookie=4096 ... LEAK` again |
+| `-phn` 0, 8, 32, 128 | `cookie=4096 ... LEAK` |
+| `-phn` 200 | `prod=400` (header block passes the 8 KiB limit) |
+
+So the allocations the *producer* makes before it allocates its 512 MiB field decide which 4 KiB
+slot the consumer later takes: adding thirty query parameters, or a hundred cookie pairs, is enough
+to slide the target slot out from under the forged field, and five hundred cookie pairs slides it
+back. This is the first knob family that moves the rung without touching the field sizes themselves,
+and the family that can absorb a fixed per-request overhead the instance's proxy adds in front
+of Apache. The instance scan of the same three axes is in `tmp/pn/pgn.log`, `tmp/pn/pcn.log` and
+`tmp/pn/phn.log`.
+
+## 129. `display_errors` is the lever, the off-mode A shape reproduces on 8.5.11, and the OOM
+site is version dependent (2026-12-03, 12:40-13:15Z)
+
+The question for this round was the user's: the published PoC is supposed to be a one-shot on the
+author's own container, so why does it need six tries here? Two controls answered it, and both
+point at one php.ini setting rather than at the instance.
+
+### TLS and the page are not the difference
+
+`GET /` on the instance returns `200`, `Content-Length: 3431`, 3649 bytes on the wire,
+`Connection: close`, `Vary: Accept-Encoding`, and the body is byte-identical to the reference
+container's `live.php` render (`cmp tmp/pn/base.html tmp/pn/ref_live.html` is clean). Both sides
+serve `Server: Apache/2.4.66 (Ubuntu)` and `X-Powered-By: PHP/8.5.11`. The instance is reached over
+TLS on 1337 through a local `socat` bridge (`exec_4444`, 8444 to the instance, 8443 to the
+container, `SSL_CERT_FILE=tmp/pn/tls.crt` for the self-signed chain).
+
+### The control: one php.ini line moves the PoC from one-shot to failure
+
+`3em0/php2shell`'s own target container (`php2shell-target`, image `php:8.5.11-apache`, port 8088,
+the same `docker/www/live.php`) was driven with `exploit.py --no-auto-offsets -c id`:
+
+| container `display_errors` | result |
+| --- | --- |
+| `On`  | leaks stage 1 on the first attempt |
+| `Off` | `HEAP_LEAK_FAILED` on 3 of 3 attempts |
+
+That is exactly the instance's behaviour, and it matches the warning count measured there: the
+classic A request returns 0 warnings on the instance and 3 on the container with `On`. `display_errors`
+is set in the bind-mounted `~/github-others/php2shell/docker/php.ini` and verified inside with
+`php -i` (`display_errors Off`, `max_input_vars 1000`, `memory_limit 8M`). So the instance is the
+author's container with warnings hidden, and hidden warnings are what breaks the one-shot.
+
+### The off-mode A request does reproduce on PHP 8.5.11
+
+`docs/DISPLAY_ERRORS_OFF.md` is the authoritative recipe (read in full; the `tools/send_a_oom5.py`,
+`send_b_open.py`, `trial_ab.sh`, `g_bins.gdb` and `logs/` it cites are not in the repo, which has a
+single commit `e0c786b` and only `exploit.py`, `docker/`, `docs/`, `scripts/matrix.sh`). Phase A is
+`F=0 S=62 NB=235 BL=15000 X=208 K=0 KL=4000 FL=103`, and the OOM has to land on the first
+allocation of `php_session_send_cookie()`, `zend_string_safe_alloc(3,32,0,0)` (121 bytes, bin 128),
+with `free_slot[11] == NULL` and `free_pages == 0`.
+
+A Go driver for it now lives in `solver/dgwsoff/main.go` (`bin/dgwsoff`): it lays out A with the
+session fields immediately before the file part so `MULTIPART_EVENT_FILE_START` triggers the OOM,
+and implements both documented B variants. Against the container in `Off` mode A gives
+
+    A HTTP/1.0 500 Internal Server Error bytes=271 warns=0 cookie=32
+
+which is the author's published signature, byte for byte, on PHP 8.5.11.
+
+### Phase B is flat on 8.5.11, and the gdb oracle says why
+
+B stays at `cookie=32 decoded=32` for both `forge` and `shift` across `BN` 128 to 900,
+`BB1_LEN` {1048543, 1048551, 1048567}, `BF_LEN` {1041368, 1041384, 1041400} and `X` {204, 206, 208,
+210, 212}. The worker survives A and B (`-check` returns 200 before and after), so the `mod_data`
+SRUN-page trick of section 6.1 holds with our field shape; only the reclaim misses.
+
+The container has `gdb`, and `libphp.so` at `/usr/lib/apache2/modules/libphp.so` keeps a full
+symtab (`php_url_encode`, `php_session_reset_id`, `ps_open_files`, `ps_srlzr_decode_php`,
+`zend_mm_safe_error`). Attaching to the single Apache worker and running one A request gives, for
+every `X` from 140 to 420, the same three lines:
+
+    PS_OPEN_FILES
+    URL_ENCODE s=0x7f91cb9fe018 len=32
+    MM_SAFE_ERROR
+    #0 zend_mm_safe_error  #1 zend_mm_alloc_pages  #2 _emalloc_large
+    #3 php_var_unserialize_init  #4 ps_srlzr_decode_php  #5 php_session_decode
+    #6 php_session_initialize
+
+On PHP 8.5.11 the OOM fires on a **large** allocation inside the session decode, not on the
+cookie's 121-byte `zend_string_safe_alloc`. The bin-128 invariant the recipe is built on is
+therefore never established, and B's raw buffers have no freed id page to reclaim: the oracle
+prints `URL_ENCODE len=32` for B, the unmodified id. The off-mode constants in the doc were tuned
+against the author's build, and this is the measurement that says they have to be re-derived for
+8.5.11 rather than swept.
+
+### The instance's memory shape, measured
+
+`dgwssoff` against the instance through the TLS bridge:
+
+- one big field is accepted up to 896 MB (reset at 1024 and 1536 MB), always `200`, 3682 bytes,
+  `cookie=0`, so the fill does not reach the memory limit on its own;
+- page-aligned fill of `(4 MiB - 25)`-byte values: 200 and 240 blocks (800 and 960 MB) are fine,
+  280 and above give `HTTP/1.1 413 Request Entity Too Large`, so the body limit is about 1 GB;
+- with values copied twice, a live set near 2 GB, which puts `memory_limit` far above 8M;
+- the author's off-mode A numbers return `200`, 3746 bytes, `cookie=32`, no OOM, and adding the
+  warm-up fields (`-awarm 60 -aw64 32 -ax 204`) does not change that;
+- `exploit.py --huge-mb 900` gives `HEAP_LEAK_FAILED`, `--huge-mb 1000` core-dumps the Python
+  client, so simply resizing the PoC's OOM field does not reach stage 1 either.
+
+The remaining work is to walk A's fill to the instance's own limit with the 4 MiB blocks (the
+`max_input_vars=1000` budget counts every part, so `NB + X + 62 + 3 <= 1000`), watch for the first
+`500`, and only then run B at that `(NB, X)`. The oracle in the container is the fast loop for
+re-tuning the B sizes, because it reports `URL_ENCODE len=` directly instead of leaving the length
+to be inferred from the cookie.
