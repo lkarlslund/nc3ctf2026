@@ -4043,3 +4043,12 @@ so the leak is entirely about which chunk `PS(id)` points at when the header is 
 Both are copies (`zend_string_copy`), so the length cannot be forged from the request side: it is `strlen(sid)` = 32. The off-mode trick has to make the *chunk* be reused by something whose `len` field we wrote, which is why the recipe needs a specific free/reuse sequence, not just a big POST.
 
 **PoC against the live instance**: `exploit.py -u https://localhost:8444/index.php -c PHPSESSID --retries 2 --no-auto-offsets` -> `HEAP_LEAK_FAILED` after 2 attempts, the same as on both containers. The classic (display_errors On style) probe on the instance also stays at `cookie=32 decoded=32` with `hits=0`.
+
+### Follow-ups from the same session (instance window closed 13:44Z)
+
+* Two-tier fill on the instance (`-anb 250 -abl 4194303 -ax 600` with `-axl` 2048/3072/4096/6144/8192) returns `bytes=0` at every step - a reset with no `500`, so the large-field OOM and the 500-with-cookie path are different pages of the heap.
+* Keep-alive A+B (`-single`) at `NB=244` gave `A bytes=0` then `B 200 / 3682 / cookie=0`: after A resets the worker, B runs on a fresh worker, so it leaks nothing. Same for `NB=248` (`B 200 / 3746 / cookie=32`).
+* `-bfile` (a file part inside B) and `-btn/-btv` (a trailing long-name field just before `PHPSESSID`) were added to `dgwssoff` from the source reading: B stays at `cookie=32` for file parts 0/8/1024 and for trailing names 39/97/103/111/121, with B value lengths 32/39/40/96/103/104 (the bins that a 32-char generated id or a ~98-char supplied id would use).
+* `gdb` catchpoint on the 8.5.11 worker, one A+B (`-b shift -bvaloff 120 -bvallen 40`): the only signal is a `SIGSEGV` whose backtrace is `accept4 <- apr_socket_accept <- ap_unixd_accept <- mod_mpm_prefork`, i.e. the corruption is noticed when the worker comes back for the next connection, not inside `php_url_encode`. So the forged header is consumed by a *free/reuse*, which is the right direction, but the reclaimed chunk is still not the one holding the cookie.
+
+**What to try next on the container (no clock):** the doc says the reclaimed chunk must be a *session value* string, so the field order in B should mirror A exactly (`A` then the `S`-shaped 103/8 fields, then `BB1/BF`, then `PHPSESSID`/progress), and the patched element must sit at the same array index in both requests. The published off-mode shapes never do that, which is the remaining difference from the missing `tools/send_b_open.py`.
