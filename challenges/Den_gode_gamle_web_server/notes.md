@@ -4665,3 +4665,43 @@ driver can aim the forged block at that single size class. Also worth one check:
 whether the instance's Apache spreads successive connections over worker processes in
 a way `-ka 1` does not defeat, since every probe so far assumes B runs in the same
 worker as A.
+
+## 143. Which environment decides the leak (15:05)
+
+Four servers, two PHP modules, two Apache builds, same driver binary
+(`bin/dgwspoc5`, `-stage1-n 841`):
+
+| server | Apache | PHP module | page | result |
+|---|---|---|---|---|
+| `php2shell-target` | 2.4.69 Debian, prefork, 13 modules | official `php:8.5.11-apache` | 22 B and 3431 B | **LEAK** at `-huge-mb` 4, 8, 12 |
+| lab port 8139 | 2.4.66 self-built, prefork, 7 modules | official (copied in) | 22 B and 3431 B | flat, `cookie=32` |
+| lab port 8138 | 2.4.66 self-built, prefork, 1 child | challenge `work/libphp.so` | 3431 B | flat, `cookie=32` |
+| live instance | unknown | challenge `work/libphp.so` | 3431 B | flat, `cookie=32` |
+
+The official module leaks under Debian Apache and not under our Apache, with the page,
+the ini values and the driver held constant. So the leak tracks the **web server**, not
+the PHP build. Two candidate causes: the Apache release (2.4.69 versus 2.4.66) and the
+module set the container loads (it also runs `deflate`, `filter`, `env`, `negotiation`,
+`autoindex`, `access_compat`, `authz_user`), all of which allocate during the request.
+
+Which distro the instance runs came out of the module's own dependencies: `work/libphp.so`
+needs `GLIBC_2.43` and `libxml2.so.16`, neither of which the Debian bookworm image has.
+The instance is therefore a rolling-release image, the same family as this host. That makes
+the host lab (same glibc, same libxml2, challenge module, instance page, instance
+`.htaccess` with `memory_limit 512M`, one prefork child) the faithful model to iterate on,
+and the Debian container only a proof that the leak is reachable at all.
+
+Lab axes checked, all flat: `memory_limit` 8M and 512M, `session.use_strict_mode` 0 and 1,
+the 22-byte container page and the 3431-byte instance page, and two 250-sample randomized
+shape hunts over `-huge-mb -stage1-n -namepad -progpos -sidpos -forge-size -forge-off
+-forgename`.
+
+Instance axes added today: producer size 32, 48, 64, 96, 128, 160, 192, 224, 256 MiB at
+`n` 841 and 892, all `bytes=3713 cookie=32`, which extends the earlier 0 to 24 MiB set.
+
+The one structural difference between the models that had not been swept systematically:
+the driver sends A and B on **separate connections** unless `-ka` is given
+(`kaPair`, `main.go:218`). The lab has one child, so it cannot show a difference; the
+instance may have several, and then B's id allocation happens in a different heap from
+A's freed chunks. A `-ka` sweep over `n` 800 to 1019 step 3 at `-huge-mb` 0, 8, 12 is
+running.
