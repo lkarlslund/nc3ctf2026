@@ -5067,3 +5067,34 @@ Harness note: `-forge-size` below about `forge-off + 8` makes the builder panic 
 rows look like a hit to the sweep filter; use `-forge-off 0x00` or `0x08` when sweeping small headers.
 Rows that finish in 0.2-1 s with `prod=0 cons=0 perr=EOF` or broken pipe are transport failures on the
 TLS bridge, not rungs; real remote rows cost 8-101 s.
+
+## 147. Strict mode decides the leak width, and the fill test says which block survives
+
+Two lab points, both with `session.use_strict_mode` as the only difference:
+
+- private lab 8371 (instance ini plus `php_value session.use_strict_mode "0"`):
+  `-plain -huge 32 -n 841 -ulen 4096 -foff 0 -fsize <8..128>` leaks in 0.2-0.3 s per row,
+  `cookie=4096 mode=0x7f1677c00000 hits=98 LEAK`. Failures at 16, 27, 32, 64, 88, 128 are the consumer
+  dying (`cons=0 cerr=EOF`), not a different shape.
+- mirror lab 8140 (instance ini, strict mode On): the same rows are all `cookie=32`, any field size.
+
+That gives a clean reading of the instance: the printed cookie length is the forged `zend_string.len`
+that validation accepted, and `session.sid_length` is 32, so under strict mode only a length of 32
+survives `_php_session_id_valid()`. Confirmed on the instance: `-ulen 32` returns a 32-character cookie,
+`-ulen 4096` also returns 32 characters, and `-ulen` 1024..65536 x `-foff` 0/8/16 are all flat.
+
+Three further instance observations from this stretch:
+
+- `-show` reports `pcname="" ccname="PHPSESSID"`, so the session is read from the `Cookie` header and the
+  producer sends none, as expected.
+- Submitting `-sid deadbeefcafebabedeadbeefcafebab0` returns a different 32-hex id, so the instance
+  regenerates rather than echoing; the reclaimed block is therefore a freshly generated id, and the
+  pointer bytes we want are only visible if the forged length outlives validation.
+- `-fill` is a byte value, not a string (`-fill 81` for `Q`). With `-ulen 32` and a `Q` fill the cookie
+  stays hex in the lab, so a short forged field does not simply echo our payload.
+
+The upstream PoC's own stage 1 shape also misses on the current instance: two attempts, both
+`[dbg] cookie len=32 modes=[]` and `HEAP_LEAK_FAILED`, with `zif=0x59d8e0 dtor=0x7b2dd0 htdata=0x690d8`.
+
+Working set for remote work stays `-plain -huge 512 -n 841 -ulen 4096 -foff 0` with `-fsize` in the small
+range; `-huge 32` rows broken-pipe over the TLS bridge while 512 MiB answers in 8-101 s.
