@@ -14,7 +14,7 @@ PW = sys.argv[2].encode()
 raw = open(sys.argv[1], "rb").read()
 
 hdr_key = hashlib.pbkdf2_hmac("sha512", PW, raw[0:64], 500000, 64)
-xts = Cipher(algorithms.AES(hdr_key), modes.XTS(b"\x00" * 16)).encryptor()
+xts = Cipher(algorithms.AES(hdr_key), modes.XTS(b"\x00" * 16)).decryptor()
 hdr = raw[0:64] + xts.update(raw[64:512]) + xts.finalize()
 assert hdr[64:68] == b"VERA", hdr[64:68]
 print("magic VERA, version", int.from_bytes(hdr[68:70], "little"),
@@ -24,8 +24,16 @@ print("magic VERA, version", int.from_bytes(hdr[68:70], "little"),
 mk = hdr[256:320]
 vol_off = 2 * 65536
 data = raw[vol_off:vol_off + 2 * 1024 * 1024]
-xts = Cipher(algorithms.AES(mk), modes.XTS(b"\x00" * 16)).encryptor()
-vol = xts.update(data[:len(data) // 512 * 512]) + xts.finalize()
+# AES-XTS data: each 512-byte sector is its own data unit, numbered from 0 at
+# the start of the master-key scope. Decrypt per sector with an incrementing
+# little-endian tweak (decryptor, not encryptor).
+nsec = len(data) // 512
+vol = bytearray()
+for i in range(nsec):
+    tweak = i.to_bytes(16, "little")
+    dec = Cipher(algorithms.AES(mk), modes.XTS(tweak)).decryptor()
+    vol += dec.update(data[i * 512:(i + 1) * 512]) + dec.finalize()
+vol = bytes(vol)
 print("boot sector bytes 0..16:", vol[:16].hex(), "| OEM/OEM name:", vol[3:11])
 print("offset 82:", vol[82:90])
 print("offset 1024:", vol[1024:1040].hex())

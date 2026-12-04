@@ -6,8 +6,8 @@
 | CTFd id | 45 |
 | Category | Misc |
 | Points | 808 (dynamic, at capture) |
-| Status | Three normal volumes and one hidden volume opened |
-| Flag | Pending OpenPGP decryption |
+| Status | SOLVED |
+| Flag | `NC3{chr1stm@sgeddon.th1s.year?}` |
 
 ## Story
 
@@ -125,10 +125,56 @@ unverified.
 
 [squidgame.jpg](work/recovery/04-hidden/squidgame.jpg) has `Leonardo Bonacci` as its
 XMP author and `F0-F12` as its organism scope. Together they point to the Fibonacci
-terms `0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144`. Direct file offsets and a
-short list of Steghide passphrases derived from the sequence yielded no key
-fragment. The next milestone is to recover the subkey, confirm its ID against the
-message, and decrypt the plaintext.
+terms `0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144`, concatenated as the password
+`01123581321345589144`.
+
+## 6. The Fibonacci password opens a second hidden volume
+
+`01123581321345589144` is not stego in the JPEG — it is a VeraCrypt password, used
+the standard way: against the **hidden-volume header at offset 65536** of the raw
+`inner_sanctum` container ([inner-correct.bin](work/recovery/01-outer/inner-correct.bin)).
+This hidden volume is independent of the `ODKENAV` standard volume that holds
+`hammer-time.jpg` and `turtles`. Header and both CRCs validate; the hidden FAT
+volume (1,044,480 bytes) contains `veryboringwindowsfile.txt`.
+
+### The AES-XTS direction bug that hid it
+
+Every header test failed for a long time because `tools/python/vcread.py` called
+`Cipher(...).encryptor()` where AES-XTS header *decryption* needs `.decryptor()`.
+`.encryptor()` re-encrypts the ciphertext and never yields the `VERA` magic, so the
+correct password `01123581321345589144` (tried many times) always looked wrong. The
+Go `tools/go/probe pims` tool, which decrypts correctly, opened the outer header at
+the default params and proved the oracle — not the password — was broken. Validating
+any candidate oracle against a known-good unlock (`nutidsjulle`, `knasepeberkode`)
+is the check that exposed it. `vcread.py` is now fixed (header and per-sector data).
+
+## 7. Reconstruct the key and decrypt the message
+
+[totallynotimportantfile.txt](work/recovery/04-hidden/totallynotimportantfile.txt) and
+`veryboringwindowsfile.txt` are the two halves of one ASCII-armored Curve25519 private
+key: the first file is 288 binary bytes (384 base64 chars, exactly aligned) and the
+second supplies the remaining body, the `=Cg0Y` checksum, and the footer. Concatenate
+the base64 bodies, import, and the key's encryption subkey is `07CB591285EB8140` — the
+recipient of [message.asc](work/recovery/05-openpgp/message.asc) (decoded from the XMP
+of `strongbox_2.0.jpg`). Decryption yields:
+
+```text
+zuperzecretnizzekey666
+```
+
+That string is **not the flag** — it is a VeraCrypt password. It opens a hidden volume
+at offset 65536 (backup at 8323072) of the original `strongbox2.0` container; both
+That hidden FAT12 volume (1,044,480 bytes) holds a single JPEG,
+`nogetsomatderblafrerblevdersagt.jpg` ("no get some of the bluefrer that became said"),
+a pirate flag with a skull. The flag is printed small in the bottom-right corner
+([copy in human/files](human/files/nogetsomatderblafrerblevdersagt.jpg)):
+
+```text
+NC3{chr1stm@sgeddon.th1s.year?}
+```
+
+The 512-byte random sector in the slack of `totallynotimportantfile.txt` was a red
+herring; it opened with none of the recovered passwords and is not on the solve path.
 
 ## Artifacts
 
