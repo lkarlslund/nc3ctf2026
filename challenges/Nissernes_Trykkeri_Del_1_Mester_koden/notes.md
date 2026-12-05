@@ -112,3 +112,38 @@ query-string parameters, and batch sub-requests ignore the JSON body.
 - The challenge text says "without access to anything" — the anonymous path
   is intended; re-examine which anonymous input actually reaches SQL on the
   live build (sqlmap says none of the obvious ones).
+## Third pass (2026-12-05, live instance re-probed)
+
+Confirmed on the live build (instance recreated, Apache 2.4.71 / PHP 8.2.36):
+
+- `GET /api/tryksager` works; seeded rows 1-4 only; ids 5-20 are `ikke_fundet`.
+  No `skabelon_forslag` row exists, so `Auth::visSom()` never fires.
+- Registered `lars2/test1234` (id 2, role `laerling`); token works.
+- `rasmus` is unreachable: his bcrypt hash
+  `$2y$10$usuusuusuusuusuusuusuOYnVJbQ1234567890abcdefghijklmno` is 60 chars
+  (valid bcrypt) but the tail is synthetic (`1234567890abcdefghijklmno`), so no
+  password verifies — checked with Python bcrypt over a wordlist, all false.
+- `POST /api/brugere/opret-med-rolle` → `kraever_rolle_trykmester` (403), both
+  directly and via `/api/batch` (the sub-request's `Auth::harRolle` reads the
+  OUTER request's `$_SERVER`, which carries only the laerling token).
+- `POST /api/skabeloner` (the RCE sink) → same 403, directly and via batch.
+- No injection reaches the DB: `type` is `PDO->quote`d, `side_storrelse` is
+  int-cast, `udelad_trykker` is `int_liste`. `LIMIT $sideStr` is the only raw
+  interpolation and it is an int. sqlmap (level 5 / risk 3, all techniques)
+  found nothing.
+- Route sweep for an `indstillinger`/`flag`/`mesterkode` route: all 404.
+  `/server-status` 403 (Apache). `config.php` executes empty; `lib/` and
+  `routes/` are 403 via `.htaccess`, so the live source cannot be read.
+- `skabelon_forhandsvis?forslag_id=1|2` → `ikke_fundet` (the rows are `trykjob`,
+  not `skabelon_forslag`).
+
+**Conclusion unchanged:** with the handout exactly as written, no chain reaches
+the flag, and the live build shows no extra route or seed row that would open
+one. The gate (`Auth::harRolle` reading only `$_SERVER['HTTP_AUTHORIZATION']`)
+plus rasmus's fake hash block every path. The flag sits in `indstillinger`,
+which no route reads.
+
+This is the strongest statement yet: the intended chain must rely on something
+the handout does not show — most likely a live-only route or a seed row that
+the deployed build has but the handout's `schema.sql` does not. Both were
+probed for and not found on this instance.
