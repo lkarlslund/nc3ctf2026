@@ -73,7 +73,7 @@ func dial() (net.Conn, error) {
 	if i := strings.LastIndexByte(name, ':'); i > 0 {
 		name = name[:i]
 	}
-	tc := tls.Client(c, &tls.Config{ServerName: name})
+	tc := tls.Client(c, &tls.Config{ServerName: name, InsecureSkipVerify: true})
 	if err := tc.Handshake(); err != nil {
 		c.Close()
 		return nil, err

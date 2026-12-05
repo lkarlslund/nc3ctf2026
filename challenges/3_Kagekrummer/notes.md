@@ -902,3 +902,206 @@ vaerkstedet", which is the other place the word `vaerkstedet` appears. Request h
 `julehjaelp.nc3`, `rootolph-chat.nc3`. None resolve; `coldmail.nc3` has no DNS record at all, so
 there is no mail host to enumerate and no Gravatar to look up. No in-world professional network,
 job index or profile site exists anywhere in the corpus.
+
+---
+
+## 2026-12-03 late pass — description recovered, primary site found
+
+### The full description (tmp/kage/ch/29.json; field is `name`, not `title`)
+> Rygterne siger, at **Rootolphs leder** er ret glad for klejner - men derudover ved vi næsten intet om ham, **vi har ikke engang et moniker at efterforske**.
+> Men selv erfarne hackergremlins kan lave OPSEC fejl - undersøg om der findes en **selektor i repoet** fra `OP REDNOSE 2` at pivotere på og følg kagekrummerne.
+> Vi skal gerne finde gerningsgremlinens arbejdsplads, adresse og fulde navn.
+
+Target = **Rootolph's leader**, no moniker at start. Matches panel `OPERATORS` row
+**KaptajnKlejne | Kampagner og beslutninger | Leder**. Confirms persona choice.
+
+### OP REDNOSE 2 = id 28 "På den grønne gren"
+"downloadede velkendt sikkerhedssoftware til sin Mac fra et officielt repository" → the santa fork.
+Cloned `northpolesec/santa` (tmp/rs2/upstream) + `R00T0LPH/santa` (tmp/rs2/fork).
+
+- Fork adds only: README `# Installation` + `build/santa`; 4 commits total
+  (`2e6e8b98` Add prebuilt binary — **Rootolph \<kaptajnklejne@coldmail.nc3\>**, the selector;
+  then three fake dependabot bumps: `julehygge 12.24.25→12.24.26` adds README section,
+  `julehygge →24.12.26` swaps the binary, `gaveregn 1.2.23→1.2.24` rewrites the link to an
+  absolute raw URL at `ffe7a231`). Authors are `dependabot[bot]`; no manifest is touched → fabricated.
+- **Two distinct blobs**, not one: 8736 B @2e6e8b98 (`_run_client_model`) vs 8720 B @ffe7a231
+  (`_run_client`). But the `__glcfg` payload is byte-identical (md5 `4bd39052c0986c6564fa3435e11f8434`)
+  and the string sets differ only in those symbol names → the second build adds nothing.
+  No Go buildinfo on either. **Binary route dead.**
+- Upstream: 32 branches, 1219 refs incl. every PR head → all authors are genuine santa
+  contributors; no `NC3{`, no Danish strings, no planted files. `docs/.npmrc` only points at
+  buf.build. No private registry anywhere.
+- `R00T0LPH` GitHub profile (CTF-planted): name none, **company "Selvstændig"**,
+  **location "Nordpolen"**, bio `NC3{never_use_a_fork_for_risengrød}`, 1 repo, 0 gists.
+
+### Registries — closed
+`julehygge`: absent on npm, PyPI, NuGet, Packagist, RubyGems, crates.
+`granloader`: exists on PyPI but is an **unrelated 2024 ffmpeg/yt-dlp wrapper**
+(89 releases Jan–Jul 2024, empty author fields) → name collision, not planted.
+
+### PRIMARY persona site (new — found by web_search of the moniker, never tried before)
+**https://klejnekaptajnen.neocities.org/** — 12,613 B, archived `tmp/kk/kl/index.html`.
+The `kaptajnklejne98` copy holds the same 69 text lines; this is the original and richer.
+Text captured in full. New details not in the 98 copy: visitor counter **000013**,
+"Siden 13/12/2003", "NYT DESIGN!!! (siden 2006)", "BEST VIEWED IN FIREDEER 800×600",
+100% NISSEFRI ZONE, gæstebog lukket, ønskeseddel (julehygge afskaffet, lydløse klokker,
+frituregryde, **16 GB ekstra RAM set på tilbud til lige under 8.000 kr**, kringler),
+links only Linux/GNU/Neocities, © 2003-2026, "Sidst opdateret: 27/11/2026".
+No images, no extra files (all probes 404), no HTML comments, no mailto.
+Work statements still only: "Professionel lyseslukker", "mørke serverrum", "serverracket",
+"lånt Mac", "den nye version klar inden december", "Hvis nogen fra **værkstedet** læser med".
+
+Neocities page meta: **320 views, 5 updates, 0 followers, updated 6 days ago** → account is
+active; public history links are not in the server HTML (JS-rendered).
+
+### Closed this pass
+- Bare moniker does **not** exist on Reddit (`KaptajnKlejne` 0 posts; only `KaptajnKlejne98`,
+  4 posts in `u_KaptajnKlejne98`). `Klejne` is an unrelated person.
+- No GitHub / Bluesky / Mastodon / Tumblr / Neocities account for bare or reversed handles.
+  `dedmoroz.neocities.org` = unrelated three.js template demo.
+- Arctic Shift has no user/profile endpoint and no openapi; `about.json` 403, embed 404,
+  `svc/shreddit/profile/overview` returns a 315 KB JS shell with no profile JSON.
+  All redlib instances are behind Anubis PoW or 403/502.
+- Wayback: **no snapshots** for either neocities host (CDX returns nothing).
+
+### Still open
+1. **Reddit bio** — the only persona field never read. Needs a logged-in/JS session
+   (managed Chrome; the bridge reported "Chrome did not allow the connection in time").
+   The account is active (site updated 6 days ago), so posts newer than the Arctic Shift
+   archive may exist.
+2. **Name/address axis untested** — `gorm grumkær` and `kulvej 13` were held constant in all
+   ~125 submissions.
+3. `nordpolens datacenter` and siblings: invented spelling, never submitted, needs approval.
+
+## 2026-12-03 late pass 2 — Receptionissen, full corpus re-read, corpus is exhausted
+
+### Attempt 127 (Lars approved "try nissepost"): `nissepost` -> **incorrect**
+`NC3{nissepost/kulvej 13/gorm grumkaer}` returned `Incorrect`. Closes the last post-themed
+candidate that had not really been fired.
+
+### Receptionissen (challenge 40, 30 pts, `Kom godt i gang`) — walked to completion
+Instance `receptionissen-5dcb3f943e21836e-ctf.challs.challenges-nc3ctf.dk:1337`.
+Walker: `tmp/kk/reception/main.go` (+ `go.mod`), Go, BFS over the menu; output in
+`tmp/kk/reception/level1.txt` and `level3.txt` (138 lines each, identical -> **the tree is flat**,
+every department is a terminal screen, there are no submenus).
+
+Banner: **🎄 JULEMANDENS VÆRKSTED™ 🎄**, "Velkommen til Receptionissen! Dit opkald er meget
+vigtigt for os!". The nine departments, verbatim:
+
+| Key | Department | Response gist |
+|---- |-----------|---------------|
+| 1 | Julemandens Pakkeservice | delivers 24. dec 00.00-23.59, no more precise slot |
+| 2 | Nissernes IT-support | "Har du prøvet at slukke og tænde for julebelysningen?" |
+| 3 | Nordpolens Rensdyrleasing | free km, limited flight altitude, tuning the nose voids warranty |
+| 4 | Nissernes Nationale Gremlinenhed | asks for your full name, location and gremlin activity; "en nissepatrulje er på vej" |
+| 5 | Reklamationsafdelingen | soft packages are not grounds for a complaint |
+| 6 | Den Anonyme Whistleblowerordning | "anonym", but forwarded **with your full name to your nearest manager** |
+| 7 | Nordpolens Rensdyravlscenter | Bluetooth mating, hold both noses for five seconds |
+| 8 | Nordpolens Databeskyttelsesafdeling | registers "Artighedsvurdering: Under behandling", "Ønskeliste: Ikke modtaget", and an internal case number (below) |
+| 9 | Julemandens Kontor | queue position 8.147.293, Santa is serving a customer from 2014 |
+
+**Option 8 hands out an NC3 string** — the only one anywhere in the tree:
+
+    Internt sagsnummer: NC3{alle_opkald_bliver_optaget_til_intern_underholdning_vent_venligst}
+
+The challenge text asks "Måske har en af dem noget interessant at fortælle?", so this is almost
+certainly challenge 40's flag, **not** Kagekrummer's. NOT submitted — awaiting Lars's approval.
+
+None of the nine department names is a fresh Kagekrummer candidate: `receptionissen`,
+`databeskyttelsesafdelingen`, `it-support`, `nordpolens it`, `nordpolens postvæsen` and
+`julemandens værksted` were all already fired, and `nissernes it-support` is a spelling variant of
+two dead ones. The tree is flavour, not evidence.
+
+### Every Kagekrummer corpus member re-read in full this pass (no employer anywhere)
+- **Neocities site** `tmp/kk/kl/index.html`, all 75 rendered lines. Work wording is only
+  "Gremlin. Selvlært programmør. **Professionel lyseslukker**.", "mørke serverrum", "serverracket",
+  "lånt Mac", "den nye version klar inden december", "Gik ned i forbindelse med en opdatering i
+  2019", and "Hvis nogen fra **værkstedet** læser med". Name from "please bare kald mig **Gorm**"
+  and the mailbox plate "**Grumkær**". No company, no employer, no street.
+- **Reddit** `KaptajnKlejne98`: 4 posts + 1 comment + both thread pages, verbatim. Bio "Hobbyer:
+  æde klejner til jeg dratter om... og at skuffe andres forventninger." Address comes only from
+  "Grundejerforeningen på **Kulvej** ... **nummer 13** deltager ikke". The single reply is from
+  throwaway `AbeZebraen`: "Glædelig jul KaptajnKlejne98! Sikke en skøn hjemmeside du har fået
+  lavet, jeg sender en klejne" — no information.
+- **Linktree** `KaptajnKlejne`: bio "Jeg kan bare godt lide klejner.", one link to Reddit, no
+  business fields.
+- **Panel data** `tmp/kage/panel_data_full.py`: `DEFAULT_DRAFT`, `PREVIEW_FIELDS` (Bodil Sne,
+  PN-2412-8041, kl. 18.00, `julehjaelp.nc3/hent`, Julegavekort), `CAMPAIGNS`, `BOTS`, `NODES`,
+  `ACTIVITY`, `OPERATORS` (3-tuple, no employer column). `tmp/kage/app/panel_flag.txt` holds
+  `NC3{we_see_you_when_youre_chatting_we_know_when_youre_awake}` (OP REDNOSE 2's flag).
+- **Rootolph XMPP export** `tmp/chat6/all.txt`, all 140 lines read (Russian, `@rootolph-chat.nc3`,
+  ops/traffic/builds/infra/random rooms). Operational chatter only: fork, README, dependabot,
+  `Yolka!Sneg!2412`, the verbose-curl log leak, stolen gingerbreads, an office with a kitchen and
+  server racks. **No workplace, no address, no real name for anyone.**
+- **Compromised blog** `tmp/bl/*.html` = "Juleklip · små idéer til december": Forside,
+  Papirstjerner, Pebernødder, plus the planted `julegavekort` page. Its hostess writes "December i
+  **værkstedet**" and bakes pebernødder "i et værksted". She is a different persona, not the target.
+- **Neocities tag sweep** (`tmp/kk/tags/`): tag `klejner` contains exactly **one** site,
+  `klejnekaptajnen` (320 views, tags klejner/gremlin/klejne/kaptajn/gremlins). `api/list` requires
+  auth; the browse page is JS-rendered, verified in my own Chromium. There is no second planted
+  site and no workplace site on Neocities.
+- `.nc3` (the CTF's in-world TLD, cf. `julehjaelp.nc3`, `rootolph-chat.nc3`) does **not** resolve:
+  `nc3`, `gavepapir.nc3`, `cvr.nc3`, `erhvervsstyrelsen.nc3`, `proff.nc3`, `virk.nc3` all return
+  `Name or service not known`. No in-world company register is reachable.
+- `tmp/krak/krak-gorm2.txt` and all eight `tmp/klej/ag-*.html` (a company site probed at `/holdet`,
+  `/team`, `/people`, `/om`, `/kontakt`, `/services`, `/about`) are **Cloudflare interstitials**, not
+  content. The `ag-*` domain was never recorded, so those probes cannot even be resumed.
+
+### Conclusion of this pass
+Every byte of Kagekrummer's published footprint has now been read by eye. **The culprit's employer
+is stated nowhere in it.** With ~127 submissions spent on the workplace axis alone and the
+name/address axis (`gorm grumkær`, `kulvej 13`) never varied, the workplace can no longer be
+treated as an extraction problem; either the address/name form is wrong (which would have doomed
+all 127 guesses) or the answer needs a source outside the published footprint.
+
+## 2026-12-03 late pass 3 — repo re-audit for a second selector (Lars's chosen direction)
+
+### Git object store: exactly one planted identity, nothing hidden
+* Fork `tmp/rs2/fork`: 3 refs, **no** `refs/notes/*`, no stash, no keep-around refs.
+  `git fsck --unreachable --dangling` -> empty. No `.mailmap`, no `AUTHORS`, no `CONTRIBUTORS`,
+  no `CODEOWNERS`; `.github/` holds only the four upstream ISSUE_TEMPLATE files, `cla.yml` and
+  `SECURITY.md`, all upstream.
+* Upstream `tmp/rs2/upstream`: **1219 refs** scanned. `git log --all` identities containing `.nc3`
+  -> **only** `Rootolph <kaptajnklejne@coldmail.nc3>`. No commit subject or body contains æ/ø/å.
+  Non-github emails in messages are all genuine upstream contributors
+  (`bur@chromium.org`, `hugo.vincent@synacktiv.com`, `russell@hancox.us`, ...).
+* Conclusion: the selector set in git is exactly one commit. There is no second author identity.
+
+### GitHub surfaces around the repo — and the structural find
+`https://api.github.com/users/R00T0LPH` (planted, `created_at` 2025-11-20, id 245193301):
+
+    name: None
+    company: Selvstændig
+    location: Nordpolen
+    bio: NC3{never_use_a_fork_for_risengrød}
+    public_repos: 1   followers: 0   following: 0   gists: 0
+
+**This is the important structural result: the CTF encodes a person through GitHub profile
+fields — `company` carries the workplace, `location` the place, `bio` carries the flag.** That is
+precisely the triple the challenge asks for (`arbejdsplads/adresse/navn`). Rootolph's own entry is
+filled in; the culprit gremlin's entry is what we still lack.
+
+Repo metadata is upstream-inherited and carries nothing: description "A binary and file access
+authorization system for macOS.", homepage `https://northpole.dev`, no topics. Event feed is the
+fork plus three pushes (2026-11-27 23:16, 23:31, 2026-11-28 00:02). No gists, no followers, no
+following.
+
+Searched for other planted accounts, all negative:
+* `DedMoroz` (2012), `Snegovik` (2012, Ryazan), `Lisitsa` (2014), `Pryanik` (2011) — unrelated real
+  accounts, all with empty `company`.
+* `KaptajnKlejne`, `kaptajnklejne98`, `klejnekaptajnen`, `gormgrumkaer`, `GormGrumkaer` -> 404.
+* Search hits `Lyseslukker` (2019), `Klejne` (2016), `Kaptajn` (2017), `kaptajnen` (2011, a real
+  person at Akamai), `nordpolen` (Josefina, Sweden), `Jultomten` (2018, Swedish Santa parody) —
+  all organic, none created in the CTF window, none with a relevant `company`.
+
+### The blocker, and the one action that would finish it
+Unauthenticated GitHub cannot enumerate the planted accounts: the user search
+`"NC3{" in:bio` returns **total_count = 0 even though `R00T0LPH`'s real bio contains that exact
+string**, so the bio index is not reachable without auth; and the unauthenticated core budget is
+60 requests/hour, now spent. With a token, one query — users with `NC3{` in bio — should return
+every planted account together with its `company` and `location`, which is the answer shape.
+
+### New candidate produced by this audit (not yet submitted)
+`selvstændig` has only ever been tried as `NC3{selvstændig/nordpolen/rootolph}`. It has **never**
+been tried against the culprit's own address and name: `NC3{selvstændig/kulvej 13/gorm grumkær}`.
+The word is author-written (Rootolph's `company` field), not invented by us. Needs Lars's approval.
