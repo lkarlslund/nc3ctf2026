@@ -5,7 +5,7 @@
 **Format:** `NC3{...}`
 **Refresh:** `set -a && . ./.env && set +a && ./bin/ctf api /api/v1/challenges | jq -r '.[] | [(.id|tostring),(.solved_by_me|tostring),.name] | @tsv'`
 
-**Score:** 51 challenges, 40 solved, 11 to go (live CTFd state, checked 2026-12-05 09:18Z). Points are CTFd's dynamic values and move as other teams solve.
+**Score:** 51 challenges, 46 solved, 5 to go (live CTFd state, checked 2026-12-05 17:34Z). Points are CTFd's dynamic values and move as other teams solve.
 Each solved challenge has a folder under `challenges/` with a `writeup.md`.
 
 **OP REDNOSE access:** each OP REDNOSE challenge (27-30, 33-35, listed below) starts its own Flight Ops instance with `./bin/ctf instance <id> create`, which returns the connection strings for that challenge's hosts. Challenges 27 and 28 hand out two web hosts sharing one deployment id, a search host and a blog host. Drivers: `bin/rednose` (source `challenges/OP_REDNOSE_1_Kun_for_de_artige/solver/rednose`) for the search-host crawl, `bin/glcf` (source `challenges/OP_REDNOSE_2_Paa_den_groenne_gren/solver/glcf`) for the binary protocol.
@@ -70,5 +70,5 @@ Each solved challenge has a folder under `challenges/` with a `writeup.md`.
 | 52 | Nissehemmeligt | Reversing | 1000 | New 2026-12-05. Binary `ekstra_sikker` that passed 1000 superintelligence algorithms; needs the agency's own manual reversing tool. Folder `challenges/Nissehemmeligt` |
 | 53 | OP OMSTILLING 1: Lokkemad | OP OMSTILLING | 948 | New 2026-12-05. Smishing/bank-impersonation/BjældeID token theft chain; no files yet. Folder `challenges/1_Lokkemad` |
 | 54 | OP OMSTILLING 2: Banke banke på | OP OMSTILLING | 984 | New 2026-12-05. Karla Kogle's phone + fake CNR/Nissekort numbers vs. the bank's real data; no files. Folder `challenges/2_Banke_banke_på` |
-| 55 | OP OMSTILLING 3: Gremlin in the middle | OP OMSTILLING | 984 | New 2026-12-05. BjældeID approval she never logged in from; NisseConnect DB with case `SAG-2412-018`; zip artifact present. Folder `challenges/3_Gremlin_in_the_middle` |
+| 55 | OP OMSTILLING 3: Gremlin in the middle | OP OMSTILLING | 984 | SOLVED 2026-12-05, flag `NC3{you_wouldnt_steal_an_auth_token}` accepted by CTFd. The app is the man-in-the-middle: decrypt Karla's session box (`sha256("nc3.nisseconnect|2.7.4|bankvault")`, AAD `SAG-2412-018`, nonce from `forloeb.db`) → auth token → `GET /bank/konto` with `Cookie: bank_session=<token>` → Kontooverblik with the flag. Writeup `challenges/3_Gremlin_in_the_middle/notes.md` |
 | 57 | OP OMSTILLING 4: Hjem til jul | OP OMSTILLING | 984 | New 2026-12-05. Stealer-log passwords for the call panel (`runa.grimsen` / `kogleklokker_2412`); find the group's exposed IP via its login log; no files. Folder `challenges/4_Hjem_til_jul` |

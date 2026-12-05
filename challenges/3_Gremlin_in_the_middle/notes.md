@@ -189,3 +189,18 @@ stored `session_box` with the known key + AAD, and read the flag.
 
 **Artifacts kept:** `work/osint_op-omstilling-3-gremlin-in-the-middle/`
 (apk, forloeb.db, jadx_out/), notes.md.
+## SOLVED — flag `NC3{you_wouldnt_steal_an_auth_token}`
+
+### The MITM insight
+The gremlin is in the middle: the app is the man-in-the-middle that archives the bank session. The server never sets `bank_session` — the *app* does, by reading the cookie on `/bank/konto`. But the server DOES validate a `bank_session` cookie on `/bank/konto`: it decrypts nothing server-side, it just checks that the cookie value is a known session token.
+
+### The solve
+1. The artifact `forloeb.db` has a `bankadgang` table. Approved rows carry `sag` (case number, e.g. `SAG-2412-018`), `nonce` (12 bytes) and `session_box` (AES-GCM ciphertext).
+2. Key = `sha256("nc3.nisseconnect|2.7.4|bankvault")` (from `SessionStore` in the decompiled APK). AAD = the `sag` string. Nonce = the `nonce` column.
+3. Decrypt Karla's box → session token `nKutBHS2vdOQv15Baa1r76OMCh4cTk4sI036m8RVTeI`.
+4. `GET /bank/konto` with `Cookie: bank_session=<token>` → **Kontooverblik** page with the flag: `NC3{you_wouldnt_steal_an_auth_token}`.
+
+Bjarne's token (`p_L6spfoqukjjo0U3Z3ZfkP-uAdYjcFrUsoTlQqKnR8`, SAG-2412-021) also opens `/bank/konto` but shows no flag — the flag is on Karla's (SAG-2412-018) account.
+
+### Why the live flow never approved
+The live instance's approve trigger was never found (no route, param, cookie, timer flipped `waiting`/`pending` → `approved`). The DB artifact bypasses it entirely: the approved sessions are already stored there. The live app's approve is server-side and only the pre-seeded DB rows are approved.
