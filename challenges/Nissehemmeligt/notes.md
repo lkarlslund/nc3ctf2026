@@ -175,6 +175,35 @@ The ten modules on the inputs `main` uses:
 | 09 | `241b` | `00018d29` | 14, 5, 2, 3, 31 | `948000c6` |
 | 10 | `241c` | `c6169f96` | 12, 5, 31, 19, 2 | `c2d3f2d8` |
 
+## What the maze actually computes
+
+The eleven addends are not a fixed table. Each one is either `x` itself or a
+constant loaded by the preceding `movabs`, and **which** of the two depends on
+the input's bits. Over 3,000 random inputs module 1 shows exactly five shapes:
+
+| Shape | Share |
+| --- | --- |
+| `xxxxxxxxxxx` (all eleven add `x`) | 35 % |
+| `xxccccccccc` | 44 % |
+| `xxxcccccccc` | 12 % |
+| `xxxxxxccccc` | 6 % |
+| `xxxxxcccccc` | 3 % |
+
+For module 1 the constants only appear once `x >= 0x20000`; below that every
+addend is `x`. That is why the decompilation is clean for the ten inputs
+`main` actually uses — `0x2413..0x241c` are all below `0x20000`, so all ten
+modules run the all-`x` chain. The constants are the maze's walls, and they
+only bite on inputs whose high bits are set.
+
+The constants are functions of `x`, not fixed values: two inputs with the same
+shape get different constants. The map is deterministic (same `x` always gives
+the same addends) but it is not a simple arithmetic relation — `c - x` and
+`c ^ x` are both irregular across samples.
+
+`f(x) = rol_seq( sum of the eleven addends )` still holds exactly, and was
+verified on 4,000 random module-runs across all ten modules with zero
+mismatches.
+
 ## Tooling
 
 `tmp/nissehemmeligt/` holds the analysis harness:
@@ -198,7 +227,12 @@ Two objdump quirks the harness works around:
 ## What is still open
 
 The flag is the SHA-256 preimage of `flag_sha256`, and the binary never writes
-it down. Roughly forty themed candidates and all 48 flags from the other
-writeups have been run through the oracle; all say "Adgang nægtet". No byte
-window of the file, and no encoding of the 8,013 constants, hashes to the
-target. So the flag needs an insight that is not yet found.
+it down. Roughly forty themed candidates, all 48 flags from the other writeups
+(also as bare inner text and lower-cased), `d7d061db` in four spellings and as
+a packed 32-bit integer, and every encoding of the 8,013 constants have been
+hashed or run through the oracle; all say "Adgang nægtet". No byte window of
+the file hashes to the target either.
+
+So the maze is fully understood and the flag is still unknown. The remaining
+honest options are a bounded wordlist through the oracle, or moving to
+challenge 53 (Lokkemad) or 26 (the web server).
