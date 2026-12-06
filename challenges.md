@@ -5,7 +5,7 @@
 **Format:** `NC3{...}`
 **Refresh:** `set -a && . ./.env && set +a && ./bin/ctf api /api/v1/challenges | jq -r '.[] | [(.id|tostring),(.solved_by_me|tostring),.name] | @tsv'`
 
-**Score:** 51 challenges, 48 solved, 3 to go (live CTFd state, checked 2026-12-06 17:57Z). Points are CTFd's dynamic values and move as other teams solve.
+**Score:** 51 challenges, 48 solved, 3 to go (live CTFd state, checked 2026-12-06 18:32Z). Points are CTFd's dynamic values and move as other teams solve. Nissehemmeligt is worth 694 now, down from 1000, and Den gode gamle web server 808.
 Each solved challenge has a folder under `challenges/` with a `writeup.md`.
 
 **OP REDNOSE access:** each OP REDNOSE challenge (27-30, 33-35, listed below) starts its own Flight Ops instance with `./bin/ctf instance <id> create`, which returns the connection strings for that challenge's hosts. Challenges 27 and 28 hand out two web hosts sharing one deployment id, a search host and a blog host. Drivers: `bin/rednose` (source `challenges/OP_REDNOSE_1_Kun_for_de_artige/solver/rednose`) for the search-host crawl, `bin/glcf` (source `challenges/OP_REDNOSE_2_Paa_den_groenne_gren/solver/glcf`) for the binary protocol.
