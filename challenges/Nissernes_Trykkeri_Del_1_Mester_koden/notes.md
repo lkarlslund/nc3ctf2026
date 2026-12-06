@@ -147,3 +147,83 @@ This is the strongest statement yet: the intended chain must rely on something
 the handout does not show — most likely a live-only route or a seed row that
 the deployed build has but the handout's `schema.sql` does not. Both were
 probed for and not found on this instance.
+
+## Fourth pass — the three abuses asked about (2026-12-06)
+
+Fresh instance. Tested each candidate abuse directly.
+
+### 1. Creating users (`bruger_opret`)
+
+`POST /api/brugere` works for anyone: `{"navn":"abuser","adgangskode":"pw12345"}`
+→ `{"status":"oprettet","id":2}`, and login returns a token with
+`rolle: "laerling"`. The handler **hardcodes** `'laerling'` in the INSERT, so a
+created user can never be a trykmester through this route.
+
+Quoting is sound: registering with the password `p"ss'w0rd` (both quote
+characters) succeeded and logged back in, because `$navn` is regex-stripped to
+`[a-zA-Z0-9_]` and `$hash` is bcrypt output. No injection here.
+
+### 2. `saniter` keeping undeclared fields
+
+Confirmed the behaviour: `Rutetavlen::saniter` copies `$raa` into `$ud`, casts
+only the declared fields (`int`, `int_liste`), and leaves everything else
+**raw and uncast**. Passing `rolle` and `id` to `POST /api/brugere` did reach
+the handler's `$params` — but **no handler reads an undeclared field**:
+
+| handler | schema fields | fields the handler reads |
+| --- | --- | --- |
+| `bruger_opret` | navn, adgangskode | navn, adgangskode |
+| `bruger_opret_med_rolle` | navn, adgangskode, rolle | navn, adgangskode, rolle |
+| `bruger_login` | navn, adgangskode | navn, adgangskode |
+| `skabelon_upload` | navn, indhold | navn, indhold |
+| `skabelon_forhandsvis` | forslag_id | forslag_id |
+| `tryksager_liste` | type, udelad_trykker, side_storrelse | all three |
+| `tryksager_enkelt` | id | id |
+| `batch_behandl` | forespoergsler | forespoergsler |
+
+So the pass-through is a real feature that **nothing uses**. It is a loaded
+gun with no trigger pulled.
+
+The `int_liste` cast also kills the one string path: `tryksager_liste` has an
+`else { $liste = (string)$udelad; }` branch that would interpolate raw, but
+`saniter`'s `int_liste` branch always `array_map('intval', …)`, so `$liste` is
+always integers. Verified live: a UNION smuggled through `udelad_trykker`
+returned the ordinary 4 rows, no extra row.
+
+### 3. `Auth::visSom`
+
+This is the strongest lead and it is **structurally real**: `$visesSom` is a
+static that `nuvaerendeBruger()` returns *first*, so once anything calls
+`visSom($bruger)`, every later `harRolle()` in that request sees that user's
+role. In a batch, the static persists across sub-requests, so a batch could be
+`[forhandsvis, opret-med-rolle]` or `[forhandsvis, skabeloner]`.
+
+The only caller is `skabelon_forhandsvis`, and it fires only when the row is
+`type='skabelon_forslag'` **and** `status='publiceret'`. Live DB check:
+
+- `?type=skabelon_forslag` → `[]`
+- `?type=publiceret` → `[]`
+- every other type tried (`materiale-cache`, `forsag`, `sag`, `arkiv`) → `[]`
+- `trykjob` → the 4 seeded rows
+- ids 5-20 → `ikke_fundet`
+
+And no route can create the row: `TryksagRepository::opret` has no caller, and
+`gem` is only reached from `opdaterMaterialeMaal` via `tryksager_enkelt`, which
+writes back the *same* row's columns. `POST /api/tryksager` is `ukendt_rute`.
+
+`gem` does run — fetching row 2 (which has a `materiale_url`) set
+`bredde`/`hoejde` to 100, confirmed on the next read. But it UPSERTs fixed
+columns, so it cannot introduce a `skabelon_forslag` row.
+
+### Verdict
+
+All three abuses are real features of the code and none is reachable:
+
+- user creation is locked to `laerling`;
+- the undeclared-field pass-through is read by nobody;
+- `visSom` needs a `skabelon_forslag`/`publiceret` row that no route creates
+  and the seed does not contain.
+
+So the gate stays closed unless the deployed build differs from `schema.sql`
+in a way not visible through the API. `side_storrelse=-1` gives `intern_fejl`
+(LIMIT -1), which only proves the LIMIT interpolation is live.
