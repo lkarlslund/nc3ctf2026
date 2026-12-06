@@ -53,3 +53,24 @@ Del 1 established the app layout: `app/` with `index.php`, `config.php`,
 Instance created 2026-12-05 19:43Z, 1 h TTL. Same app as Del 1. The flag is on
 the server; the next step is to find where, most likely via Del 1's RCE sink
 or a hidden file.
+
+## SOLVED — flag `NC3{selvudnaevnt_trykmester_med_rod_adgang}`
+
+Del 1's shell is the whole solution. Upload a base64 eval template through the
+same seven-sub-request batch, then walk the filesystem.
+
+- `/var/www/html` holds only the app — no flag.
+- `/` holds `flag.txt`, `entrypoint.sh` and `schema.sql`.
+- `/flag.txt` → `NC3{selvudnaevnt_trykmester_med_rod_adgang}`.
+- `/root` is permission-denied: the flag is mode `440 root:www-data`, so only
+  Apache's user can read it. That is the "er det mon i sikkerhed" part.
+
+`/entrypoint.sh` shows the pair's design: FLAG1 is substituted into
+`schema.sql` (so it lands in `indstillinger`, Del 1), FLAG2 is written to
+`/flag.txt` with `chmod 440` and `chown root:www-data` (Del 2). Both need Del 1's
+RCE — one to query the database, one to read the file.
+
+Quoting note: `skabelon_upload` writes `indhold` verbatim, so a payload with
+quotes or `<?php` inside must be base64-encoded to survive the query string. The
+first two shells failed on parse errors until the payload was passed as
+`eval(base64_decode($_GET["b"]))`.
