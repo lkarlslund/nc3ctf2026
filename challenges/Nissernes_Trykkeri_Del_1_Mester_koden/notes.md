@@ -483,3 +483,33 @@ The escaping audit is clean apart from the column names, and the column names
 are unreachable. There is no injection in this build. The two logic errors
 (`Sagsbehandler` desync, `TryksagRepository` cache) and the missing
 `skabelon_forslag` row remain the whole story.
+
+## Tenth pass — are the unquoted columns actually fixed? Yes (2026-12-06)
+
+Following the array that reaches `gem()` back to its sources:
+
+- `tryksager_enkelt` calls `gem` only after `hent($id)` returned a non-null row
+  with a `materiale_url`. So `gem` only ever receives a row `hent` produced.
+- `hent` returns either a database row (`SELECT *`, 11 columns) or a cache entry.
+- The cache has exactly three writers (`TryksagRepository` lines 20, 28, 69):
+  - line 20 — `hent` itself, a database row;
+  - line 28 — `cacheForhaand`, list rows from `SELECT $kolonner` (the same
+    11 columns);
+  - line 69 — `gem`, the caller's `$felter`.
+- The only non-database source is line 69, and that array came from `hent`.
+  The loop is closed.
+
+`opdaterMaterialeMaal` then adds only `bredde` and `hoejde`, both existing
+columns. So `array_keys($felter)` in `gem()` is **always** the 11 `tryksager`
+columns, and the unquoted column names are a latent hazard rather than a live
+injection.
+
+Verified live: fetching row 2 leaves `type`, `status`, `ejer_id` and `titel`
+untouched and sets only `bredde`/`hoejde` to 100.
+
+**Net result of the audit:** no injection anywhere in this build. The escaping
+is complete for every value; the only unescaped identifiers are fixed by the
+data flow. What the build is missing is not a quoting bug but the
+`skabelon_forslag`/`publiceret` row that `skabelon_forhandsvis` needs before it
+will call `Auth::visSom()` — and without that, the `trykmester` gate on
+`skabelon_upload` (the RCE sink) never opens.
