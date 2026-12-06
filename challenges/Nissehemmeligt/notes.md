@@ -1,0 +1,204 @@
+# Nissehemmeligt — notes
+
+Challenge 52, Reversing, 723 points (dynamic), tags `insane` and `cursed`.
+Solved: 13 of 50 accounts at the time of writing.
+
+## What the handout is
+
+`rev_nissehemmeligt.zip` holds one file, `rev_nissehemmeligt/ekstra_sikker`,
+139,840 bytes. It is a 64-bit PIE ELF, **not stripped**, 54 symbols, and it has
+**no DWARF sections at all** — no source lines, no types, no local names. The
+only trace of the build is `.comment`: `GCC: (Debian 15.2.0-7) 15.2.0`, and the
+string `main.c`.
+
+The zip is clean: one file, no comment, no trailing bytes after the end-of-central-directory record.
+
+## Symbol layout
+
+| Symbol | Address | Size |
+| --- | --- | --- |
+| `sha256_blok` | `0x11b9` | 956 |
+| `sha256` | `0x1575` | 546 |
+| `main` | `0x1797` | 490 |
+| `sikker_kode_01` | `0x1981` | 11557 |
+| `sikker_kode_02` | `0x46a6` | 7938 |
+| `sikker_kode_03` | `0x65a8` | 11126 |
+| `sikker_kode_04` | `0x911e` | 11639 |
+| `sikker_kode_05` | `0xbe95` | 17209 |
+| `sikker_kode_06` | `0x101ce` | 14893 |
+| `sikker_kode_07` | `0x13bfb` | 11497 |
+| `sikker_kode_08` | `0x168e4` | 14502 |
+| `sikker_kode_09` | `0x1a18a` | 11855 |
+| `sikker_kode_10` | `0x1cfd9` | 8802 |
+| `flag_sha256` | `0x20020` | 32 |
+| `K256` | `0x20040` | 256 |
+
+`.text` is `0x10d0..0x1f23b` (123,243 bytes). The ten modules are 96 % of it.
+
+## `.rodata` is fully accounted: 694 of 694 bytes
+
+| Range | Bytes | What |
+| --- | --- | --- |
+| `0x20000..0x20004` | 4 | `_IO_stdin_used` |
+| `0x20004..0x20020` | 28 | zero padding to align `flag_sha256` |
+| `0x20020..0x20040` | 32 | `flag_sha256` |
+| `0x20040..0x20140` | 256 | `K256`, the 64 SHA-256 round constants |
+| `0x20140..0x20177` | 55 | the banner rule, plus alignment padding |
+| `0x20177..0x201a0` | 41 | `NISSERNES SIKKERHEDSAGENTUR (NSA)` |
+| `0x201a0..0x201d0` | 48 | `Flagtjekker v2.0 - nu med EKSTRA SIKKER KODE` |
+| `0x201d0..0x201f8` | 40 | `Klassifikation: NISSEHEMMELIGT` |
+| `0x201f8..0x2022a` | 50 | `Initialiserer %d sikkerhedsmoduler... OK (%08x)\n\n` |
+| `0x2022a..0x20231` | 7 | `Flag: ` and its NUL |
+| `0x20231..0x20234` | 3 | `\r\n\0`, the `strcspn` delimiter set |
+| `0x20234..0x20238` | 4 | alignment padding |
+| `0x20238..0x20278` | 64 | `Adgang givet. Nisse-Nora nikker anerkendende. Glædelig jul!` |
+| `0x20278..0x202b6` | 62 | `Adgang nægtet. Hændelsen er indrapporteret til julemanden.` |
+
+There is no hidden payload. Every other section is equally clean: `.data` is 16
+bytes, `.bss` 32, `.comment` the GCC string, `.init_array` one entry
+(`frame_dummy`), `.fini_array` one entry (`__do_global_dtors_aux`).
+
+## `main`, decompiled
+
+```c
+setvbuf(stdout, NULL, _IOLBF, 0);
+puts(banner); puts(NSA); puts(FLAGTKHECKER); puts(KLASSIFIKATION); puts(banner);
+
+ebx = sikker_kode_01(0x2413);
+ebx ^= sikker_kode_02(0x2414);
+ebx ^= sikker_kode_03(0x2415);
+ebx ^= sikker_kode_04(0x2416);
+ebx ^= sikker_kode_05(0x2417);
+ebx ^= sikker_kode_06(0x2418);
+ebx ^= sikker_kode_07(0x2419);
+ebx ^= sikker_kode_08(0x241a);
+ebx ^= sikker_kode_09(0x241b);
+ebx ^= sikker_kode_10(0x241c);
+
+printf("Initialiserer %d sikkerhedsmoduler... OK (%08x)\n\n", 10, ebx);
+printf("Flag: ");
+fgets(line, 0x80, stdin);
+line[strcspn(line, "\r\n")] = 0;
+sha256(line, strlen(line), digest);
+if (memcmp(digest, flag_sha256, 32) == 0) puts("Adgang givet...");
+else                                      puts("Adgang nægtet...");
+```
+
+Both outcome messages are printed **after** the compare, so the binary is an
+exact oracle: "Adgang givet" means the line hashed to `flag_sha256`.
+
+`ebx` is a running XOR, not a buffer of ten chunks. The ten partial values are
+`8000c668, 000c66e0, a745cbdf, 69def396, 67e8000c, 000c6840, c0006344,
+68f0000c, 948000c6, c2d3f2d8`, and their XOR is `d7d061db`, the value the
+binary prints. None of them reads as text.
+
+`flag_sha256` = `4fdcc6c1ee2c85a8a3463d391243426dce0344a1f53ba87cc55298f5372021e2`.
+`sha256` and `sha256_blok` are the standard algorithm: standard IV, standard
+padding, the standard rotate set, and `cmp tail,0x37; jbe` to skip the padding
+branch. Verified against the disassembly.
+
+## The ten modules: the maze
+
+Each module has the same shape, and it is a maze in three stages:
+
+1. **Entry.** `mov eax,edi` (the input) and `xor ecx,ecx`.
+2. **Decision tree.** A chain of `test eax,<mask>` / `jne <target>` nodes.
+   Module 1 has 28 of them over 19 distinct bit positions; the counts per module
+   are 28, 23, 28, 28, 41, 37, 28, 37, 28, 23.
+3. **Leaf and chain.** A leaf is `movabs R,<const>` then `add ecx,eax` then
+   `jmp <next>`. The next blocks repeat that, so one path walks a long chain of
+   `movabs`/`add`/`jmp` blocks. Module 1's chains run 11 to 75 blocks.
+4. **Rotate tail.** The chain's last `jmp` lands in a block of `rol ecx,<n>`
+   instructions. Module 1 has 28 of them; each path runs 4 to 5 of them and
+   then `mov eax,ecx; ret`.
+
+The constants are the maze's walls: module 1 holds 765 of them, and the ten
+modules together hold **8,013 distinct 32-bit constants**. Per module:
+
+| Module | Constants | Decision nodes | Text bytes |
+| --- | --- | --- | --- |
+| `sikker_kode_01` | 765 | 28 | 11557 |
+| `sikker_kode_02` | 514 | 23 | 7938 |
+| `sikker_kode_03` | 733 | 28 | 11126 |
+| `sikker_kode_04` | 772 | 28 | 11639 |
+| `sikker_kode_05` | 1144 | 41 | 17209 |
+| `sikker_kode_06` | 992 | 37 | 14893 |
+| `sikker_kode_07` | 761 | 28 | 11497 |
+| `sikker_kode_08` | 962 | 37 | 14502 |
+| `sikker_kode_09` | 790 | 28 | 11855 |
+| `sikker_kode_10` | 580 | 23 | 8803 |
+
+## The decompilation
+
+Every add in every chain targets `ecx`, and the operand is either `eax` (the
+input) or a constant loaded by the preceding `movabs`. So for a given input the
+module computes
+
+```
+f(x) = rol_seq( sum of the chain's eleven addends )
+```
+
+where the eleven addends and the rotate sequence are both fixed once the
+decision tree has chosen a path. Verified over 4,000 random module-runs with
+zero mismatches.
+
+The path is a function of the tested bits only: over 20,000 random inputs, no
+two inputs sharing the same tested-bit pattern ever took different paths.
+
+Module 1 on the input `main` actually uses, `x = 0x2413`:
+
+```
+add ecx, 0x2413   (eleven times)      -> ecx = 0x00018cd1
+rol ecx, 31                          -> 0x8000c668 ...
+rol ecx, 17
+rol ecx, 3
+rol ecx, 29
+rol ecx, 15                          -> f(0x2413) = 0x8000c668
+```
+
+Modules 3, 4 and 10 take a path whose chain mixes constants with `x`, for
+example `sikker_kode_03(0x2415)` adds `0x2415` twice, then `0x4aa62f9e` six
+times, then `0x5be9d55b` three times.
+
+The ten modules on the inputs `main` uses:
+
+| Module | x | chain sum | rotate sequence | result |
+| --- | --- | --- | --- | --- |
+| 01 | `2413` | `00018cd1` | 31, 17, 3, 29, 15 | `8000c668` |
+| 02 | `2414` | `00018cdc` | 27, 8, 23, 14, 27 | `000c66e0` |
+| 03 | `2415` | `d3a2e5ef` | 16, 20, 17, 22, 22 | `a745cbdf` |
+| 04 | `2416` | `ef39669d` | 24, 26, 21, 6, 7 | `69def396` |
+| 05 | `2417` | `00018cfd` | 11, 23, 19, 16, 16, 30 | `67e8000c` |
+| 06 | `2418` | `00018d08` | 22, 23, 23, 11, 16, 4 | `000c6840` |
+| 07 | `2419` | `00018d13` | 17, 14, 14, 5, 12 | `c0006344` |
+| 08 | `241a` | `00018d1e` | 18, 17, 23, 18, 28, 11 | `68f0000c` |
+| 09 | `241b` | `00018d29` | 14, 5, 2, 3, 31 | `948000c6` |
+| 10 | `241c` | `c6169f96` | 12, 5, 31, 19, 2 | `c2d3f2d8` |
+
+## Tooling
+
+`tmp/nissehemmeligt/` holds the analysis harness:
+
+- `build_map.py` parses `objdump -d -M intel` into `byaddr.pkl`.
+- `emu.py` is a small x86-64 emulator over that map. `run(start, x)` returns
+  `(status, eax, steps)`; `MODULES` and `MAIN_INPUTS` list the ten entries and
+  the inputs; `chain()` reproduces `d7d061db`.
+
+Two objdump quirks the harness works around:
+
+- `movabs` is printed as five bytes with the last three on a continuation line
+  that has an address but no mnemonic. Merging those back gives the true
+  10-byte instruction, and then every byte of `.text` is covered.
+- `objdump` mis-decodes some padded byte runs; the emulator snaps across gaps
+  within 12 bytes.
+
+`cmd/nissehemmeligt/main.go` is the Go solver (`-max N` brute force,
+`-wordlist FILE`), with the built binary at `./nissehemmeligt`.
+
+## What is still open
+
+The flag is the SHA-256 preimage of `flag_sha256`, and the binary never writes
+it down. Roughly forty themed candidates and all 48 flags from the other
+writeups have been run through the oracle; all say "Adgang nægtet". No byte
+window of the file, and no encoding of the 8,013 constants, hashes to the
+target. So the flag needs an insight that is not yet found.
