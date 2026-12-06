@@ -385,3 +385,60 @@ query already returned (fixed column list, no extras), and `gem` only re-stores
 what its caller built. The `indstillinger` flag is still read by nobody, and the
 trykmester gate is still closed. The bugs are real and worth recording, but the
 chain to the mesterkode remains missing.
+
+## Eighth pass — the goal restated: visSom says Rasmus, then upload PHP (2026-12-06)
+
+Drop `indstillinger` for now. The target chain is:
+
+1. `skabelon_forhandsvis` calls `Auth::visSom($indsender)` where `$indsender` is
+   `SELECT id, navn, rolle FROM brugere WHERE id = $raekke['ejer_id']`.
+2. `Auth::$visesSom` is a **static checked first** by `nuvaerendeBruger()`, so
+   every later `harRolle()` **in the same request** sees that user.
+3. In a batch, sub-requests share the PHP process, so the static survives across
+   them. A batch of `[forhandsvis, skabeloner]` would let the second sub-request
+   pass its `trykmester` gate if the first set visSom to rasmus.
+4. `skabelon_upload` then writes `indhold` verbatim to
+   `app/skabeloner/<navn>.php`, which Apache serves and executes — RCE.
+
+### The one missing piece
+
+`skabelon_forhandsvis` reaches `visSom` only after:
+
+```php
+$raekke = TryksagRepository::hent($id);
+if ($raekke === null
+    || ($raekke['type'] ?? null) !== 'skabelon_forslag'
+    || ($raekke['status'] ?? null) !== 'publiceret') {
+    http_response_code(404);
+    return ['fejl' => 'ikke_fundet'];
+}
+```
+
+So it needs a row with `type='skabelon_forslag'`, `status='publiceret'` and
+`ejer_id=1` (rasmus). Verified on the CTFd instance:
+
+- ids 1-60: every existing row is `type='trykjob'`; the rest are `ikke_fundet`.
+- `?type=skabelon_forslag` → `[]`; `?type=publiceret` → `[]`.
+- The `type` parameter is `PDO->quote`d, so a UNION through it returns `[]` —
+  the list cannot synthesise a forslag row.
+- The cache cannot either: `cacheForhaand` only stores rows the list query
+  already returned, and both queries select the same fixed 11 columns.
+
+And the row cannot be written: `TryksagRepository::gem` is the only writer to
+`tryksager`, its sole caller is `opdaterMaterialeMaal`, which runs only from
+`tryksager_enkelt` after a successful `hent` of an existing row that has a
+`materiale_url` — and it changes only `bredde` and `hoejde`. `opret()` has no
+caller. `POST /api/tryksager` is `ukendt_rute`.
+
+### Mechanism check
+
+With no forslag row, `forhandsvis` returns `ikke_fundet` **before** the
+`visSom` call, so the static is never set. Confirmed:
+`[forhandsvis?forslag_id=2, opret-med-rolle]` → `[200 ikke_fundet, 403]`.
+
+### What would unlock it
+
+Either a seeded `skabelon_forslag`/`publiceret` row owned by rasmus, or a route
+that inserts one. Neither is present in the handout nor observable on the
+deployed instance. The chain is correct and the rest of it works — it is the
+single row that is missing.
