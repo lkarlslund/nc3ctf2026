@@ -227,3 +227,30 @@ All three abuses are real features of the code and none is reachable:
 So the gate stays closed unless the deployed build differs from `schema.sql`
 in a way not visible through the API. `side_storrelse=-1` gives `intern_fejl`
 (LIMIT -1), which only proves the LIMIT interpolation is live.
+
+## Fifth pass — skabelon_forhandsvis on the CTFd instance (2026-12-06)
+
+The earlier forhandsvis probes were on a since-recreated instance. Re-run on
+the current CTFd-launched instance
+(`nissernes-trykkeri-1-mester-kode-226708d1b649d595-ctf…`), which is live:
+
+- `GET /api/skabeloner/forhandsvis?forslag_id=1..30` → `ikke_fundet` for every
+  single id. No forslag row exists in the deployed database.
+- Odd values too: `0`, `-1`, `999`, `abc`, empty, `1.5`, `"1 "`, `01` — all
+  `ikke_fundet`. The `(int)` cast plus the type/status check rejects them all.
+- Route sweep for a live-only route: `/api/tryksager/forslag`, `/gem`,
+  `/opret` return 200 but that is only the `{id}` pattern matching the literal
+  word and int-casting it to 0, then `ikke_fundet`. `POST /api/tryksager/5` is
+  `ukendt_rute`. So the deployed build registers exactly the handout's routes.
+
+A local PHP 8.2 + MySQL 8.4 stack was also stood up (`tmp/trykkeri49`,
+docker-compose with the handout's `schema.sql` as the init script) to test the
+code in isolation; it needed `a2enmod rewrite` because the handout's
+`.htaccess` uses `RewriteEngine` and the php:8.2-apache image does not enable
+mod_rewrite by default. That is a handout-environment detail, not a challenge
+answer, and the CTFd instance remains the authority.
+
+**Conclusion:** on the CTFd-launched instance the `visSom` path has no data to
+fire on. The deployed database holds only the four `trykjob` rows, the single
+`rasmus` trykmester with an unverifiable hash, and the `indstillinger` flag —
+and no route reads the last one.
