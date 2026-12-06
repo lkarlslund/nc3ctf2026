@@ -442,3 +442,44 @@ Either a seeded `skabelon_forslag`/`publiceret` row owned by rasmus, or a route
 that inserts one. Neither is present in the handout nor observable on the
 deployed instance. The chain is correct and the rest of it works — it is the
 single row that is missing.
+
+## Ninth pass — escaping audit of every database call (2026-12-06)
+
+Every call site, and whether its interpolated values are escaped:
+
+| # | call | interpolation | escaped? |
+| --- | --- | --- | --- |
+| 1 | `TryksagRepository::hent` | `"SELECT * FROM tryksager WHERE id=" . $id` | **yes, by type** — `hent(int $id)` |
+| 2 | `TryksagRepository::opret` | `implode(',', array_keys($felter))` as **column names**; values via `quote()` | **columns NO**, values yes |
+| 3 | `TryksagRepository::gem` | same column-name problem in both the INSERT list and the `ON DUPLICATE KEY UPDATE` clause | **columns NO**, values yes |
+| 4 | `Auth::nuvaerendeBruger` | `WHERE s.token = " . quote($token)` | yes |
+| 5 | `bruger_routes:49` (`bruger_opret`) | `quote($navn)`, literal `'laerling'`, `quote($hash)` | yes |
+| 6 | `bruger_routes:70` (`opret_med_rolle`) | `quote($navn)`, `quote($rolle)`, `quote($hash)` | yes |
+| 7 | `bruger_routes:82` (`bruger_login` lookup) | `quote($navn)` | yes |
+| 8 | `bruger_routes:88` (session insert) | `quote($token)`, `(int)$bruger['id']` | yes |
+| 9 | `skabelon_routes:57` (ejer lookup) | `(int)($raekke['ejer_id'] ?? 0)` | yes, by cast |
+| 10 | `tryksager_routes:48` (list) | `quote($type)`, `implode` of `intval`ed ids, `(int)$sideStr` | yes |
+
+**The only unescaped surface is the column names in `opret()` and `gem()`.**
+Everything else is quoted, cast, or type-constrained.
+
+### Why it still cannot be reached
+
+`opret()` has no caller. `gem()`'s only caller is `opdaterMaterialeMaal(int $id,
+array $raekke)`, and `$raekke` comes from `hent($id)` in `tryksager_enkelt` —
+which returns either a database row or a cached row. Both cache writers store
+rows with the **same fixed 11 columns** (`id, type, status, ejer_id, titel,
+indhold, trykker_id, bredde, hoejde, materiale_url, opdateret`), verified live
+on the list output. `opdaterMaterialeMaal` adds only `bredde` and `hoejde`,
+both already columns.
+
+`gem()` caches `$felter` after writing, so a poisoned cache could in principle
+carry extra keys into a later `gem` — but the first `gem` can only ever receive
+the fixed column set, so the loop never gets started.
+
+### Conclusion
+
+The escaping audit is clean apart from the column names, and the column names
+are unreachable. There is no injection in this build. The two logic errors
+(`Sagsbehandler` desync, `TryksagRepository` cache) and the missing
+`skabelon_forslag` row remain the whole story.
