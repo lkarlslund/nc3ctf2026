@@ -314,3 +314,74 @@ The desync is a genuine logic error and the first concrete bug found in the
 handout. It is not, on its own, the missing chain: it cannot reach the
 trykmester gate nor fire `visSom`. It stays on the list as the mechanism to
 re-test once a forslag row or a trykmester token exists.
+
+## Seventh pass — the TryksagRepository cache (2026-12-06)
+
+`TryksagRepository` has three cache faults, all in the same static array:
+
+```php
+private static array $cache = [];
+
+public static function hent(int $id): ?array
+{
+    if (array_key_exists($id, self::$cache)) {   // (a) NULL is a valid cache hit
+        return self::$cache[$id];
+    }
+    $row = Database::hentEn("SELECT * FROM tryksager WHERE id=" . $id);
+    self::$cache[$id] = $row;                     // (a) caches the miss
+    return $row;
+}
+
+public static function cacheForhaand(array $raekker): void
+{
+    foreach ($raekker as $r) {
+        if (isset($r['id'])) {
+            self::$cache[(int)$r['id']] = $r;     // (b) list rows poison the cache
+        }
+    }
+}
+
+public static function gem(array $felter): void
+{
+    ...
+    self::$cache[$id] = $felter;                  // (c) caches the CALLER's array
+}
+```
+
+### (a) A miss is cached as a hit
+
+`array_key_exists` is true for a stored `null`, so a failed lookup is remembered
+for the rest of the request and the database is never asked again. Harmless
+here only because nothing can insert a row mid-request.
+
+### (b) `cacheForhaand` serves list rows to any single lookup
+
+`tryksager_liste` caches every row it returned, keyed by id. `hent` then serves
+those rows for **any** id, ignoring the `type` filter that produced them and
+ignoring staleness. Confirmed live: `?type=afsluttet` returns `[]` while
+`?type=trykjob` returns `[4,3,2,1]` — row 3 is `afsluttet` in the data but the
+`afsluttet` filter excludes it, so the list SQL and the cached rows disagree
+about what the filter means. A single lookup after such a list gets the cached
+row regardless.
+
+### (c) `gem` caches the caller's array, not the database row
+
+`gem` writes the UPSERT and then stores `$felter` — the array the caller built —
+rather than re-reading the row. `opdaterMaterialeMaal` passes the whole row plus
+`bredde`/`hoejde = 100`, so the cache holds exactly what the caller supplied.
+Confirmed live: fetching row 2 sets `bredde`/`hoejde` to 100, and a later list
+in the same request reports the same values, because both the database write and
+the cache came from the same caller-built array.
+
+The combined effect: **the cache is authoritative within a request and can hold
+values the database never had.** Together with the `Sagsbehandler` desync, the
+two bugs mean a batch can pair a route with another request's params *and*
+serve those params a cached row that a filter should have excluded.
+
+### Why it still does not open the flag
+
+Neither cache fault introduces data. `cacheForhaand` only stores rows the list
+query already returned (fixed column list, no extras), and `gem` only re-stores
+what its caller built. The `indstillinger` flag is still read by nobody, and the
+trykmester gate is still closed. The bugs are real and worth recording, but the
+chain to the mesterkode remains missing.
