@@ -5,6 +5,115 @@ mesterkode, stored in `indstillinger` (`trykkeriets_mesterkode`, seeded as
 `__FLAG1__`), reachable "without access to anything" — i.e. as an anonymous
 visitor.
 
+## Call-flow map of the handout
+
+The whole build is eight routes over nine functions plus three library classes.
+This is the complete call graph; nothing else is registered or defined.
+
+```mermaid
+flowchart TD
+    subgraph entry["index.php — front controller"]
+        IX["parse method + path<br/>merge GET and the JSON body"]
+        IX --> FIND["Rutetavlen::find metode + sti"]
+        FIND -->|no match| U404["404 ukendt_rute"]
+        FIND -->|match| KOER["Rutetavlen::koer"]
+    end
+
+    subgraph rutetavlen["Rutetavlen — lib"]
+        KOER --> GATE1{"route needs a role?"}
+        GATE1 -->|yes| KR["Auth::kraevRolle"]
+        KR --> HR1["Auth::harRolle"]
+        GATE1 -->|no| SAN
+        HR1 -->|false| F403["403 kraever_rolle_X"]
+        HR1 -->|true| SAN["Rutetavlen::saniter"]
+        SAN --> NOTE["declared fields cast to int / int_liste<br/>UNDECLARED fields kept raw"]
+    end
+
+    subgraph handlers["route handlers"]
+        SAN --> TL["tryksager_liste<br/>GET /api/tryksager"]
+        SAN --> TE["tryksager_enkelt<br/>GET /api/tryksager/id"]
+        SAN --> BO["bruger_opret<br/>POST /api/brugere"]
+        SAN --> BL["bruger_login<br/>POST /api/brugere/login"]
+        SAN --> BMR["bruger_opret_med_rolle<br/>POST /api/brugere/opret-med-rolle<br/>GATE trykmester"]
+        SAN --> SU["skabelon_upload<br/>POST /api/skabeloner<br/>GATE trykmester — the RCE sink"]
+        SAN --> SF["skabelon_forhandsvis<br/>GET /api/skabeloner/forhandsvis"]
+        SAN --> BB["batch_behandl<br/>POST /api/batch"]
+    end
+
+    subgraph sagsbehandler["Sagsbehandler::behandl — batch"]
+        BB --> P1["pass 1 fundneRuter<br/>appends for EVERY input"]
+        P1 --> P2["pass 2 valideret<br/>uses continue on a bad sti<br/>so the indices SHIFT"]
+        P2 --> P3["pass 3 loops fundneRuter by i<br/>pairs route[i] with valideret[i]<br/>THE DESYNC"]
+        P3 --> GATE2{"Auth::harRolle<br/>on the route's own role"}
+        GATE2 -->|false| F403B["403"]
+        GATE2 -->|true| HAND["handler with the params at valideret[i]"]
+    end
+
+    subgraph repo["TryksagRepository — lib"]
+        TL --> CFH["cacheForhaand<br/>caches list rows by id"]
+        TE --> HENT["hent<br/>array_key_exists means cache hit<br/>caches NULL misses too"]
+        HENT --> OMM["opdaterMaterialeMaal<br/>only when materiale_url is set"]
+        OMM --> GEM["gem<br/>UPSERT with columns = array_keys<br/>caches the CALLER's array"]
+        OPR["opret<br/>DEAD CODE — no caller"]
+    end
+
+    subgraph auth["Auth — lib"]
+        HR1 --> NUB["nuvaerendeBruger"]
+        HR2["Auth::harRolle"] --> NUB
+        NUB --> VIS{"static visesSom<br/>already set?"}
+        VIS -->|yes| RETVIS["return it — overrides the header"]
+        VIS -->|no| HDR["read the Bearer header from SERVER<br/>64 hex token"]
+        HDR --> JOIN["SELECT id, navn, rolle<br/>FROM sessioner JOIN brugere"]
+        SF --> VS["Auth::visSom with the ejer<br/>THE ONLY CALLER"]
+        VS -.->|sets the static for<br/>the rest of the request| VIS
+    end
+
+    subgraph db["Database — lib"]
+        JOIN --> Q["query on a raw SQL string"]
+        HENT --> Q
+        GEM --> Q
+        CFH -.-> Q
+    end
+
+    style P2 fill:#5c1a1a,stroke:#f0a0a0,color:#fdf6e3
+    style P3 fill:#5c1a1a,stroke:#f0a0a0,color:#fdf6e3
+    style GEM fill:#4a3a10,stroke:#e8c060,color:#fdf6e3
+    style HENT fill:#4a3a10,stroke:#e8c060,color:#fdf6e3
+    style CFH fill:#4a3a10,stroke:#e8c060,color:#fdf6e3
+    style OPR fill:#2a2a2a,stroke:#888,color:#ccc
+    style SU fill:#123c2a,stroke:#6fdc9a,color:#fdf6e3
+    style VS fill:#12304a,stroke:#6fb4dc,color:#fdf6e3
+```
+
+Red = the two index/cache bugs. Amber = the cache faults. Green = the RCE sink.
+Blue = the only `visSom` caller. Grey = dead code.
+
+### Function notes
+
+| function | file | what it does | the catch |
+| --- | --- | --- | --- |
+| `Rutetavlen::find` | lib/Rutetavlen.php | matches metode + path, `{id}` → `[^/]+` | a word like `/api/tryksager/gem` matches `{id}` and int-casts to 0 |
+| `Rutetavlen::saniter` | lib/Rutetavlen.php | casts declared `int`/`int_liste`; **keeps undeclared fields raw** | no handler reads an undeclared field |
+| `Rutetavlen::koer` | lib/Rutetavlen.php | gates, sanitises, dispatches | the gate reads only `$_SERVER` |
+| `Sagsbehandler::behandl` | lib/Sagsbehandler.php | three-pass batch | **pass 2 `continue`s, so params shift** |
+| `Auth::nuvaerendeBruger` | lib/Auth.php | static first, else the Bearer header | batch sub-requests share the outer `$_SERVER` |
+| `Auth::visSom` | lib/Auth.php | sets the static override | **one caller**, behind a guard |
+| `Auth::harRolle` / `kraevRolle` | lib/Auth.php | role check / 403 | no parameter path in |
+| `TryksagRepository::hent` | lib/TryksagRepository.php | cached single lookup | **caches NULL misses as hits** |
+| `TryksagRepository::cacheForhaand` | lib/TryksagRepository.php | caches list rows by id | serves them to **any** id, filter ignored |
+| `TryksagRepository::gem` | lib/TryksagRepository.php | UPSERT from `array_keys` | caches the **caller's** array; one caller |
+| `TryksagRepository::opret` | lib/TryksagRepository.php | plain INSERT from `array_keys` | **dead code — no caller** |
+| `Database::hentAlle/hentEn` | lib/Database.php | raw `query()`, emulated prepares | multi-statements off, so no stacked queries |
+| `tryksager_liste` | routes/tryksager_routes.php | list with `type`, `udelad_trykker`, `side_storrelse` | all three escaped or int-cast |
+| `tryksager_enkelt` | routes/tryksager_routes.php | single row; triggers the materiale update | the only path into `gem` |
+| `opdaterMaterialeMaal` | routes/tryksager_routes.php | sets `bredde`/`hoejde` = 100 | only adds existing columns |
+| `bruger_opret` | routes/bruger_routes.php | self-register | **hardcodes `'laerling'`** |
+| `bruger_opret_med_rolle` | routes/bruger_routes.php | the only way to write `trykmester` | **gated behind `trykmester`** |
+| `bruger_login` | routes/bruger_routes.php | `password_verify`, inserts a session | rasmus's hash is typed, not computed |
+| `skabelon_upload` | routes/skabelon_routes.php | writes `indhold` verbatim to `skabeloner/<navn>.php` | **the RCE sink**, gated `trykmester` |
+| `skabelon_forhandsvis` | routes/skabelon_routes.php | previews a forslag, calls `visSom` | needs a `skabelon_forslag`/`publiceret` row |
+| `batch_behandl` | routes/batch_routes.php | delegates to `Sagsbehandler` | — |
+
 ## Instance
 
 `./bin/ctf instance 49 create` →
@@ -513,3 +622,65 @@ data flow. What the build is missing is not a quoting bug but the
 `skabelon_forslag`/`publiceret` row that `skabelon_forhandsvis` needs before it
 will call `Auth::visSom()` — and without that, the `trykmester` gate on
 `skabelon_upload` (the RCE sink) never opens.
+
+## Eleventh pass — the handout IS the instance (2026-12-06)
+
+Every remaining assumption was checked against the deployed build.
+
+**Complete inventory.** Eight routes and nine functions, enumerated by grep.
+Nothing is hidden: `batch_behandl`, `bruger_opret`, `bruger_opret_med_rolle`,
+`bruger_login`, `skabelon_upload`, `skabelon_forhandsvis`, `tryksager_liste`,
+`tryksager_enkelt`, `opdaterMaterialeMaal`.
+
+**Local stack confirms the schema.** A MySQL 8.4 container initialised from the
+handout's `schema.sql` holds exactly:
+
+```
+brugere:      1  rasmus  trykmester
+tryksager:    1..4  all type=trykjob, ejer_id NULL
+indstillinger: trykkeriets_mesterkode = __FLAG1__
+```
+
+The CTFd instance matches row for row (ids 1-40 scanned; every existing row is
+`trykjob` with `ejer_id` NULL, the rest `ikke_fundet`).
+
+**No pre-existing template file.** `/skabeloner/{index,default,shell,p1,test,
+info,flag,skabelon}.php` all 404 — the RCE directory is empty on the instance
+too, so the sink has nothing to execute until an upload lands.
+
+**The gate holds every way it was probed.** `POST /api/skabeloner` returns
+`kraever_rolle_trykmester` with a valid laerling Bearer header, with the token
+moved into the query string, with no header at all, and through `/api/batch`.
+`opret-med-rolle` 403s anonymously too.
+
+**rasmus cannot log in, and it is not a password problem.** His hash is
+`$2y$10$` + 22-char salt `usuusuusuusuusuusuusuO` + 31-char digest
+`YnVJbQ1234567890abcdefghijklmno`. Sixty characters, so it parses as valid
+bcrypt — but the digest is `1234567890abcdefghijklmno` with a six-character
+prefix, typed by hand rather than produced by `password_hash`. Brute-forcing a
+wordlist against it is therefore the wrong question; the hash simply never
+matches anything.
+
+**The `type` parameter is quoted, definitively.** `type='` returns `[]` rather
+than a SQL error, so `PDO->quote` runs and the UNION cannot synthesise a
+`skabelon_forslag` row.
+
+### Where this leaves the chain
+
+The chain you named is correct and complete:
+
+`skabelon_forhandsvis` → `Auth::visSom(rasmus)` → the static survives across
+batch sub-requests → `skabelon_upload` passes its `trykmester` gate → writes
+`indhold` verbatim to `app/skabeloner/<navn>.php` → Apache serves and executes
+it → with RCE, read `indstillinger` directly and get the mesterkode.
+
+The single missing element is a `tryksager` row with
+`type='skabelon_forslag'`, `status='publiceret'` and `ejer_id=1`. It is not
+seeded, and no route can create it: `TryksagRepository::opret` — the function
+that would insert one — has no caller, `gem`'s only caller rewrites existing
+columns, and `POST /api/tryksager` is `ukendt_rute`.
+
+So either the intended solution accepts that `opret` is dead and reaches the
+flag another way, or the deployed image seeds a row the handout's
+`schema.sql` does not show. The local stack says the handout's schema produces
+exactly what the instance holds, which points at the former.
