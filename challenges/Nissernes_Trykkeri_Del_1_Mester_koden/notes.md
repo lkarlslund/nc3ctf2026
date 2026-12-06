@@ -684,3 +684,294 @@ So either the intended solution accepts that `opret` is dead and reaches the
 flag another way, or the deployed image seeds a row the handout's
 `schema.sql` does not show. The local stack says the handout's schema produces
 exactly what the instance holds, which points at the former.
+
+## Twelfth pass — gem IS an upsert, so it could create the missing row (2026-12-06)
+
+Correct: `gem` is `INSERT … ON DUPLICATE KEY UPDATE`, so its INSERT branch
+would create a row. That makes it the one plausible writer for the missing
+`skabelon_forslag` row — worth checking rather than dismissing.
+
+```php
+$id       = (int)$felter['id'];      // the ARRAY's id, not the caller's $id
+$kolonner = array_keys($felter);
+...
+$sql = 'INSERT INTO tryksager (' . implode(',', $kolonner) . ') VALUES (...)'
+     . ' ON DUPLICATE KEY UPDATE ' . implode(',', $opdatering);
+```
+
+Note that `opdaterMaterialeMaal(int $id, array $raekke)` takes an `$id`
+parameter and then **ignores it** — it passes `$raekke` to `gem`, and `gem` keys
+off `$felter['id']`. So the row `gem` writes is whichever id the array carries.
+
+### Why the INSERT branch still never fires
+
+`$raekke` comes from `hent($id)`, and both of `hent`'s sources keep the key and
+the row's own `id` equal:
+
+- the database row from `SELECT * FROM tryksager WHERE id=` — its `id` is `$id`;
+- `cacheForhaand`, which stores `self::$cache[(int)$r['id']] = $r` — key equals
+  the row's id;
+- `gem` itself, `self::$cache[(int)$felter['id']] = $felter` — also self-consistent.
+
+So `$felter['id']` always equals an existing primary key and the UPSERT takes
+the UPDATE branch every time.
+
+### Verified live
+
+On a fresh instance: baseline `?type=trykjob` returns `[4,3,2,1]`; fetching row
+2 (which runs `gem`) leaves it `[4,3,2,1]`; `/api/tryksager/5` is `ikke_fundet`.
+No new row appears.
+
+### The one gap left
+
+`opdaterMaterialeMaal` is the only caller, and it only adds `bredde`/`hoejde`.
+For `gem` to insert, something would have to hand it an array whose `id` is new
+and whose `type`/`status`/`ejer_id` say `skabelon_forslag`/`publiceret`/1. No
+route does. `opret()` — the plain INSERT that would do exactly this — has no
+caller at all.
+
+So the upsert is real and the reasoning is sound, but the data never reaches it.
+
+## Thirteenth pass — cache poisoning combined with the upsert (2026-12-06)
+
+The idea: poison the cache with a row whose keys differ, then let `gem`'s
+upsert write it. Tested, and it does not close — because every cache writer
+keys the entry by the row's **own** id.
+
+All three writers, in `TryksagRepository`:
+
+```php
+20:  self::$cache[$id]              = $row;      // DB row from WHERE id=$id, so id == $id
+28:  self::$cache[(int)$r['id']]    = $r;        // list row, key == its id
+69:  self::$cache[(int)$felter['id']] = $felter; // key == the array's own id
+```
+
+Each is self-consistent: the key always equals the stored row's `id`. And
+`hent(int $id)` queries `WHERE id=$id`, so the database row's id is `$id` too.
+So cache keys ⊆ database ids, and after a write database ids ⊆ cache keys. The
+set is closed.
+
+For `gem` to take its INSERT branch it would need a `$felter` whose `id` is a
+**new** primary key. Nothing supplies one:
+
+- `opdaterMaterialeMaal` is the only caller and only adds `bredde`/`hoejde`;
+- `cacheForhaand` only stores rows the list query already returned;
+- `gem` itself re-stores what it was given, under the same key.
+
+### Live check of the loop
+
+A batch of `[tryksager/2, list, tryksager/2]` returned `id 2 / trykjob` at both
+ends with `bredde 100` — the cache round-trips the same row, and no new key or
+column appears. `opdateret` on row 2 shows the UPSERT taking the **UPDATE**
+branch, as expected for an existing key.
+
+### What would actually break it
+
+A cache entry whose key differs from its row's `id`. No writer produces one.
+The nearest miss is `cacheForhaand`'s `isset($r['id'])` guard, which silently
+*skips* rows without an id rather than storing them under a different key.
+
+So the poisoning-plus-upsert combination is real machinery that stays closed by
+construction. The missing `skabelon_forslag` row still has no creator: `opret()`
+is the only function that would insert one, and it has no caller.
+
+## Fourteenth pass — does the miss-cache entry support the upsert? No (2026-12-06)
+
+The chain proposed: a miss populates the cache, and that entry then supports the
+upsert, so we control what gets written. Traced and tested.
+
+`hent` does cache the miss:
+
+```php
+$row = Database::hentEn("SELECT * FROM tryksager WHERE id=" . $id);
+self::$cache[$id] = $row;   // $row is null for a missing id
+```
+
+But the entry is only ever *read back as null*, never *promoted*, because
+`tryksager_enkelt` bails before `gem` can run:
+
+```php
+$raekke = TryksagRepository::hent($id);
+if ($raekke === null) {
+    return ['fejl' => 'ikke_fundet'];   // gem never reached
+}
+if (!empty($raekke['materiale_url'])) {
+    opdaterMaterialeMaal($id, $raekke);
+}
+```
+
+So `gem` runs only for a **non-null** row, and that row's `id` equals the id
+just looked up. `gem` then caches `cache[$felter['id']]` — the same existing key
+it was given. The null entry for a missing id is never overwritten, because
+nothing ever calls `gem` with a missing id.
+
+### Live test
+
+A batch of `[tryksager/9, tryksager/2, tryksager/9]` returned:
+
+```
+0  200  ikke_fundet     <- misses, caches cache[9] = null
+1  200  id 2 trykjob    <- gem writes cache[2], a different key
+2  200  ikke_fundet     <- cache[9] is still null
+```
+
+The null survives the intervening write. The miss-cache and the upsert never
+meet on the same key.
+
+### What the chain would need
+
+`gem` would have to be called with a `$felter` whose `id` is **not** an existing
+primary key — a new id carrying `type='skabelon_forslag'`,
+`status='publiceret'`, `ejer_id=1`. `opdaterMaterialeMaal` only ever forwards
+the row it was handed, and `opret()` (the plain INSERT that would do it) has no
+caller.
+
+So the miss-cache is a real quirk — a failed lookup is remembered for the rest
+of the request — but it is inert here: it caches the absence, and the upsert
+only ever writes presences.
+
+## Fifteenth pass — the unquoted `$id` in `hentEn` (2026-12-06)
+
+Spot check on the one interpolation that is neither quoted nor cast at the call
+site:
+
+```php
+public static function hent(int $id): ?array
+{
+    ...
+    $row = Database::hentEn("SELECT * FROM tryksager WHERE id=" . $id);
+```
+
+`$id` goes straight into the SQL string with no `quote()`. It is safe by **type**,
+not by escaping, and it has three layers holding it:
+
+1. `declare(strict_types=1)` is at the top of every file, and the parameter is
+   type-hinted `int $id` — a string such as `'5abc'` would throw rather than
+   coerce.
+2. Both callers cast before calling: `tryksager_enkelt` does
+   `(int)($params['id'] ?? 0)` and `skabelon_forhandsvis` does
+   `(int)($params['forslag_id'] ?? 0)`.
+3. `Rutetavlen::saniter` already casts declared `int` schema fields, and both
+   routes declare their id field as `int`.
+
+So the value reaching the query is always an integer.
+
+### Live check
+
+| request | result |
+| --- | --- |
+| `forhandsvis?forslag_id=1 OR 1=1` | `ikke_fundet` — the SQL fragment is cast to `1` |
+| `tryksager?id=1 OR 1=1` | the ordinary list — the query string is not the `{id}` route |
+| `tryksager/1 OR 1=1` (path) | row 1 — the path segment casts to `1` |
+
+No injection. The unquoted `$id` is the one place where correctness depends on
+the type system rather than on `quote()`, which is worth noting in the writeup:
+remove `strict_types` or the `int` hint and this line becomes injectable.
+
+## Sixteenth pass — every SQL string and its unescaped data (2026-12-06)
+
+Complete inventory. Ten SQL strings in the build; grep confirms none missed.
+
+### Unescaped (no `quote()`)
+
+| # | site | interpolated | why it holds |
+| --- | --- | --- | --- |
+| 1 | `TryksagRepository::hent` | `$id` | `int` type hint, `(int)` casts at both callers, `int` schema in `saniter` |
+| 2 | `TryksagRepository::opret` | `array_keys($felter)` as **column names** | **no caller** — dead code |
+| 3 | `TryksagRepository::gem` | `array_keys($felter)` as column names, twice (INSERT list and UPDATE clause) | only caller feeds database rows, so the keys are the fixed 11 columns |
+| 4 | `tryksager_liste` | `$kolonner` | a fixed literal string, not user data |
+| 5 | `tryksager_liste` | `$sideStr` | `(int)` cast |
+| 6 | `tryksager_liste` | `$liste` | see below |
+| 7 | `skabelon_routes` ejer lookup | `(int)($raekke['ejer_id'] ?? 0)` | `(int)` cast |
+
+### Escaped with `quote()`
+
+`Auth::nuvaerendeBruger` (`$token`), `bruger_opret` (`$navn`, `$hash`),
+`opret_med_rolle` (`$navn`, `$rolle`, `$hash`), `bruger_login` (`$navn`), the
+`sessioner` insert (`$token`, `(int)$bruger['id']`), and `tryksager_liste`'s
+`$type`.
+
+### The one live raw branch, and why it is dead
+
+`tryksager_liste` has a fallback that would interpolate raw:
+
+```php
+if (is_array($udelad)) {
+    $liste = implode(',', array_map('intval', $udelad));
+} else {
+    $liste = (string)$udelad;      // RAW
+}
+$where .= " AND trykker_id NOT IN ($liste)";
+```
+
+`saniter`'s `int_liste` branch always returns an array — it wraps a scalar in a
+one-element list before `array_map('intval', …)` — so `is_array` is always true
+and the `else` never runs. Both dispatch paths (`Rutetavlen::koer` and
+`Sagsbehandler::behandl`) sanitise first. The raw branch is dead code, like
+`opret()`.
+
+Live check: a nested-array `udelad_trykker` produced rows `[4, 2]`, i.e. the
+`intval` path ran and the `NOT IN` filter excluded the rest. Integers all the
+way down.
+
+### Summary
+
+Two pieces of dead code hold the only unescaped user-shaped data:
+`TryksagRepository::opret` (column names from `array_keys`) and the raw `else`
+branch of the `NOT IN` list. Everything reachable is quoted, cast, or type-hinted.
+
+## Seventeenth pass — does the parameter shift escape the schema? (2026-12-06)
+
+The idea: because the desync shifts parameters, the receiving handler's schema no
+longer governs them, so raw values could reach the insert.
+
+Tested, and the shift does **not** escape the schema — it only moves *which*
+parameters arrive, not *how* each was sanitised. In `Sagsbehandler::behandl`,
+pass 2 sanitises each sub-request with **its own** matched route's schema:
+
+```php
+$match = Rutetavlen::find($f['metode'], $parsed['sti']);   // this sub-request's route
+...
+'params' => Rutetavlen::saniter($match['rute']['skema'], ...)
+```
+
+So a value declared `int` is cast before it is stored in `$valideret`, and a
+value declared `str` stays a string. The shift changes the pairing of route and
+params, not the cast each param already carries.
+
+### Live check
+
+A batch of `[bad, /api/tryksager/1, /api/tryksager?type=9]`:
+
+```
+0  404
+1  200  ikke_fundet     <- index 1's handler ran with index 2's params
+2  400
+```
+
+The shift is real — index 1 executed with another request's parameters — but the
+receiving handler still got an integer `id`, because `type=9` was sanitised as a
+`str` under the list route and `id` was never in that request at all. The
+`(int)` cast inside `tryksager_enkelt` is a second net regardless.
+
+### Why the insert still cannot happen
+
+The blocking fact is narrower than the schema: **no handler puts request
+parameters into the cache.** Both cache feeds are database-shaped:
+
+```php
+TryksagRepository::cacheForhaand($raekker);   // $raekker = Database::hentAlle($sql)
+TryksagRepository::gem($felter);              // $felter  = $raekke from hent + bredde/hoejde
+```
+
+So the cache never holds a request-shaped array, `array_keys($felter)` stays the
+fixed 11 columns, and `gem` never sees a new primary key to insert.
+
+### The one thread left
+
+`gem` *would* write arbitrary keys as columns if `$felter` ever carried them, and
+`tryksager_enkelt` does pass `$raekke` straight to `opdaterMaterialeMaal`. The
+bootstrap problem is that the first `$felter` can only ever be a database row.
+Anything that could seed the cache with a request-shaped array — a route calling
+`opret($params)`, for instance — is exactly the missing piece, and `opret()` has
+no caller.
