@@ -204,6 +204,29 @@ the same addends) but it is not a simple arithmetic relation — `c - x` and
 verified on 4,000 random module-runs across all ten modules with zero
 mismatches.
 
+## The input window, and what `0x2412` would mean
+
+`main`'s ten calls are hard-coded, one per module, in order:
+
+```
+sikker_kode_01(0x2413)   sikker_kode_06(0x2418)
+sikker_kode_02(0x2414)   sikker_kode_07(0x2419)
+sikker_kode_03(0x2415)   sikker_kode_08(0x241a)
+sikker_kode_04(0x2416)   sikker_kode_09(0x241b)
+sikker_kode_05(0x2417)   sikker_kode_10(0x241c)
+```
+
+`0x2412` appears nowhere in the file as an immediate, and neither does `0x241d`.
+So the window is exactly those ten consecutive values.
+
+Read as dates, `0x2412` is 24 December and `0x2413` is 25 December — Christmas
+Day. `main` therefore starts on the 25th and never touches the 24th. The
+reading is tempting but the series does not stay a date: it runs to `0x241c`,
+which is not a day of any month. It is ten consecutive integers, and the date
+coincidence is a hex artefact rather than semantics. Running the modules over
+`0x2412..0x241b` instead gives an XOR of `13e1c0ae`, which appears nowhere in
+the digest.
+
 ## Tooling
 
 `tmp/nissehemmeligt/` holds the analysis harness:
