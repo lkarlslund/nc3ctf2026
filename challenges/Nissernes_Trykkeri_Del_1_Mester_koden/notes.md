@@ -254,3 +254,63 @@ answer, and the CTFd instance remains the authority.
 fire on. The deployed database holds only the four `trykjob` rows, the single
 `rasmus` trykmester with an unverifiable hash, and the `indstillinger` flag —
 and no route reads the last one.
+
+## Sixth pass — the Sagsbehandler::behandl index desync (2026-12-06)
+
+Found it. `behandl` runs three passes over `$forespoergsler` and the second
+one does not keep the indices aligned with the first:
+
+```php
+// Pass 1 -> $fundneRuter: appends for EVERY input (null when parseSti fails).
+$fundneRuter[] = $parsed === null ? null : Rutetavlen::find(...);
+
+// Pass 2 -> $valideret: uses `continue` when parseSti fails, so it appends
+// NOTHING for that input.
+if ($parsed === null) { continue; }
+...
+$valideret[] = ['params' => Rutetavlen::saniter(...)];
+
+// Pass 3 -> $svar: indexes by the pass-1 position.
+foreach ($fundneRuter as $i => $match) {
+    $indgang = $valideret[$i] ?? null;
+```
+
+So `count($valideret) == n - (number of bad sti)`, while `count($fundneRuter) == n`.
+Every bad `sti` shifts all later `$valideret` entries down by one, and pass 3
+pairs route *i* with params from input *i + (bad stis before i)*.
+
+### Confirmed live on the CTFd instance
+
+| batch | result |
+| --- | --- |
+| `[bad, /api/tryksager]` | `[404, 400]` — the good sub-request loses its params |
+| `[/api/tryksager, bad]` | `[200 (4 rows), 404]` — correct, nothing before it is bad |
+| `[bad, /api/tryksager/1, /api/tryksager/3]` | `[404, **200 id 3**, 400]` — the handler at index 1 ran with input 2's params |
+
+The third row is the proof: `tryksager/{id}` at index 1 returned **id 3**, which
+belongs to the sub-request at index 2. The route is right (it comes from
+`$fundneRuter[$i]`), the params are wrong (they come from `$valideret[$i]`).
+
+### What the desync does and does not buy
+
+- **It does not bypass the role gate.** The gate reads
+  `$match['rute']['kraever_rolle']` from `$fundneRuter[$i]`, so the route's own
+  gate still applies to its own slot. A gated sub-request 403s regardless of
+  the shift: `[bad, /api/skabeloner, /api/tryksager/1]` → `[404, 403, 400]`.
+- **It does not fire `visSom` either.** `skabelon_forhandsvis` calls
+  `Auth::visSom($indsender)` only after the row passes the
+  `type='skabelon_forslag'`/`status='publiceret'` check, and with no such row
+  every id returns `ikke_fundet` before reaching it. `[forhandsvis?forslag_id=1,
+  opret-med-rolle]` → `[200 ikke_fundet, 403]`.
+- **What it does buy is param substitution.** Any handler can be fed another
+  sub-request's sanitised params. That is a real capability, but every handler
+  in this build reads only its own declared fields, and the values that matter
+  (`id`, `navn`, `indhold`, `rolle`, `type`) are all still attacker-chosen —
+  so substitution changes *which* request supplies them, not *what* is possible.
+
+### Verdict
+
+The desync is a genuine logic error and the first concrete bug found in the
+handout. It is not, on its own, the missing chain: it cannot reach the
+trykmester gate nor fire `visSom`. It stays on the list as the mechanism to
+re-test once a forslag row or a trykmester token exists.
