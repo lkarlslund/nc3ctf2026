@@ -6318,3 +6318,44 @@ against the PoC's bodies before sweeping more knobs. Untested remotely: `-pgap`/
 `stage 1: reusing cookie tmp/labck-0-4096.bin (4096 bytes, base 0x7f1677c00000)` then
 `stage 2: libphp leak (attempt 1/3)` → `[-] libphp leak missed`. Both stages need a fresh long
 cookie from the target.
+
+## 163. The path surface is exhausted: 84,924 words, eight extensions, directory form (2026-12-07 19:15Z)
+
+Fresh instance `den-gode-gamle-web-server-8c26bda6ba880cb3-ctf...:1337`
+(expires 2026-12-07T19:02:32Z, then recreated). Port 1337 is TLS and HTTP/1.1
+only: plain `curl` over h2 gets the 19-byte ingress 404, and `curl -sk
+--http1.1` gets the real 3,431-byte page. That distinction decides whether a
+scan looks empty or full, so every run below forces HTTP/1.1.
+
+Two scanners ran the same ground:
+
+- `bin/pathscan` (rebuilt from `cmd/probe`; `bin/probe` had been overwritten by
+  the Strongbox probe, which is why it printed "unknown mode"). 165 hand-picked
+  paths, then 84,924 Danish words. 65 seconds at `-c 32`.
+- `gobuster dir` 3.8.2 from `~/go/bin`, 84,924 words with
+  `-x php,txt,html,bak,inc,old,zip`, plus `--discover-backup`, plus `-f`
+  (directory form). Roughly 1,400 requests per second at `-t 60`, so the full
+  extension sweep costs about three minutes.
+
+**Every run returns the same five hits and nothing else:**
+
+| Path | Status | Size |
+| --- | --- | --- |
+| `/index.php` | 200 | 3,431 |
+| `/libphp.so` | 200 | 25,712,880 |
+| `/.htaccess` | 403 | 381 |
+| `/.htpasswd` | 403 | 381 |
+| `/server-status` | 403 | 381 |
+
+The 403s are Apache's own directory-protection replies, not application
+routes. `--discover-backup` on `index.php` finds no `index.php.bak` or
+similar. `-f` adds only the trailing-slash forms of the same five. Eight
+extensions over 84,924 words produce 679,392 candidate URLs and zero new
+routes.
+
+**What this closes.** Section 162 already listed twenty php names that 404'd;
+this covers the whole Danish dictionary with extensions on top, so a hidden
+route is not merely undiscovered — the naming space is exhausted. Combined with
+the flat request-shape axes, the remaining lever is not *where* the server
+answers but *how* a request is shaped, which is what sections 155 to 162 were
+sweeping.
