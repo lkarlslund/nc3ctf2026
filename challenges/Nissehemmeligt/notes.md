@@ -251,6 +251,76 @@ coincidence is a hex artefact rather than semantics. Running the modules over
 `0x2412..0x241b` instead gives an XOR of `13e1c0ae`, which appears nowhere in
 the digest.
 
+## What is on the real path, and what is not
+
+For each module on the input `main` uses, the path executes exactly **eleven
+`add ecx,eax`** and then four to five `rol`. The constants loaded by `movabs`
+are operands for those adds, so only the ones the path actually reaches matter:
+
+| Module | adds of `x` | other `rax` ops | constants on path |
+| --- | --- | --- | --- |
+| 01 | 11 | 0 | 11 |
+| 02 | 11 | 0 | 11 |
+| 03 | 11 | 19 | 28 |
+| 04 | 11 | 16 | 25 |
+| 05 | 11 | 0 | 11 |
+| 06 | 11 | 0 | 11 |
+| 07 | 11 | 0 | 11 |
+| 08 | 11 | 0 | 11 |
+| 09 | 11 | 0 | 11 |
+| 10 | 11 | 8 | 18 |
+
+That is **148 constants** on the ten real paths, out of 8,013 in the binary.
+Seven modules never touch `rax` at all; modules 3, 4 and 10 do, which is the
+transform that produced `0x6c02242`-style values earlier.
+
+Module 1's whole arithmetic, by destination register: 297 `add ecx`, 178
+`add rax`, 174 `sub rax`, 171 `xor rax`, 28 `rol ecx`, 1 `xor ecx`. So the
+module has five times more arithmetic than any single path uses. The other four
+paths' worth is dead code for these inputs.
+
+## The tested-bit sets
+
+Across the whole binary the decision trees use **31 distinct masks**, covering
+bit positions 0 to 30. **Bit 31 is never tested by any module.** Each module
+tests its own subset, and all ten subsets are distinct:
+
+| Module | bits tested | count | mask |
+| --- | --- | --- | --- |
+| 01 | 0,1,2,3,4,6,7,11,12,16,17,18,19,20,23,24,26,27,30 | 19 | `4d9f18df` |
+| 02 | 0,2,5,6,11,13,14,15,18,23,24,25,26,27,29 | 15 | `2f84e865` |
+| 03 | 0,4,5,7,8,9,12,14,15,16,18,19,21,22,24,27,29,30 | 18 | `696dd3b1` |
+| 04 | 0,1,3,4,5,6,9,10,11,13,15,16,17,19,22,23,25,30 | 18 | `42cbae7b` |
+| 05 | 5,6,7,8,9,11,12,13,15,17,18,19,21,23,24,25,27,28,29,30 | 20 | `7baebbe0` |
+| 06 | 0,2,3,4,5,6,8,9,10,13,15,19,21,23,24,26,27,29 | 18 | `2da8a77d` |
+| 07 | 0,3,4,6,7,8,9,10,13,14,15,17,19,21,27,28,29,30 | 18 | `782ae7d9` |
+| 08 | 4,5,6,7,8,10,13,14,15,17,18,19,20,21,22,23,24,27,28,29 | 20 | `39fee5f0` |
+| 09 | 0,1,4,5,6,7,8,9,12,14,16,17,19,20,21,23,25,26,27,29 | 20 | `2ebb53f3` |
+| 10 | 0,1,4,6,7,8,9,10,11,13,14,21,23,24,25,26,28 | 17 | `17a06fd3` |
+
+On the real path each module tests five or six of them — 5, 5, 5, 5, 6, 6, 5,
+6, 5, 5, totalling 53.
+
+## What has been tried against the digest
+
+Every extraction I could think of, hashed against `flag_sha256`:
+
+- The 148 path constants, as 64-bit little- and big-endian, as 32-bit, as the
+  high half, under every byte shift 0 to 56, under every single bit position,
+  and mod 256/128/64/32/16/8/4/2.
+- The 53 rotate counts on the real paths, as characters through four alphabets,
+  as a base-32 number, and per layer of the rotate ladder.
+- The 53 decision masks and their bit positions, packed into bytes at 5, 6, 7
+  and 8 bits, and through four base-64 alphabets.
+- The ten modules' tested-bit masks, in both byte orders.
+- The ten module outputs, in eight encodings, through the binary itself.
+- Roughly 100 theme phrases, all 48 known CTF flags plus inner text and
+  lower-cased forms, `d7d061db` in four spellings, and the digest's own hex.
+
+None matches. The rotate tail is also worth recording on its own: it is a
+five-layer ladder of 1, 2, 4, 7 and 14 nodes, and each path runs one node per
+layer, so the rotate sequence is chosen by which node the chain lands on.
+
 ## Tooling
 
 `tmp/nissehemmeligt/` holds the analysis harness:
