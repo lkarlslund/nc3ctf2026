@@ -179,3 +179,74 @@ The flag is not in the register, not in the form's server side, and not in the
 group's history. What remains is the lead itself and the possibility that the
 flag is meant to be read off the chain's *inputs*: the seven form fields, whose
 placeholders and patterns are the only server-rendered content.
+
+## Fourth pass — the bot side is fully closed (2026-12-07)
+
+Fresh instance `op-omstilling-1-lokkemad-98594bb83a9cfae8-ctf`, up at 09:57Z.
+The point of this pass was to stop guessing about the Telegram side and
+measure every method that could reach the group.
+
+### The server has exactly two routes
+
+`/` (1,677 bytes) and `/levering.js` (1,426 bytes). Everything else 404s.
+`OPTIONS /` says `allow: OPTIONS, GET, HEAD`, so `POST`, `PUT`, `DELETE`,
+`PATCH` and `TRACE` all return 405 on `/`. Twenty-four query strings
+(`flag=1`, `debug=1`, `sag=…`, `cnr=…`, `json=1`, …) all return the same
+1,677 bytes. The only headers are `server`, `date`, `content-type`,
+`content-length` and the three flight-ops ones (`x-deployment-id`,
+`x-team-id`, `x-terminal-id`). The server holds no data and renders no flag.
+
+### The bot is a member with no write rights
+
+`getChatMember(chat=-1005753301832, user=9283249646)` returns
+`"status": "member"` — the bot **is** in `NisseConnect Leads`, which corrects
+the earlier note that read `getChat`'s 403 as "not a member". `getChat`
+succeeds and reports `has_visible_history: true`, 3 members, and every
+permission false: `can_send_messages`, `can_send_media_messages`,
+`can_send_polls`, `can_pin_messages`, `can_invite_users`, all of them.
+
+Every write method is refused, and each with its own message:
+
+| call | result |
+| --- | --- |
+| `sendMessage` | `not enough rights to send text messages to the chat` |
+| `sendPoll` | `not enough rights to send polls to the chat` |
+| `sendDice` | `not enough rights to send dice to the chat` |
+| `sendChatAction` | `CHAT_WRITE_FORBIDDEN` |
+| `pinChatMessage` | `not enough rights to manage pinned messages` |
+| `deleteMessage` | `message can't be deleted` |
+| `forwardMessage` | `the message can't be forwarded` |
+
+So the group's history is not merely unmentioned — the bot cannot write a
+single byte into it, and no Bot API method reads a supergroup's past
+messages. `getUpdates` with `offset=0` returns zero updates, so nothing old
+is retained either.
+
+### The update queue only ever holds my own probes
+
+Six updates were pending at the start, all from user 1071733721 ("Lucas"):
+`/help`, `/nc3`, `/sag`, `/leads`, `/lead`, `/nc3` — the probes an earlier
+pass sent. Acknowledging them with `offset=460493686` empties the queue, and
+`getWebhookInfo` confirms `url: ""` with `pending_update_count: 0`. Sending a
+lead to the private chat succeeds (message 1055) but produces no update, so
+the bot does not even echo its own sends. `getMyCommands` is `[]`,
+`getMyDescription` and `getMyShortDescription` are both empty strings.
+
+The full lead the second pass saw therefore came from a lead a human posted
+into the group, not from anything the bot can retrieve on demand.
+
+### The register's flag is not this challenge's
+
+Submitting challenge 54's `NC3{hov_glemte_du_ikke_at_vise_billet?}` to 53
+returns `incorrect`. The CNR register belongs to 54 alone.
+
+### What is left
+
+The handout is a form, a script and a bot token. The server renders nothing
+but the form, the bot can read the group but never write to it, and no Bot
+API method returns a supergroup's history. Four teams have solved it with no
+hints published, so the flag must be derivable from the seven field values
+and the `12,24 kr.` rest payment — none of which hashes to anything yet
+tested. The next angle is the field patterns themselves as the payload: the
+placeholders are Karla's real data, and `0421` appears as both the CNR tail
+and the phone tail while the Nissekort tail is `0042`.
