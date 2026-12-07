@@ -128,6 +128,30 @@ modules together hold **8,013 distinct 32-bit constants**. Per module:
 | `sikker_kode_09` | 790 | 28 | 11855 |
 | `sikker_kode_10` | 580 | 23 | 8803 |
 
+### The ten modules are one generated family
+
+Every module obeys the same invariant, which is what shows they came from one
+generator with a size parameter:
+
+| Module | `test` | `rol` | `jne` | `test - rol` | `test - jne` |
+| --- | --- | --- | --- | --- | --- |
+| 01 | 28 | 28 | 26 | 0 | 2 |
+| 02 | 23 | 23 | 20 | 0 | 3 |
+| 03 | 28 | 28 | 26 | 0 | 2 |
+| 04 | 28 | 28 | 26 | 0 | 2 |
+| 05 | 41 | 41 | 38 | 0 | 3 |
+| 06 | 37 | 37 | 32 | 0 | 5 |
+| 07 | 28 | 28 | 26 | 0 | 2 |
+| 08 | 37 | 37 | 32 | 0 | 5 |
+| 09 | 28 | 28 | 26 | 0 | 2 |
+| 10 | 23 | 23 | 20 | 0 | 3 |
+
+`test` and `rol` counts are always equal, and every module has exactly two
+`mov` and one `ret`. So the module size is the only thing that varies: N
+decision nodes, N rolls, and N minus two, three or five conditional jumps.
+That is a generator emitting the same maze shape at ten different sizes, which
+is why the whole 96 % of `.text` can be understood from one function's shape.
+
 ## The decompilation
 
 Every add in every chain targets `ecx`, and the operand is either `eax` (the
