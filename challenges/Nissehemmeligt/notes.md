@@ -321,6 +321,36 @@ None matches. The rotate tail is also worth recording on its own: it is a
 five-layer ladder of 1, 2, 4, 7 and 14 nodes, and each path runs one node per
 layer, so the rotate sequence is chosen by which node the chain lands on.
 
+## The maze does not depend on what you type
+
+`main` runs the ten modules **before** it reads the line, on the fixed inputs
+`0x2413..0x241c`. Four different inputs were run through the binary — empty,
+`A`, `NC3{test}`, `zzzz` — and every one printed
+
+```
+Initialiserer 10 sikkerhedsmoduler... OK (d7d061db)
+```
+
+So `d7d061db` is a constant of the program, not a function of the answer. The
+user's line feeds only `sha256` and the `memcmp`.
+
+That makes the maze a **decoy**: 96 % of `.text`, ten generated functions,
+8,013 constants, and a value the program prints and then forgets. It relates to
+`flag_sha256` in no way tested — not as a packed integer in four encodings, not
+as a hex substring, and not through the digest's first four bytes.
+
+The modules are also bijections on 32 bits (20,000 distinct outputs over 20,000
+inputs), so every value is attainable from some input. Searching for a
+meaningful one found nothing: of the 64 windows of ten consecutive inputs in
+`0x2400..0x243f`, exactly one gives an XOR whose four bytes are all printable
+ASCII, and it reads `QW*'`. Module 1 alone has 2,644 inputs below 200,000 whose
+output is four printable bytes, and none reads as a word.
+
+So the challenge is not to find inputs or outputs of the modules. The program
+*is* the agency's reversing tool: you run `Flagtjekker v2.0`, type a line, and
+it answers. The manual analysis tells you the answer is not stored anywhere;
+the flag has to be produced, not read.
+
 ## Tooling
 
 `tmp/nissehemmeligt/` holds the analysis harness:
