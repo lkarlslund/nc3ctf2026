@@ -1,7 +1,7 @@
 # Nissehemmeligt — notes
 
-Challenge 52, Reversing, 723 points (dynamic), tags `insane` and `cursed`.
-Solved: 13 of 50 accounts at the time of writing.
+Challenge 52, Reversing, 694 points (dynamic), tags `insane` and `cursed`.
+14 of 50 accounts had solved it at the time of writing.
 
 ## What the handout is
 
@@ -11,7 +11,20 @@ Solved: 13 of 50 accounts at the time of writing.
 only trace of the build is `.comment`: `GCC: (Debian 15.2.0-7) 15.2.0`, and the
 string `main.c`.
 
-The zip is clean: one file, no comment, no trailing bytes after the end-of-central-directory record.
+The zip is clean: two entries, a zero-length directory and the file itself,
+comment length 0, and the end-of-central-directory record plus its comment ends
+exactly at the file size. No trailing bytes, no second file.
+
+## Nothing is appended after the ELF
+
+The file is `0x22240` bytes. The ELF header says `e_shoff = 0x21a80` with 31
+sections of 64 bytes, so the section header table occupies `0x21a80..0x22240`
+and ends exactly at the file size. **Trailing bytes after the section table:
+zero.** The 326 nonzero bytes that sit after the last section (`0x21a7c`) are
+the section header table itself, not extra data. The two gaps inside the LOAD
+segments (`0x1f245..0x20000` and `0x20408..0x20dd0`) are all-zero padding.
+
+So there is no appended payload, no second file, no zip comment and no overlay.
 
 ## Symbol layout
 
@@ -369,7 +382,7 @@ Two objdump quirks the harness works around:
   within 12 bytes.
 
 `cmd/nissehemmeligt/main.go` is the Go solver (`-max N` brute force,
-`-wordlist FILE`), with the built binary at `./nissehemmeligt`.
+`-wordlist FILE`).
 
 ## What is still open
 
