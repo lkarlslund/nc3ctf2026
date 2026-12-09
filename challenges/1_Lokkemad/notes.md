@@ -250,3 +250,23 @@ and the `12,24 kr.` rest payment — none of which hashes to anything yet
 tested. The next angle is the field patterns themselves as the payload: the
 placeholders are Karla's real data, and `0421` appears as both the CNR tail
 and the phone tail while the Nissekort tail is `0042`.
+
+## Fifth pass — the CTFd session and the live values (2026-12-09)
+
+Two things changed since the fourth pass.
+
+**The CTFd API session expired.** `/api/v1/challenges` and every
+authenticated call now return the login page or a 302 to `/login`, while the
+public scoreboard still answers. The browser holds a fresh session, so the
+values below came through a `fetch` in the logged-in tab rather than
+`bin/ctf`, which reads `CTF_SESSION` from `.env`.
+
+**Challenge 53 is now worth 186, down from 290.** The team sits at 48 of 51
+solves; the three open are 26 (Pwn, 752), 52 (Reversing, 484) and 53 (this
+one, 186). The user 84 solve list holds 39 challenges and the team 48, the
+difference being the eleven the captain solved.
+
+Nothing on the Telegram side moved: the bot is still `nisserapser_bot`, the
+group is still `NisseConnect Leads` with every permission false, and the
+update queue is empty. The conclusion of the fourth pass stands — the flag is
+not retrievable from the instance or the bot, and has to be derived.

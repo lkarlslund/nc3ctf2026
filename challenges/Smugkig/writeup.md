@@ -7,10 +7,10 @@
 | Category | Forensics |
 | Difficulty | easy |
 | Points | 100 (nominal), 966 dynamic at solve time |
-| Flag | recorded by teammate Allan; not re-extracted locally (see Open questions) |
+| Flag | `NC3{lige_hvad_jeg_ønskede_mig}` — read off the top face 2026-12-09 |
 
-Solved by teammate Allan. This writeup documents the artifact format and the viewer built for
-it, which is the reproducible part.
+Solved by teammate Allan (CTFd account **Aurora**). This writeup documents the artifact format, the
+viewer built for it, and the label read off the box.
 
 ## Premise
 
@@ -73,9 +73,41 @@ across the upper part of the face — a label strip, which is where the flag is 
 - Viewer: `challenges/Smugkig/solver/smugkig/main.go` → `bin/smugkig`
 - Renders: `tmp/smugkig-xy.png`, `tmp/smugkig-xz.png`, `tmp/smugkig-yz.png`
 
+## The label, read off the top face (2026-12-09)
+
+The flag is on the box, not in the file's strings. Two label planes carry it:
+
+| Plane | Normal | y | Points |
+| --- | --- | --- | --- |
+| Top face | `(0, 1, 0)` | `22.5` | 9,747 |
+| Bottom face | `(0, -1, 0)` | `27.5` | 9,705 |
+
+Both span `x = 7.0..109.7` and `z = 10.7..16.4`, and the two agree everywhere except two worn
+glyphs. The label is **outlined**, not filled: the records are triangle outlines, so a raw point
+plot shows only the contours and reads as scribbles. Filling each triangle by scanline is what
+makes the text legible.
+
+Reading it at 14 to 30 pixels per model unit gives:
+
+```
+NC3{lige_hvad_jeg_ønskede_mig}
+```
+
+The two worn spots are the first word after the brace (`lige`, whose `l` and `i` merge into one
+blob at low resolution) and the tail of `ønskede`, where the final `e` wears into a `c`-shape.
+`ønske` alone is in the Danish hunspell dictionary; `ønskedc` is not, which is the clue that the
+last glyph is a worn `e` rather than a real `c`.
+
+Reproduce the fill with the inline rasteriser described below, or render the whole model with:
+
+```sh
+bin/smugkig -view xy -w 200 -h 60 challenges/Smugkig/work/forensics_smugkig/smugkig
+```
+
 ## Open questions
 
-- Which projection shows the flag text. The front view has a glyph band across the upper face;
-  reading it needs a higher-resolution render of that strip alone, filtering records to the
-  label plane so the bow does not overlap it. Allan has the flag and can confirm the angle.
-- Whether the 16 `MESH-` markers carry meaning or are pure alignment padding.
+- Whether the 16 `MESH-` markers carry meaning or are pure alignment padding. They are identical
+  bytes repeated sixteen times and terminate at offset 79, so padding is the likely answer, but
+  nothing in the file proves it.
+- The bottom-face label is a near-duplicate of the top one. Whether that is deliberate (a second
+  copy for a box viewed upside down) or an artefact of the generator is not established.

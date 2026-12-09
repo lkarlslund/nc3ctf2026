@@ -7,10 +7,11 @@
 | Category | Forensics |
 | Difficulty | medium |
 | Points | 353 (dynamic, 1000 nominal) |
-| Flag | recorded by teammate Allan; not re-extracted locally (see Open questions) |
+| Flag | not re-extracted locally; the instance route is mapped, the bevis still unread |
 
-Solved by teammate Allan. This writeup documents the artifact and the extraction path that
-works without a database server.
+Solved by teammate Allan (CTFd account **Aurora**). This writeup documents the artifact, the
+extraction path that works without a database server, and the instance route found on
+2026-12-09.
 
 ## Premise
 
@@ -75,10 +76,30 @@ are InnoDB dictionary-coded and need either a page parser or a running server to
 - Related: [PostNordpolen 2](../PostNordpolen_2_Skriv_under_her/writeup.md), which uses the
   same pickup-code service online
 
+## The instance route (2026-12-09)
+
+The live app has three routes and nothing else:
+
+- `/` — the tracking form, one field `pakkenummer`
+- `/pakke/<number>` — the timeline, the pickup shop, and the `Få din hentekode` button
+- `/pakke/<number>/hentekode` — POST `navn`, `adresse`, `cnr`, which answers the bevis
+
+Of the first 60 tracking numbers in the leak, 11 offer a code; the rest are already collected
+or still in transit. The six single-occurrence prefixes (`APNP`, `MPNP`, `QPNP`, `CPNP`,
+`OPNP`, `SPNP`) all 404, so they are decoys.
+
+The form rate-limits after about five misses with `Der har været for mange mislykkede
+forsøg. Prøv igen om 21 sekunder.`, so a blind name-by-address sweep spends most of its
+requests inside the throttle. The join that would narrow it lives in `bopaele`, whose columns
+are dictionary-coded integers and carry no readable text at all. That is the remaining
+blocker, and it needs an InnoDB page parser or a local `mysqld`.
+
 ## Open questions
 
 - Which row the hentekode comes from. The likely route is: identify the gremlin's package by
   its tracking-prefix family, join to its owner through `bopaele` and `adresser`, and read the
-  code from that nisse's record. Confirm the exact filter with Allan.
+  code from that nisse's record. `bopaele` is integer-keyed, so this needs the page parser.
 - Whether the flag is the code itself wrapped in `NC3{...}` or a value from the events table,
   which would need an InnoDB page parser or a local `mysqld` pointed at this datadir.
+- The gremlin is not a row in `nisser`: `Gorm` and `Grumkær` are both absent from its 704
+  names, so the persona from Kagekrummer does not appear in this leak.
