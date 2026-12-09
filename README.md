@@ -78,7 +78,7 @@ go build -o bin/ctf ./cmd/ctf
 | `bin/ctf challenges` | Table of id, points, category, name, tags. `*` marks solved |
 | `bin/ctf challenge <id>` | Full JSON: description, value, files, solves |
 | `bin/ctf files [<id>]` | Download attachments to `challenges/<name>/raw/`. With no id, does every challenge |
-| `bin/ctf hints <id>` | Hints for a challenge |
+| `bin/ctf hints <id>` | Hints for a challenge. No challenge in this CTF publishes any, and the endpoint answers 302 even with a valid session, so this row is aspirational |
 | `bin/ctf instance <id> [create\|extend\|terminate]` | Flight-ops container. With no action it reports the current state and the assigned host and port. Instances expire, so `extend` before a long run |
 | `bin/ctf submit <id> <flag>` | Post a flag |
 | `bin/ctf scoreboard` | Current standings |
@@ -92,15 +92,20 @@ leave the submission to the user, rather than posting it on its own.
 
 ## Shared tools in cmd/
 
-Three programs live in `cmd/` because more than one challenge needed them. They use the standard
-library only and build into the gitignored `bin/`. They sit in the root module, so unlike the
-tools under `challenges/` they need no `go.mod` of their own.
+Four programs live in `cmd/`: three shared by more than one challenge, plus the Nissehemmeligt
+solver. They use the standard library only and build into the gitignored `bin/`. They sit in the
+root module, so unlike the tools under `challenges/` they need no `go.mod` of their own.
 
 ```sh
-go build -o bin/ctf   ./cmd/ctf
-go build -o bin/probe ./cmd/probe
-go build -o bin/talk  ./cmd/talk
+go build -o bin/ctf          ./cmd/ctf
+go build -o bin/pathscan     ./cmd/probe
+go build -o bin/talk         ./cmd/talk
+go build -o bin/nissehemmeligt ./cmd/nissehemmeligt
 ```
+
+`probe` builds to `bin/pathscan`, not `bin/probe`: that name is taken by the Strongbox 2.0
+probe in `challenges/Strongbox_2_0/tools/go/probe`, and running `bin/probe` with the path
+scanner's flags prints "unknown mode" instead of scanning.
 
 `ctf` is the platform client, covered by the table above.
 
@@ -108,12 +113,12 @@ go build -o bin/talk  ./cmd/talk
 Content-Type for each:
 
 ```sh
-bin/probe -url http://host:port -words tmp/paths.txt -c 16 -show 200
+bin/pathscan -url http://host:port -words tmp/paths.txt -c 16 -show all
 ```
 
 `-url` takes no trailing slash, `-words` names the list file, `-c` is concurrent requests
-(default 16), `-timeout` is seconds per request (default 12), and `-show` keeps only the paths
-whose status starts with that string. It pins HTTP/1.1 by handing `net/http` an empty
+(default 16), `-timeout` is seconds per request (default 12), and `-show` takes `all` or a status
+prefix to keep, so `-show 200` prints only the 200s. It pins HTTP/1.1 by handing `net/http` an empty
 `TLSNextProto` map, because HTTP/2 changes which worker answers a request, and it skips TLS
 certificate verification.
 
@@ -135,9 +140,15 @@ A flag found this way is already accounted for, so it does not need to be tried 
 solution path that produces the same string is confirmation rather than progress.
 
 ```sh
-grep -rhoE 'NC3\{[^}]*\}' challenges --include='*.md' | sort -u    # every flag we hold
+grep -rhoE 'NC3\{[^}]*\}' challenges --include='*.md' | sort -u    # every NC3 string in the notes
 grep -rlE  'NC3\{[^}]*\}' challenges --include='*.md'              # which writeup holds it
 ```
+
+That grep returns 68 distinct strings and we hold 45 flags, because the notes also record
+rejected guesses and probe sentinels. `NC3{LITERAL-TEST}` and `NC3{LOCAL-GATE-OK}` are sentinels
+the security-scanner notes use to prove a code path ran. The Kagekrummer notes hold about fifteen
+`.../kulvej 13/gorm grumkær` workplace guesses, of which one is the answer. Read the count as "strings
+present in the notes", not "flags earned".
 
 The writeup and notes files stay the source of truth and hold one flag each, apart from
 `Santa_Claude_2_Prosit`, which holds the line above because it shares an instance; the table below
@@ -145,7 +156,7 @@ only lists flags that can be confused with a flag from another challenge.
 
 | Flag | Challenge |
 | --- | --- |
-| `NC3{3n_stille_updat3_sladr3r_0m_adm1n_t0k3n}` | 1 Santa Claude: Systemprompten. It is `/app/flag.txt` on the Santa Claude instance and the admin system prompt, and it is rejected by challenge 5, whose flag is `/root/flag.txt` |
+| `NC3{3n_stille_updat3_sladr3r_0m_adm1n_t0k3n}` | 4 Santa Claude 1: System-prompten. It is the secret system prompt that `/admin` renders from `flag.txt` on the Santa Claude instance, and challenge 2 shares the instance, where `webapp` can read `/app/flag.txt` — the same string. Challenge 5's flag is different and comes from `/root/flag.txt` |
 
 ## Tooling
 
@@ -170,13 +181,20 @@ durable project so imports, renames, and comments persist.
 The sandbox mounts `/run/user/1000` read-only, so the daemon sockets need a writable
 runtime directory:
 
+The scripts are not in this repo; they belong to the `ghidra-re-api` skill, which lives in
+`~/github-repos/my-dotfiles/skills/ghidra-re-api`. Run them from there, or by absolute path:
+
 ```sh
+SK=~/github-repos/my-dotfiles/skills/ghidra-re-api
 export XDG_RUNTIME_DIR=$PWD/tmp/xdg-runtime
 export GHIDRA_PROJECT_DIR=$PWD/ghidra-project GHIDRA_PROJECT_NAME=nc3ctf
-scripts/start_server.sh foreground      # keep as a long-running exec session
-scripts/ghre.py doctor                  # {"status":"ready"}
-scripts/ghre.py import /absolute/path/to/binary
+$SK/scripts/start_server.sh foreground      # keep as a long-running exec session
+$SK/scripts/ghre.py doctor                  # {"status":"ready"}
+$SK/scripts/ghre.py import /absolute/path/to/binary
 ```
+
+The server is not left running between sessions, so `doctor` reports a refused connection until
+`start_server.sh` is started again.
 
 Its Python is `.venv-ghidra`. The project directory must not start with a dot, since Ghidra
 rejects such paths. For a quick first pass use radare2, `strings`, `binwalk`, or `file` first.
@@ -187,10 +205,13 @@ rejects such paths. For a quick first pass use radare2, `strings`, `binwalk`, or
 .env                     session cookie and ids (gitignored)
 .env.example             the keys the CLI reads
 cmd/                     shared Go tools, one module each: ctf (platform client),
-                         probe (HTTP path scanner), talk (TLS line client)
+                         probe (HTTP path scanner, builds to bin/pathscan),
+                         talk (TLS line client), nissehemmeligt (challenge 52 solver)
 bin/                     built binaries (gitignored)
 challenges/<name>/raw/       the challenge downloads, plus challenge.json with the raw API JSON
-challenges/<name>/human/     the writeup, with its files/ and images/ beside it
+challenges/<name>/human/     the writeup's own files and images. Only three challenges have one
+                         (Offensiv julelogistik 2, Santa Claude 2, Strongbox 2.0); the other 45
+                         keep writeup.md at the folder root and carry no human/ directory
 challenges/<name>/work/      unzipped and carved scratch (gitignored, rebuilt from raw/)
 challenges/<name>/tools/     the tooling that challenge needed, go/ and python/
 challenges/<name>/solver/    a solution that runs against a live instance
