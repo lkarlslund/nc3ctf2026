@@ -255,11 +255,14 @@ and the phone tail while the Nissekort tail is `0042`.
 
 Two things changed since the fourth pass.
 
-**The CTFd API session expired.** `/api/v1/challenges` and every
-authenticated call now return the login page or a 302 to `/login`, while the
-public scoreboard still answers. The browser holds a fresh session, so the
-values below came through a `fetch` in the logged-in tab rather than
-`bin/ctf`, which reads `CTF_SESSION` from `.env`.
+**The CTFd API session expired, and `.env` was refreshed the same day.** The
+1 December `CTF_SESSION` had gone stale: `/api/v1/challenges` and the
+submissions and hints endpoints returned a 302 to `/login`, while
+`/api/v1/users/84` and `/api/v1/scoreboard` still answered. A fresh session
+value was written into `.env` on 2026-12-09, and `bin/ctf challenges`,
+`bin/ctf instance` and the challenge list all work again. The values below
+were read through a `fetch` in the logged-in browser tab before that, because
+the browser's own cookie is `httpOnly` and cannot be copied out.
 
 **Challenge 53 is now worth 186, down from 290.** The team sits at 48 of 51
 solves; the three open are 26 (Pwn, 752), 52 (Reversing, 484) and 53 (this
