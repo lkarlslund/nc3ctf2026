@@ -1,7 +1,7 @@
 # Receptionissen
 
 - **ID:** 40
-- **Category:** Kom godt i gang (static 30 points)
+- **Category:** Kom godt i gang (static 30 points) (tag intro)
 - **Type:** interactive service (phone menu)
 - **Instance:** Flight Ops, `GET /api/flight_ops/<template>` for challenge 40
 - **Flag:** `NC3{alle_opkald_bliver_optaget_til_intern_underholdning_vent_venligst}`

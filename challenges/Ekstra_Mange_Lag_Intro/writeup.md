@@ -1,7 +1,7 @@
 # Ekstra Mange Lag: Intro
 
 - **ID:** 13
-- **Category:** Kom godt i gang (static 20 points)
+- **Category:** Kom godt i gang (static 20 points) (tag forensics)
 - **Type:** forensics (email)
 - **Files:** `raw/forensics_ekstra-mange-lag-intro.zip` → `work/forensics_ekstra-mange-lag-intro/brev1.eml`
 - **Flag:** `NC3{g3M_1Kk3_h3mMe7i6hEd3R_1_Kl4r_7eks7}`

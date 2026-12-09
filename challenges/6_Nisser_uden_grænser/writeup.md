@@ -4,7 +4,7 @@
 | --- | --- |
 | CTF | NC3CTF 2026 |
 | CTFd id | 34 |
-| Category | OSINT / Forensics |
+| Category | OP REDNOSE — OSINT / Forensics (tag medium,forensics) |
 | Difficulty | medium |
 | Points | 1000 (dynamic) |
 | Flag | `NC3{we_see_you_when_youre_chatting_we_know_when_youre_awake}` |

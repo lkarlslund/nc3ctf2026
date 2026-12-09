@@ -4,7 +4,7 @@
 | --- | --- |
 | CTF | NC3CTF 2026 |
 | CTFd id | 19 |
-| Category | Web |
+| Category | Web (tag medium) |
 | Difficulty | medium |
 | Points | 1000 (dynamic) |
 | Flag | `NC3{nissen_blev_julemand_via___proto__}` |

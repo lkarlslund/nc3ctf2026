@@ -1,7 +1,7 @@
 # Julemarked
 
 - **ID:** 43
-- **Category:** Kom godt i gang (static 35 points)
+- **Category:** Kom godt i gang (static 35 points) (tag pwn)
 - **Type:** pwn (Python service)
 - **Files:** `raw/pwn_julemarked.zip` → `work/pwn_julemarked/julemarked.py`, `flag.txt` (local sample)
 - **Instance:** Flight Ops, `GET /api/flight_ops/<template>` for challenge 43

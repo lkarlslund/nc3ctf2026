@@ -1,7 +1,7 @@
 # Fem gyldne ringe
 
 - **ID:** 37
-- **Category:** Kom godt i gang (static 40 points)
+- **Category:** Kom godt i gang (static 40 points) (tag crypto)
 - **Type:** crypto (affine cipher)
 - **Files:** `raw/crypto_fem-gyldne-ringe.zip` → `work/crypto_fem-gyldne-ringe/flag.txt`, `krypteret.txt`, `encrypt.py`
 - **Flag:** `NC3{kanelduftende_kongruenser}`

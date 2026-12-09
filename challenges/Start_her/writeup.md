@@ -1,7 +1,7 @@
 # Start her
 
 - **ID:** 9
-- **Category:** Kom godt i gang (static 10 points)
+- **Category:** Kom godt i gang (static 10 points) (tag intro)
 - **Type:** intro
 - **Flag:** `NC3{nu_d3t_jul_0g_træet_tænd3s_på_ny}`
 

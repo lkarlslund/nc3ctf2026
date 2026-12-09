@@ -1,7 +1,7 @@
 # Et spadestik dybere
 
 - **ID:** 38
-- **Category:** Kom godt i gang (static 35 points)
+- **Category:** Kom godt i gang (static 35 points) (tag forensics)
 - **Type:** forensics (disk image)
 - **Files:** `raw/forensics_et-spadestik-dybere.zip` → `work/forensics_et-spadestik-dybere/julestik.img`
 - **Flag:** `NC3{du_er_ikke_helt_tabt_bag_en_sneplov}`

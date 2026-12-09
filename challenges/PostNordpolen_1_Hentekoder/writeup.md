@@ -4,7 +4,7 @@
 | --- | --- |
 | CTF | NC3CTF 2026 |
 | CTFd id | 17 |
-| Category | Forensics |
+| Category | Forensics (tag medium) |
 | Difficulty | medium |
 | Points | 353 (dynamic, 1000 nominal) |
 | Flag | not re-extracted locally; the instance route is mapped, the bevis still unread |

@@ -1,7 +1,7 @@
 # Et tungt ansvar
 
 - **ID:** 44
-- **Category:** Kom godt i gang (static 50 points)
+- **Category:** Kom godt i gang (static 50 points) (tag pwn)
 - **Type:** pwn (C, integer truncation)
 - **Files:** `raw/pwn_et-tungt-ansvar.zip` → `work/pwn_et-tungt-ansvar/slaedevaegt.c`, `slaedevaegt`, `flag.txt` (local sample)
 - **Instance:** Flight Ops, `GET /api/flight_ops/<template>` for challenge 44

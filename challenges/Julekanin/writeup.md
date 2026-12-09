@@ -1,7 +1,7 @@
 # Julekanin
 
 - **ID:** 12
-- **Category:** Kom godt i gang (static 20 points)
+- **Category:** Kom godt i gang (static 20 points) (tag forensics)
 - **Type:** forensics
 - **Files:** `raw/forensics_julekanin.zip` → `work/forensics_julekanin/julekanin.png`
 - **Flag:** `NC3{easy-peasy}`

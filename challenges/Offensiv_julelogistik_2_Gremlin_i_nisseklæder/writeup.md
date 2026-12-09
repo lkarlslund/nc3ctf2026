@@ -4,7 +4,7 @@
 | --- | --- |
 | CTF | NC3CTF 2026 |
 | CTFd id | 3 |
-| Category | Boot2root |
+| Category | Boot2root (tag hard,malware) |
 | Difficulty | hard (also tagged `malware`) |
 | Points | 808 live (1000 initial, 50 decay, 100 minimum; first solve) |
 | Flag | `NC3{d3l3t3d_b1n4r13s_l1v3_0n_1n_pr0c_m3m}` |

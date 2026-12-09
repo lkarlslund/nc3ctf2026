@@ -4,7 +4,7 @@
 | --- | --- |
 | CTF | NC3CTF 2026 |
 | CTFd id | 11 |
-| Category | Misc (tags `hard`, `malware`) |
+| Category | Misc (tags `hard`, `malware`) (tag hard,malware) |
 | Difficulty | hard |
 | Points | 781 when solved (dynamic, 1000 initial) |
 | Flag | `NC3{sn3dig_elf_crypt3r_bypass3s_nissens_av_scanner}` |

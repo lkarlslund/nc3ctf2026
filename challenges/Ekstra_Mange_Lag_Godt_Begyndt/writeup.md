@@ -1,7 +1,7 @@
 # Ekstra Mange Lag: Godt Begyndt
 
 - **ID:** 14
-- **Category:** Kom godt i gang (static 25 points)
+- **Category:** Kom godt i gang (static 25 points) (tag forensics)
 - **Type:** forensics (e-mail)
 - **Files:** `raw/forensics_ekstra-mange-lag-godt-begyndt.zip` → `work/forensics_ekstra-mange-lag-godt-begyndt/brev2.eml`
 - **Flag:** `NC3{ÈñçÔð¹Ñğ—ÏßŅˊΤ—ƐƝȻɌȳΡτϊσπ}`

@@ -4,7 +4,7 @@
 | --- | --- |
 | CTF | NC3CTF 2026 |
 | CTFd id | 5 |
-| Category | Boot2root / Misc |
+| Category | Boot2root / Misc (tag medium) |
 | Difficulty | medium |
 | Points | 664–781 |
 | Flag | `NC3{257_tegns_k0d30rd_g0r_nissen_t1l_r00t}` |

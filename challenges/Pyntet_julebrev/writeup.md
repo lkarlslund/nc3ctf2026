@@ -1,7 +1,7 @@
 # Pyntet julebrev
 
 - **ID:** 36
-- **Category:** Kom godt i gang (static 25 points)
+- **Category:** Kom godt i gang (static 25 points) (tag crypto)
 - **Type:** crypto
 - **Files:** `raw/crypto_pyntet-julebrev.zip` → `work/crypto_pyntet-julebrev/besked.txt`, `symboltabel.txt`
 - **Flag:** `NC3{risengrød_og_julealfabet}`

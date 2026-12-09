@@ -4,7 +4,7 @@
 | --- | --- |
 | CTF | NC3CTF 2026 |
 | CTFd id | 18 |
-| Category | Forensics |
+| Category | Forensics (tag hard) |
 | Difficulty | hard |
 | Points | 984 (dynamic) |
 | Flag | `NC3{gl3m_th3_tr0uble_4nd_7he_b0vl}` |

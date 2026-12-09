@@ -4,7 +4,7 @@
 | --- | --- |
 | CTF | NC3CTF 2026 |
 | CTFd id | 45 |
-| Category | Misc |
+| Category | Misc (tag insane,hard,medium,easy,stego,puzzles) |
 | Points | 808 (dynamic, at capture) |
 | Status | SOLVED |
 | Flag | `NC3{chr1stm@sgeddon.th1s.year?}` |

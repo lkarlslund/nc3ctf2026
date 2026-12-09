@@ -4,7 +4,7 @@
 | --- | --- |
 | CTF | NC3CTF 2026 |
 | CTFd id | 50 |
-| Category | Web |
+| Category | Web (tag hard) |
 | Points | 694 (dynamic at solve) |
 | Flag | `NC3{selvudnaevnt_trykmester_med_rod_adgang}` |
 

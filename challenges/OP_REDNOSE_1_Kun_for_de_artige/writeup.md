@@ -4,7 +4,7 @@
 | --- | --- |
 | CTF | NC3CTF 2026 |
 | CTFd id | 27 |
-| Category | OSINT / Web |
+| Category | OP REDNOSE — OSINT / Web (tag easy,web) |
 | Difficulty | easy |
 | Points | 781 (dynamic) |
 | Flag | `NC3{gonna_find_out_who's_naughty_or_nice}` |

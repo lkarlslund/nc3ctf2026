@@ -1,7 +1,7 @@
 # Certificeret artig
 
 - **ID:** 47
-- **Category:** Kom godt i gang (static 35 points)
+- **Category:** Kom godt i gang (static 35 points) (tag reversing)
 - **Type:** reversing (Python bytecode)
 - **Files:** `raw/rev_certificeret-artig.zip` → `work/rev_certificeret-artig/artighedstest.py`, `__pycache__/artighedstest.cpython-314.pyc`
 - **Flag:** `NC3{jeg_har_aldrig_snydt}`

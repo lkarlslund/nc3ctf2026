@@ -4,7 +4,7 @@
 | --- | --- |
 | CTF | NC3CTF 2026 |
 | CTFd id | 54 |
-| Category | OP OMSTILLING / OSINT |
+| Category | OP OMSTILLING / OSINT (tag easy,web) |
 | Points | 542 (dynamic at solve) |
 | Flag | `NC3{hov_glemte_du_ikke_at_vise_billet?}` |
 

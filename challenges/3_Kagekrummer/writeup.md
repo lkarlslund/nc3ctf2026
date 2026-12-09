@@ -4,7 +4,7 @@
 | --- | --- |
 | CTF | NC3CTF 2026 |
 | CTFd id | 29 |
-| Category | OP REDNOSE / OSINT |
+| Category | OP REDNOSE / OSINT (tag easy,osint) |
 | Difficulty | easy |
 | Points | 198 (dynamic) |
 | Flag | `NC3{gremtek mørkeforsyning/kulvej 13/gorm grumkær}` |

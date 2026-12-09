@@ -1,7 +1,7 @@
 # Digital Julepost
 
 - **ID:** 41
-- **Category:** Kom godt i gang (static 30 points)
+- **Category:** Kom godt i gang (static 30 points) (tag web)
 - **Type:** web (IDOR)
 - **Instance:** Flight Ops, `GET /api/flight_ops/<template>` for challenge 41
 - **Flag:** `NC3{den_der_læser_andres_ønsker_får_kun_bløde_pakker}`

@@ -4,7 +4,7 @@
 | --- | --- |
 | CTF | NC3CTF 2026 |
 | CTFd id | 20 |
-| Category | Web |
+| Category | Web (tag medium) |
 | Difficulty | medium |
 | Points | 1000 (dynamic) |
 | Flag | `NC3{pr0t0typ3_p0lluti0n_under_juletræet_giver_nissen_shell}` |

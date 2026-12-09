@@ -1,7 +1,7 @@
 # Den forbudte afdeling
 
 - **ID:** 42
-- **Category:** Kom godt i gang (static 40 points)
+- **Category:** Kom godt i gang (static 40 points) (tag web)
 - **Type:** web (path traversal)
 - **Instance:** Flight Ops, `GET /api/flight_ops/<template>` for challenge 42
 - **Flag:** `NC3{endnu_en_nissehue_til_samlingen}`

@@ -4,7 +4,7 @@
 | --- | --- |
 | CTF | NC3CTF 2026 |
 | CTFd id | 33 |
-| Category | OSINT / Web |
+| Category | OP REDNOSE — OSINT / Web (tag easy,web) |
 | Difficulty | medium |
 | Points | 1000 (dynamic) |
 | Flag | `NC3{jeg_skulle_spoerge_fra_en_ven}` |

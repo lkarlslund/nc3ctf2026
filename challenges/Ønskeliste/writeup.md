@@ -4,7 +4,7 @@
 | --- | --- |
 | CTF | NC3CTF 2026 |
 | CTFd id | 24 |
-| Category | Pwn |
+| Category | Pwn (tag medium) |
 | Difficulty | medium |
 | Points | 723 (dynamic, 1000 nominal) |
 | Flag | `NC3{giving_a_shell_keeps_santa_happy}` |

@@ -4,7 +4,7 @@
 | --- | --- |
 | CTF | NC3CTF 2026 |
 | CTFd id | 49 |
-| Category | Web |
+| Category | Web (tag hard) |
 | Points | 664 (dynamic at solve) |
 | Flag | `NC3{rasmus_koden_var_kun_hemmelig_for_browseren}` |
 

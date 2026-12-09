@@ -4,7 +4,7 @@
 | --- | --- |
 | CTF | NC3CTF 2026 |
 | CTFd id | 8 |
-| Category | Crypto |
+| Category | Crypto (tag hard) |
 | Difficulty | hard |
 | Points | 664 (dynamic, 1000 initial, 50 decay, 100 minimum) |
 | Flag | `NC3{n3mS1gn_v4r_lid7_f0r_n3m_4t_kn4kk3}` |

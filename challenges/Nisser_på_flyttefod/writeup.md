@@ -1,7 +1,7 @@
 # Nisser på flyttefod
 
 - **ID:** 48
-- **Category:** Kom godt i gang (static 35 points)
+- **Category:** Kom godt i gang (static 35 points) (tag osint)
 - **Type:** OSINT (Danish public registers)
 - **Instance:** Flight Ops, `GET /api/flight_ops/<template>` for challenge 48
 - **Flag:** `NC3{juleposten_fandt_endelig_hjem}`

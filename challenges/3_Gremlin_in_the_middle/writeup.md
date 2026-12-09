@@ -4,7 +4,7 @@
 | --- | --- |
 | CTF | NC3CTF 2026 |
 | CTFd id | 55 |
-| Category | OP OMSTILLING / OSINT + reversing |
+| Category | OP OMSTILLING / OSINT + reversing (tag medium,mobile) |
 | Points | 984 (dynamic at solve) |
 | Flag | `NC3{you_wouldnt_steal_an_auth_token}` |
 

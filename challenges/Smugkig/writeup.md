@@ -4,7 +4,7 @@
 | --- | --- |
 | CTF | NC3CTF 2026 |
 | CTFd id | 15 |
-| Category | Forensics |
+| Category | Forensics (tag easy) |
 | Difficulty | easy |
 | Points | 100 (nominal), 966 dynamic at solve time |
 | Flag | `NC3{lige_hvad_jeg_ønskede_mig}` — read off the top face 2026-12-09 |

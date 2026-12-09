@@ -4,7 +4,7 @@
 | --- | --- |
 | CTF | NC3CTF 2026 |
 | CTFd id | 25 |
-| Category | Pwn |
+| Category | Pwn (tag hard) |
 | Difficulty | hard |
 | Points | 834 (dynamic, first 10 solves) |
 | Flag | `NC3{en_dygtig_aeggejaeger_finder_sin_gave_paa_heapen}` |

@@ -4,7 +4,7 @@
 | --- | --- |
 | CTF | NC3CTF 2026 |
 | CTFd id | 30 |
-| Category | OSINT / Reversing |
+| Category | OP REDNOSE — OSINT / Reversing (tag medium,reversing,malware) |
 | Difficulty | medium |
 | Points | 1000 (dynamic) |
 | Flag | `NC3{slaedens_rute_stod_i_konfigurationen}` |

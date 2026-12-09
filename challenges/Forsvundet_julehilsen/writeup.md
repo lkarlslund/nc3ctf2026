@@ -1,7 +1,7 @@
 # Forsvundet julehilsen
 
 - **ID:** 46
-- **Category:** Kom godt i gang (static 30 points)
+- **Category:** Kom godt i gang (static 30 points) (tag forensics)
 - **Type:** forensics (packet capture)
 - **Files:** `raw/forensics_forsvundet-julehilsen.zip` → `work/forensics_forsvundet-julehilsen/julepost.pcap`
 - **Flag:** `NC3{stadig_bedre_end_IPoAC}`

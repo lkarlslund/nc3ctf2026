@@ -4,7 +4,7 @@
 | --- | --- |
 | CTF | NC3CTF 2026 |
 | CTFd id | 28 |
-| Category | OSINT |
+| Category | OP REDNOSE — OSINT (tag medium,osint) |
 | Difficulty | medium |
 | Points | 781 (dynamic) |
 | Flag | `NC3{never_use_a_fork_for_risengrød}` |
