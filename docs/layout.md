@@ -16,6 +16,7 @@ Every convention below exists because of a constraint that showed up during the 
 ```
 .env                     session cookie and ids (gitignored)
 .env.example             the keys the CLI reads
+images/scoreboard.png    the final board: top-ten chart over the standings
 cmd/                     shared Go tools, one module each: ctf (platform client),
                          probe (HTTP path scanner, builds to bin/pathscan),
                          talk (TLS line client), nissehemmeligt (challenge 52 solver)

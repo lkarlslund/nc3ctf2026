@@ -9,6 +9,13 @@ instead of in the browser.
 2026. We stopped at 48 on purpose: the three left open were the three rarest solves in the whole
 field, and top three was out of reach regardless.
 
+![The final scoreboard: a top-ten score chart above the standings, with Crackerjacks at place 20 on 4,740 points and eleven teams tied at the top on 5,912](images/scoreboard.png)
+
+*The board as it stood on 15 December. Eleven teams sit level at 5,912, which is exactly 1,172
+points above us — the same 1,172 the three open challenges are worth together. The chart shows
+our score climbing in steps as each flag landed; the plateaus are the hours spent on challenges
+that did not fall.*
+
 ## 17 first bloods
 
 We were the first team to solve seventeen of the 51 challenges, ahead of 254 others. Ten of them

@@ -19,6 +19,11 @@ so the gap to the top was 1,172 points — which is precisely what the three ope
 worth together, and not a point more. [bloods.md](bloods.md) has the full first-blood list and
 the data behind every number here.
 
+![The final scoreboard](../images/scoreboard.png)
+
+The screenshot is the same reading in picture form: eleven teams level at 5,912, us at place 20
+on 4,740, and the score chart above showing each flag landing as a step.
+
 ## The 17 first bloods
 
 We were the first team to solve seventeen of the 51 challenges. [bloods.md](bloods.md) lists all
