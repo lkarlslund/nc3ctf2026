@@ -94,6 +94,70 @@ the `csrfNonce` value out of the home page HTML and sends it on the POST.
 Submit a flag only when the user asks for it. A tool that recovers a flag should report it and
 leave the submission to the user, rather than posting it on its own.
 
+## The loop
+
+Every challenge goes through the same seven steps. The order matters, because two of them are
+cheap gates that stop expensive work: the artifact search before the instance, and the flag
+already-held check before either.
+
+```mermaid
+flowchart TD
+    GET["1. Get the challenge list<br/>bin/ctf challenges"]
+    TRIAGE{"2. Triage<br/>category, value, what the artifact is"}
+    FILES["3. Download artifacts<br/>bin/ctf files &lt;id&gt;"]
+    KNOWN{"Flag already in our notes?"}
+    INST["4. Start an instance, if the challenge has one<br/>bin/ctf instance &lt;id&gt; create"]
+    SOLVE["5. Solve: unpack, carve, decompile, probe<br/>the challenge's own tools under tools/"]
+    FLAG["6. Submit<br/>bin/ctf submit &lt;id&gt; &lt;flag&gt;"]
+    WU["7. Write it up<br/>writeup.md, plus notes.md for the working record"]
+    TRACK["challenges.md: move the row to Done,<br/>record the flag and the route"]
+
+    GET --> TRIAGE
+    TRIAGE -->|"cheap and static: do it now"| FILES
+    TRIAGE -->|"needs an instance, or expensive"| WAIT["queue it,<br/>come back when a slot frees"]
+    FILES --> KNOWN
+    KNOWN -->|"yes: confirm, then submit"| FLAG
+    KNOWN -->|no| INST
+    INST --> SOLVE
+    SOLVE -->|"no flag yet"| SOLVE
+    SOLVE -->|flag found| FLAG
+    FLAG --> WU
+    WU --> TRACK
+    TRACK -->|"next challenge"| TRIAGE
+```
+
+Three details that are easy to get wrong:
+
+- **Triage before download.** `bin/ctf challenges` prints the category, the value and the tags,
+  and the tags say what the artifact is: `pcap`, `stego`, `reversing`, `malware`, `web`. A
+  static-point "Kom godt i gang" challenge is usually minutes; a dynamic 1000-nominal one with a
+  25 MB image is hours. Sorting by that first is the whole strategy, because points decay per
+  solve.
+- **Check the flags we hold before solving.** The grep under *Flags we already have* finds
+  68 strings in the notes. A flag found there is already accounted for, so re-deriving it is
+  confirmation rather than progress.
+- **Instances expire about an hour after `create`.** Flight Ops allows six live ones, so a
+  seventh `create` answers `409 MaxChallengesError` until one is terminated. `extend` renews
+  before a long run, and challenges that share a deployment id are covered by one instance.
+
+The writeup is the last step and the one that outlives the solve. It records the flag, the
+premise, the artifact, the route that worked, the decoys, and what mattered. Where the answer is
+a call chain rather than a single finding, the working record carries a mermaid map of it; see
+`challenges/Nissernes_Trykkeri_Del_1_Mester_koden/notes.md` for the example.
+
+## How the repo is shaped
+
+Every convention below exists because of a constraint that showed up during the event.
+
+| What | Why it is this way |
+| --- | --- |
+| Every tool is Go, standard library only, one module per tool | No module downloads, so a fresh clone builds with `GOPROXY=off`. Danish letters in folder names are why each tool needs its own `go.mod` |
+| Raw bytes are archived, then parsed offline | A scrape or a download is expensive to repeat and cheap to keep. `raw/` holds the archives, `work/` the unpacked scratch, and `tools/sweeps/` the result dumps a writeup cites |
+| Notes are the working record, writeups the finished account | A long investigation produces dozens of dead ends. `notes.md` keeps them so a later pass does not repeat one; `writeup.md` keeps only what mattered |
+| Flags are checked against the notes before any solve | 68 strings are already held, and re-deriving one proves nothing |
+| Ghidra runs as a persistent service, not a fresh instance per binary | Imports, renames and comments persist across a session. The `ghidra-re-api` skill in `~/github-repos/my-dotfiles` owns it |
+| The path scanner and the TLS line client are shared, not per challenge | Two challenges needing the same tool is the signal to promote it into `cmd/` |
+
 ## Shared tools in cmd/
 
 Four programs live in `cmd/`: three shared by more than one challenge, plus the Nissehemmeligt
@@ -162,7 +226,15 @@ only lists flags that can be confused with a flag from another challenge.
 | --- | --- |
 | `NC3{3n_stille_updat3_sladr3r_0m_adm1n_t0k3n}` | 4 Santa Claude 1: System-prompten. It is the secret system prompt that `/admin` renders from `flag.txt` on the Santa Claude instance, and challenge 2 shares the instance, where `webapp` can read `/app/flag.txt` — the same string. Challenge 5's flag is different and comes from `/root/flag.txt` |
 
-## Tooling
+## Tools on this machine
+
+The models run locally on a Quench6K backend: **Qwen 3.8 Flash Next 125B** for the main work
+and **Qwen 4 35B** for the lighter passes. The challenge artifacts never leave the machine, so
+the CTF's own data stays private.
+
+Nothing in the repo calls a model over the network at solve time; the reasoning happens here
+and the repo holds what it produced. See *How the repo is shaped* above for the conventions
+that follow from that.
 
 Already installed: ghidra, radare2, binwalk, gdb, tshark, hashcat, zbarimg, openssl, jq, socat,
 netcat, 7z, xxd, strings, file, python3.
