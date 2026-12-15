@@ -40,11 +40,11 @@ flowchart TD
 
 ## Why the shape is a spiral
 
-The pass loop is the part a pipeline diagram hides. Trykkeri Del 1 took eleven passes across
-three days before it solved; Den gode gamle web server took 39 commits without solving. Each
-pass ruled something out and recorded it, which is what the next pass stood on. That is why
-"park it in In progress" is a first-class outcome rather than a failure: three challenges sit
-there with the blocker stated.
+The pass loop is the part a pipeline diagram hides. Trykkeri Del 1 ran seventeen numbered passes
+between 2 and 6 December before it solved; Den gode gamle web server took 37 commits on 3 December
+alone without solving. Each pass ruled something out and recorded it, which is what the next pass
+stood on. That is why "park it in In progress" is a first-class outcome rather than a failure:
+three challenges sit there with the blocker stated.
 
 `notes.md` is not a step, it is a lane. It starts at the first probe and every pass on the
 challenge appends to it. Only `writeup.md` waits for the solve. That is why the three In
