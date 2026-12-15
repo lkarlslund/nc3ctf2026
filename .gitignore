@@ -25,4 +25,16 @@ challenges/*/tools/python/*
 !challenges/*/tools/python/*.py
 !challenges/*/tools/python/*.md
 
+# A built Go binary lands next to its source when the module is built in place,
+# which is deeper than the root bin/ rule reaches.
+challenges/**/tools/go/*/*
+!challenges/**/tools/go/*/*.go
+!challenges/**/tools/go/*/go.mod
+!challenges/**/tools/go/*/*.md
+challenges/**/solver/*/*
+!challenges/**/solver/*/*.go
+!challenges/**/solver/*/go.mod
+!challenges/**/solver/*/*.md
+!challenges/**/solver/*/*.sh
+
 .chroma/
