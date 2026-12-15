@@ -363,11 +363,108 @@ func (c *client) instance(id, action string) error {
 	return nil
 }
 
+// solveEntry is one row of /api/v1/challenges/<id>/solves, oldest first.
+type solveEntry struct {
+	AccountID  int    `json:"account_id"`
+	Name       string `json:"name"`
+	Date       string `json:"date"`
+	AccountURL string `json:"account_url"`
+}
+
+// ourPlace is where we landed on one challenge.
+type ourPlace struct {
+	ID       int
+	Name     string
+	Category string
+	Place    int
+	Of       int
+	Date     string
+}
+
+// bloods fetches the solve order of every challenge and reports which ones we
+// took first. The order is the only place CTFd exposes a first blood: the
+// challenge record itself carries no ordering.
+func (c *client) bloods() error {
+	d, err := c.getJSON("/api/v1/challenges")
+	if err != nil {
+		return err
+	}
+	var list []struct {
+		ID       int    `json:"id"`
+		Name     string `json:"name"`
+		Category string `json:"category"`
+		Value    int    `json:"value"`
+		Solved   bool   `json:"solved_by_me"`
+	}
+	if err := json.Unmarshal(d, &list); err != nil {
+		return err
+	}
+
+	team := teamID(c)
+	var firsts []ourPlace
+	var rest []ourPlace
+	total := 0
+	for _, ch := range list {
+		id := strconv.Itoa(ch.ID)
+		raw, err := c.getJSON("/api/v1/challenges/" + id + "/solves")
+		if err != nil {
+			return fmt.Errorf("challenge %s: %w", id, err)
+		}
+		var order []solveEntry
+		if err := json.Unmarshal(raw, &order); err != nil {
+			return fmt.Errorf("challenge %s: %w", id, err)
+		}
+		total += len(order)
+		for i, s := range order {
+			if s.AccountID != team {
+				continue
+			}
+			p := ourPlace{ID: ch.ID, Name: ch.Name, Category: ch.Category,
+				Place: i + 1, Of: len(order), Date: s.Date}
+			if i == 0 {
+				firsts = append(firsts, p)
+			} else {
+				rest = append(rest, p)
+			}
+			break
+		}
+	}
+
+	fmt.Printf("first bloods: %d of %d challenges, %d solves across the field\n\n",
+		len(firsts), len(list), total)
+	for _, p := range firsts {
+		fmt.Printf("  #%d %-44s %-18s %s (%d teams solved it)\n",
+			p.ID, p.Name, p.Category, p.Date[:16]+"Z", p.Of)
+	}
+	fmt.Printf("\nother solves, with our place on each:\n")
+	for _, p := range rest {
+		fmt.Printf("  #%d %-44s place %d of %d  %s\n",
+			p.ID, p.Name, p.Place, p.Of, p.Date[:16]+"Z")
+	}
+	return nil
+}
+
+// teamID resolves our team once per run, since every challenge solve list is
+// matched against it.
+func teamID(c *client) int {
+	d, err := c.getJSON("/api/v1/users/me")
+	if err != nil {
+		return 0
+	}
+	var me struct {
+		TeamID *int `json:"team_id"`
+	}
+	if err := json.Unmarshal(d, &me); err != nil || me.TeamID == nil {
+		return 0
+	}
+	return *me.TeamID
+}
+
 func run() error {
 	c := newClient()
 	args := os.Args[1:]
 	if len(args) == 0 {
-		return fmt.Errorf("usage: ctf <whoami|scoreboard|challenges|challenge|files|hints|submit|api>")
+		return fmt.Errorf("usage: ctf <whoami|scoreboard|challenges|challenge|files|hints|submit|bloods|api>")
 	}
 	cmd, rest := args[0], args[1:]
 	switch cmd {
@@ -457,6 +554,8 @@ func run() error {
 			return fmt.Errorf("usage: ctf submit <id> <flag>")
 		}
 		return c.submit(rest[0], rest[1])
+	case "bloods":
+		return c.bloods()
 	case "api":
 		if len(rest) < 1 {
 			return fmt.Errorf("usage: ctf api <path>")

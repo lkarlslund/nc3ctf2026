@@ -5,7 +5,7 @@
 **Format:** `NC3{...}`
 **Refresh:** `set -a && . ./.env && set +a && ./bin/ctf api /api/v1/challenges | jq -r '.[] | [(.id|tostring),(.solved_by_me|tostring),.name] | @tsv'`
 
-**Score:** 51 challenges, 48 solved, 20th of 254 teams on 4,754 points. The three open rows are the three rarest solves in the field and the event ended with them open; [docs/result.md](docs/result.md) explains why we stopped at 48.
+**Score:** 51 challenges, 48 solved, 20th of 254 teams. The three open rows are the three rarest solves in the field and the event ended with them open; [docs/result.md](docs/result.md) explains why we stopped at 48, and [docs/bloods.md](docs/bloods.md) lists the 17 first bloods.
 
 **Pts column:** the challenge's *original* value, not its current one. CTFd decays a dynamic challenge as other teams solve it, so the same row would read differently every day. A dynamic challenge is marked `1000 nominal`, which is its `initial` field; a static one shows its fixed value with no marker. The live values of the three open challenges are in the In progress table's own text, and `./bin/ctf challenges` prints whatever CTFd holds today.
 

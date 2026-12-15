@@ -1,0 +1,932 @@
+[
+  {
+    "id": 9,
+    "type": "standard",
+    "name": "Start her",
+    "value": 10,
+    "position": 0,
+    "solves": 249,
+    "solved_by_me": true,
+    "category": "Kom godt i gang",
+    "tags": [
+      {
+        "value": "intro"
+      }
+    ],
+    "template": "/plugins/challenges/assets/view.html",
+    "script": "/plugins/challenges/assets/view.js"
+  },
+  {
+    "id": 10,
+    "type": "standard",
+    "name": "Discord",
+    "value": 15,
+    "position": 0,
+    "solves": 177,
+    "solved_by_me": true,
+    "category": "Kom godt i gang",
+    "tags": [
+      {
+        "value": "intro"
+      }
+    ],
+    "template": "/plugins/challenges/assets/view.html",
+    "script": "/plugins/challenges/assets/view.js"
+  },
+  {
+    "id": 12,
+    "type": "standard",
+    "name": "Julekanin",
+    "value": 20,
+    "position": 0,
+    "solves": 196,
+    "solved_by_me": true,
+    "category": "Kom godt i gang",
+    "tags": [
+      {
+        "value": "forensics"
+      }
+    ],
+    "template": "/plugins/challenges/assets/view.html",
+    "script": "/plugins/challenges/assets/view.js"
+  },
+  {
+    "id": 13,
+    "type": "standard",
+    "name": "Ekstra Mange Lag: Intro",
+    "value": 20,
+    "position": 0,
+    "solves": 205,
+    "solved_by_me": true,
+    "category": "Kom godt i gang",
+    "tags": [
+      {
+        "value": "forensics"
+      }
+    ],
+    "template": "/plugins/challenges/assets/view.html",
+    "script": "/plugins/challenges/assets/view.js"
+  },
+  {
+    "id": 14,
+    "type": "standard",
+    "name": "Ekstra Mange Lag: Godt Begyndt",
+    "value": 25,
+    "position": 0,
+    "solves": 184,
+    "solved_by_me": true,
+    "category": "Kom godt i gang",
+    "tags": [
+      {
+        "value": "forensics"
+      }
+    ],
+    "template": "/plugins/challenges/assets/view.html",
+    "script": "/plugins/challenges/assets/view.js"
+  },
+  {
+    "id": 36,
+    "type": "standard",
+    "name": "Pyntet julebrev",
+    "value": 25,
+    "position": 0,
+    "solves": 185,
+    "solved_by_me": true,
+    "category": "Kom godt i gang",
+    "tags": [
+      {
+        "value": "crypto"
+      }
+    ],
+    "template": "/plugins/challenges/assets/view.html",
+    "script": "/plugins/challenges/assets/view.js"
+  },
+  {
+    "id": 40,
+    "type": "flightops",
+    "name": "Receptionissen",
+    "value": 30,
+    "position": 0,
+    "solves": 156,
+    "solved_by_me": true,
+    "category": "Kom godt i gang",
+    "tags": [
+      {
+        "value": "intro"
+      }
+    ],
+    "template": "/plugins/flight-ops-plugin/assets/view.html",
+    "script": "/plugins/flight-ops-plugin/assets/view.js"
+  },
+  {
+    "id": 41,
+    "type": "flightops",
+    "name": "Digital Julepost",
+    "value": 30,
+    "position": 0,
+    "solves": 166,
+    "solved_by_me": true,
+    "category": "Kom godt i gang",
+    "tags": [
+      {
+        "value": "web"
+      }
+    ],
+    "template": "/plugins/flight-ops-plugin/assets/view.html",
+    "script": "/plugins/flight-ops-plugin/assets/view.js"
+  },
+  {
+    "id": 46,
+    "type": "standard",
+    "name": "Forsvundet julehilsen",
+    "value": 30,
+    "position": 0,
+    "solves": 160,
+    "solved_by_me": true,
+    "category": "Kom godt i gang",
+    "tags": [
+      {
+        "value": "forensics"
+      }
+    ],
+    "template": "/plugins/challenges/assets/view.html",
+    "script": "/plugins/challenges/assets/view.js"
+  },
+  {
+    "id": 38,
+    "type": "standard",
+    "name": "Et spadestik dybere",
+    "value": 35,
+    "position": 0,
+    "solves": 140,
+    "solved_by_me": true,
+    "category": "Kom godt i gang",
+    "tags": [
+      {
+        "value": "forensics"
+      }
+    ],
+    "template": "/plugins/challenges/assets/view.html",
+    "script": "/plugins/challenges/assets/view.js"
+  },
+  {
+    "id": 43,
+    "type": "flightops",
+    "name": "Julemarked",
+    "value": 35,
+    "position": 0,
+    "solves": 134,
+    "solved_by_me": true,
+    "category": "Kom godt i gang",
+    "tags": [
+      {
+        "value": "pwn"
+      }
+    ],
+    "template": "/plugins/flight-ops-plugin/assets/view.html",
+    "script": "/plugins/flight-ops-plugin/assets/view.js"
+  },
+  {
+    "id": 47,
+    "type": "standard",
+    "name": "Certificeret artig",
+    "value": 35,
+    "position": 0,
+    "solves": 143,
+    "solved_by_me": true,
+    "category": "Kom godt i gang",
+    "tags": [
+      {
+        "value": "reversing"
+      }
+    ],
+    "template": "/plugins/challenges/assets/view.html",
+    "script": "/plugins/challenges/assets/view.js"
+  },
+  {
+    "id": 48,
+    "type": "flightops",
+    "name": "Nisser p\u00e5 flyttefod",
+    "value": 35,
+    "position": 0,
+    "solves": 133,
+    "solved_by_me": true,
+    "category": "Kom godt i gang",
+    "tags": [
+      {
+        "value": "osint"
+      }
+    ],
+    "template": "/plugins/flight-ops-plugin/assets/view.html",
+    "script": "/plugins/flight-ops-plugin/assets/view.js"
+  },
+  {
+    "id": 51,
+    "type": "standard",
+    "name": "Ekstra Mange Lag: 1000 ord",
+    "value": 35,
+    "position": 0,
+    "solves": 98,
+    "solved_by_me": true,
+    "category": "Kom godt i gang",
+    "tags": [
+      {
+        "value": "forensics"
+      }
+    ],
+    "template": "/plugins/challenges/assets/view.html",
+    "script": "/plugins/challenges/assets/view.js"
+  },
+  {
+    "id": 37,
+    "type": "standard",
+    "name": "Fem gyldne ringe",
+    "value": 40,
+    "position": 0,
+    "solves": 136,
+    "solved_by_me": true,
+    "category": "Kom godt i gang",
+    "tags": [
+      {
+        "value": "crypto"
+      }
+    ],
+    "template": "/plugins/challenges/assets/view.html",
+    "script": "/plugins/challenges/assets/view.js"
+  },
+  {
+    "id": 42,
+    "type": "flightops",
+    "name": "Den forbudte afdeling",
+    "value": 40,
+    "position": 0,
+    "solves": 126,
+    "solved_by_me": true,
+    "category": "Kom godt i gang",
+    "tags": [
+      {
+        "value": "web"
+      }
+    ],
+    "template": "/plugins/flight-ops-plugin/assets/view.html",
+    "script": "/plugins/flight-ops-plugin/assets/view.js"
+  },
+  {
+    "id": 44,
+    "type": "flightops",
+    "name": "Et tungt ansvar",
+    "value": 50,
+    "position": 0,
+    "solves": 113,
+    "solved_by_me": true,
+    "category": "Kom godt i gang",
+    "tags": [
+      {
+        "value": "pwn"
+      }
+    ],
+    "template": "/plugins/flight-ops-plugin/assets/view.html",
+    "script": "/plugins/flight-ops-plugin/assets/view.js"
+  },
+  {
+    "id": 4,
+    "type": "flightops",
+    "name": "Santa Claude 1: System-prompten",
+    "value": 100,
+    "position": 0,
+    "solves": 75,
+    "solved_by_me": true,
+    "category": "Boot2root",
+    "tags": [
+      {
+        "value": "medium"
+      }
+    ],
+    "template": "/plugins/flight-ops-plugin/assets/view.html",
+    "script": "/plugins/flight-ops-plugin/assets/view.js"
+  },
+  {
+    "id": 6,
+    "type": "flightops",
+    "name": "PostNordpolen 2: Skriv under her",
+    "value": 100,
+    "position": 0,
+    "solves": 65,
+    "solved_by_me": true,
+    "category": "Crypto",
+    "tags": [
+      {
+        "value": "medium"
+      }
+    ],
+    "template": "/plugins/flight-ops-plugin/assets/view.html",
+    "script": "/plugins/flight-ops-plugin/assets/view.js"
+  },
+  {
+    "id": 15,
+    "type": "dynamic",
+    "name": "Smugkig",
+    "value": 100,
+    "position": 0,
+    "solves": 125,
+    "solved_by_me": true,
+    "category": "Forensics",
+    "tags": [
+      {
+        "value": "easy"
+      }
+    ],
+    "template": "/plugins/dynamic_challenges/assets/view.html",
+    "script": "/plugins/dynamic_challenges/assets/view.js"
+  },
+  {
+    "id": 17,
+    "type": "flightops",
+    "name": "PostNordpolen 1: Hentekoder",
+    "value": 100,
+    "position": 0,
+    "solves": 85,
+    "solved_by_me": true,
+    "category": "Forensics",
+    "tags": [
+      {
+        "value": "medium"
+      }
+    ],
+    "template": "/plugins/flight-ops-plugin/assets/view.html",
+    "script": "/plugins/flight-ops-plugin/assets/view.js"
+  },
+  {
+    "id": 18,
+    "type": "dynamic",
+    "name": "St\u00f8vledans",
+    "value": 100,
+    "position": 0,
+    "solves": 89,
+    "solved_by_me": true,
+    "category": "Forensics",
+    "tags": [
+      {
+        "value": "hard"
+      }
+    ],
+    "template": "/plugins/dynamic_challenges/assets/view.html",
+    "script": "/plugins/dynamic_challenges/assets/view.js"
+  },
+  {
+    "id": 19,
+    "type": "flightops",
+    "name": "\u00d8nskeseddel-Portalen 1: Kontrolrummet",
+    "value": 100,
+    "position": 0,
+    "solves": 94,
+    "solved_by_me": true,
+    "category": "Web",
+    "tags": [
+      {
+        "value": "medium"
+      }
+    ],
+    "template": "/plugins/flight-ops-plugin/assets/view.html",
+    "script": "/plugins/flight-ops-plugin/assets/view.js"
+  },
+  {
+    "id": 20,
+    "type": "flightops",
+    "name": "\u00d8nskeseddel-Portalen 2: Indpakningsmaskinen",
+    "value": 100,
+    "position": 0,
+    "solves": 74,
+    "solved_by_me": true,
+    "category": "Web",
+    "tags": [
+      {
+        "value": "medium"
+      }
+    ],
+    "template": "/plugins/flight-ops-plugin/assets/view.html",
+    "script": "/plugins/flight-ops-plugin/assets/view.js"
+  },
+  {
+    "id": 21,
+    "type": "dynamic",
+    "name": "Nissepost 1: Hvert sekund t\u00e6ller",
+    "value": 100,
+    "position": 0,
+    "solves": 67,
+    "solved_by_me": true,
+    "category": "Reversing",
+    "tags": [
+      {
+        "value": "medium"
+      }
+    ],
+    "template": "/plugins/dynamic_challenges/assets/view.html",
+    "script": "/plugins/dynamic_challenges/assets/view.js"
+  },
+  {
+    "id": 24,
+    "type": "flightops",
+    "name": "\u00d8nskeliste",
+    "value": 100,
+    "position": 0,
+    "solves": 51,
+    "solved_by_me": true,
+    "category": "Pwn",
+    "tags": [
+      {
+        "value": "medium"
+      }
+    ],
+    "template": "/plugins/flight-ops-plugin/assets/view.html",
+    "script": "/plugins/flight-ops-plugin/assets/view.js"
+  },
+  {
+    "id": 27,
+    "type": "flightops",
+    "name": "1: Kun for de artige",
+    "value": 100,
+    "position": 0,
+    "solves": 100,
+    "solved_by_me": true,
+    "category": "OP REDNOSE",
+    "tags": [
+      {
+        "value": "easy"
+      },
+      {
+        "value": "web"
+      }
+    ],
+    "template": "/plugins/flight-ops-plugin/assets/view.html",
+    "script": "/plugins/flight-ops-plugin/assets/view.js"
+  },
+  {
+    "id": 28,
+    "type": "flightops",
+    "name": "2: P\u00e5 den gr\u00f8nne gren",
+    "value": 100,
+    "position": 0,
+    "solves": 77,
+    "solved_by_me": true,
+    "category": "OP REDNOSE",
+    "tags": [
+      {
+        "value": "medium"
+      },
+      {
+        "value": "osint"
+      }
+    ],
+    "template": "/plugins/flight-ops-plugin/assets/view.html",
+    "script": "/plugins/flight-ops-plugin/assets/view.js"
+  },
+  {
+    "id": 30,
+    "type": "dynamic",
+    "name": "4: Det er det indre, der t\u00e6ller",
+    "value": 100,
+    "position": 0,
+    "solves": 69,
+    "solved_by_me": true,
+    "category": "OP REDNOSE",
+    "tags": [
+      {
+        "value": "medium"
+      },
+      {
+        "value": "reversing"
+      },
+      {
+        "value": "malware"
+      }
+    ],
+    "template": "/plugins/dynamic_challenges/assets/view.html",
+    "script": "/plugins/dynamic_challenges/assets/view.js"
+  },
+  {
+    "id": 33,
+    "type": "flightops",
+    "name": "5: Rensdyr i f\u00e5rekl\u00e6der",
+    "value": 100,
+    "position": 0,
+    "solves": 57,
+    "solved_by_me": true,
+    "category": "OP REDNOSE",
+    "tags": [
+      {
+        "value": "easy"
+      },
+      {
+        "value": "web"
+      }
+    ],
+    "template": "/plugins/flight-ops-plugin/assets/view.html",
+    "script": "/plugins/flight-ops-plugin/assets/view.js"
+  },
+  {
+    "id": 34,
+    "type": "flightops",
+    "name": "6: Nisser uden gr\u00e6nser",
+    "value": 100,
+    "position": 0,
+    "solves": 55,
+    "solved_by_me": true,
+    "category": "OP REDNOSE",
+    "tags": [
+      {
+        "value": "medium"
+      },
+      {
+        "value": "forensics"
+      }
+    ],
+    "template": "/plugins/flight-ops-plugin/assets/view.html",
+    "script": "/plugins/flight-ops-plugin/assets/view.js"
+  },
+  {
+    "id": 35,
+    "type": "flightops",
+    "name": "7: Rootolphs sidste kanetur",
+    "value": 100,
+    "position": 0,
+    "solves": 52,
+    "solved_by_me": true,
+    "category": "OP REDNOSE",
+    "tags": [
+      {
+        "value": "medium"
+      },
+      {
+        "value": "web"
+      },
+      {
+        "value": "boot2root"
+      }
+    ],
+    "template": "/plugins/flight-ops-plugin/assets/view.html",
+    "script": "/plugins/flight-ops-plugin/assets/view.js"
+  },
+  {
+    "id": 5,
+    "type": "flightops",
+    "name": "Santa Claude 2: Prosit",
+    "value": 108,
+    "position": 0,
+    "solves": 48,
+    "solved_by_me": true,
+    "category": "Boot2root",
+    "tags": [
+      {
+        "value": "medium"
+      }
+    ],
+    "template": "/plugins/flight-ops-plugin/assets/view.html",
+    "script": "/plugins/flight-ops-plugin/assets/view.js"
+  },
+  {
+    "id": 29,
+    "type": "dynamic",
+    "name": "3: Kagekrummer",
+    "value": 108,
+    "position": 0,
+    "solves": 48,
+    "solved_by_me": true,
+    "category": "OP REDNOSE",
+    "tags": [
+      {
+        "value": "easy"
+      },
+      {
+        "value": "osint"
+      }
+    ],
+    "template": "/plugins/dynamic_challenges/assets/view.html",
+    "script": "/plugins/dynamic_challenges/assets/view.js"
+  },
+  {
+    "id": 7,
+    "type": "flightops",
+    "name": "PostNordpolen 3: Sikkerhed > B\u00e6redygtighed",
+    "value": 112,
+    "position": 0,
+    "solves": 47,
+    "solved_by_me": true,
+    "category": "Crypto",
+    "tags": [
+      {
+        "value": "hard"
+      }
+    ],
+    "template": "/plugins/flight-ops-plugin/assets/view.html",
+    "script": "/plugins/flight-ops-plugin/assets/view.js"
+  },
+  {
+    "id": 54,
+    "type": "flightops",
+    "name": "2: Banke banke p\u00e5",
+    "value": 112,
+    "position": 0,
+    "solves": 47,
+    "solved_by_me": true,
+    "category": "OP OMSTILLING",
+    "tags": [
+      {
+        "value": "easy"
+      },
+      {
+        "value": "web"
+      }
+    ],
+    "template": "/plugins/flight-ops-plugin/assets/view.html",
+    "script": "/plugins/flight-ops-plugin/assets/view.js"
+  },
+  {
+    "id": 57,
+    "type": "flightops",
+    "name": "4: Hjem til jul",
+    "value": 116,
+    "position": 0,
+    "solves": 46,
+    "solved_by_me": true,
+    "category": "OP OMSTILLING",
+    "tags": [
+      {
+        "value": "easy"
+      },
+      {
+        "value": "cti"
+      }
+    ],
+    "template": "/plugins/flight-ops-plugin/assets/view.html",
+    "script": "/plugins/flight-ops-plugin/assets/view.js"
+  },
+  {
+    "id": 53,
+    "type": "flightops",
+    "name": "1: Lokkemad",
+    "value": 125,
+    "position": 0,
+    "solves": 44,
+    "solved_by_me": false,
+    "category": "OP OMSTILLING",
+    "tags": [
+      {
+        "value": "medium"
+      }
+    ],
+    "template": "/plugins/flight-ops-plugin/assets/view.html",
+    "script": "/plugins/flight-ops-plugin/assets/view.js"
+  },
+  {
+    "id": 49,
+    "type": "flightops",
+    "name": "\ud83c\udf84 Nissernes Trykkeri \ud83c\udf84 - Del 1: Mester-koden",
+    "value": 142,
+    "position": 0,
+    "solves": 41,
+    "solved_by_me": true,
+    "category": "Web",
+    "tags": [
+      {
+        "value": "hard"
+      }
+    ],
+    "template": "/plugins/flight-ops-plugin/assets/view.html",
+    "script": "/plugins/flight-ops-plugin/assets/view.js"
+  },
+  {
+    "id": 2,
+    "type": "flightops",
+    "name": "Offensiv julelogistik 1: Eksamen",
+    "value": 150,
+    "position": 0,
+    "solves": 40,
+    "solved_by_me": true,
+    "category": "Boot2root",
+    "tags": [
+      {
+        "value": "medium"
+      },
+      {
+        "value": "malware"
+      }
+    ],
+    "template": "/plugins/flight-ops-plugin/assets/view.html",
+    "script": "/plugins/flight-ops-plugin/assets/view.js"
+  },
+  {
+    "id": 50,
+    "type": "flightops",
+    "name": "\ud83c\udf84 Nissernes Trykkeri \ud83c\udf84 - Del 2: Server-adgang",
+    "value": 166,
+    "position": 0,
+    "solves": 38,
+    "solved_by_me": true,
+    "category": "Web",
+    "tags": [
+      {
+        "value": "hard"
+      }
+    ],
+    "template": "/plugins/flight-ops-plugin/assets/view.html",
+    "script": "/plugins/flight-ops-plugin/assets/view.js"
+  },
+  {
+    "id": 22,
+    "type": "flightops",
+    "name": "Nissepost 2: Den glemte opdateringsfunktion",
+    "value": 176,
+    "position": 0,
+    "solves": 37,
+    "solved_by_me": true,
+    "category": "Reversing",
+    "tags": [
+      {
+        "value": "medium"
+      }
+    ],
+    "template": "/plugins/flight-ops-plugin/assets/view.html",
+    "script": "/plugins/flight-ops-plugin/assets/view.js"
+  },
+  {
+    "id": 25,
+    "type": "flightops",
+    "name": "Nordpolens \u00e6ggejagt",
+    "value": 176,
+    "position": 0,
+    "solves": 37,
+    "solved_by_me": true,
+    "category": "Pwn",
+    "tags": [
+      {
+        "value": "hard"
+      }
+    ],
+    "template": "/plugins/flight-ops-plugin/assets/view.html",
+    "script": "/plugins/flight-ops-plugin/assets/view.js"
+  },
+  {
+    "id": 45,
+    "type": "dynamic",
+    "name": "Strongbox 2.0",
+    "value": 176,
+    "position": 0,
+    "solves": 38,
+    "solved_by_me": true,
+    "category": "Misc",
+    "tags": [
+      {
+        "value": "insane"
+      },
+      {
+        "value": "hard"
+      },
+      {
+        "value": "medium"
+      },
+      {
+        "value": "easy"
+      },
+      {
+        "value": "stego"
+      },
+      {
+        "value": "puzzles"
+      }
+    ],
+    "template": "/plugins/dynamic_challenges/assets/view.html",
+    "script": "/plugins/dynamic_challenges/assets/view.js"
+  },
+  {
+    "id": 55,
+    "type": "flightops",
+    "name": "3: Gremlin in the middle",
+    "value": 176,
+    "position": 0,
+    "solves": 37,
+    "solved_by_me": true,
+    "category": "OP OMSTILLING",
+    "tags": [
+      {
+        "value": "medium"
+      },
+      {
+        "value": "mobile"
+      }
+    ],
+    "template": "/plugins/flight-ops-plugin/assets/view.html",
+    "script": "/plugins/flight-ops-plugin/assets/view.js"
+  },
+  {
+    "id": 8,
+    "type": "flightops",
+    "name": "Den svageste nisse i k\u00e6den",
+    "value": 210,
+    "position": 0,
+    "solves": 34,
+    "solved_by_me": true,
+    "category": "Crypto",
+    "tags": [
+      {
+        "value": "hard"
+      }
+    ],
+    "template": "/plugins/flight-ops-plugin/assets/view.html",
+    "script": "/plugins/flight-ops-plugin/assets/view.js"
+  },
+  {
+    "id": 11,
+    "type": "flightops",
+    "name": "Nissernes sikkerhedsscanner",
+    "value": 238,
+    "position": 0,
+    "solves": 32,
+    "solved_by_me": true,
+    "category": "Misc",
+    "tags": [
+      {
+        "value": "hard"
+      },
+      {
+        "value": "malware"
+      }
+    ],
+    "template": "/plugins/flight-ops-plugin/assets/view.html",
+    "script": "/plugins/flight-ops-plugin/assets/view.js"
+  },
+  {
+    "id": 3,
+    "type": "flightops",
+    "name": "Offensiv julelogistik 2: Gremlin i nissekl\u00e6der",
+    "value": 254,
+    "position": 0,
+    "solves": 31,
+    "solved_by_me": true,
+    "category": "Boot2root",
+    "tags": [
+      {
+        "value": "hard"
+      },
+      {
+        "value": "malware"
+      }
+    ],
+    "template": "/plugins/flight-ops-plugin/assets/view.html",
+    "script": "/plugins/flight-ops-plugin/assets/view.js"
+  },
+  {
+    "id": 23,
+    "type": "flightops",
+    "name": "Nissepost 3: CISO-nissens fix",
+    "value": 310,
+    "position": 0,
+    "solves": 28,
+    "solved_by_me": true,
+    "category": "Reversing",
+    "tags": [
+      {
+        "value": "hard"
+      }
+    ],
+    "template": "/plugins/flight-ops-plugin/assets/view.html",
+    "script": "/plugins/flight-ops-plugin/assets/view.js"
+  },
+  {
+    "id": 52,
+    "type": "dynamic",
+    "name": "Nissehemmeligt",
+    "value": 353,
+    "position": 0,
+    "solves": 26,
+    "solved_by_me": false,
+    "category": "Reversing",
+    "tags": [
+      {
+        "value": "insane"
+      },
+      {
+        "value": "cursed"
+      }
+    ],
+    "template": "/plugins/dynamic_challenges/assets/view.html",
+    "script": "/plugins/dynamic_challenges/assets/view.js"
+  },
+  {
+    "id": 26,
+    "type": "flightops",
+    "name": "Den gode gamle web server",
+    "value": 694,
+    "position": 0,
+    "solves": 14,
+    "solved_by_me": false,
+    "category": "Pwn",
+    "tags": [
+      {
+        "value": "hard"
+      }
+    ],
+    "template": "/plugins/flight-ops-plugin/assets/view.html",
+    "script": "/plugins/flight-ops-plugin/assets/view.js"
+  }
+]

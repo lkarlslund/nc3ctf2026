@@ -13,6 +13,7 @@ See [setup.md](setup.md) for getting the session cookie in place first.
 | `bin/ctf instance <id> [create\|extend\|terminate]` | Flight-ops container. With no action it reports the current state and the assigned host and port. Instances expire, so `extend` before a long run |
 | `bin/ctf submit <id> <flag>` | Post a flag |
 | `bin/ctf scoreboard` | Current standings |
+| `bin/ctf bloods` | Which challenges we took first, from the solve order of every challenge. Takes about 18 seconds, since it makes one call per challenge. See [bloods.md](bloods.md) |
 | `bin/ctf api <path>` | Any other `/api/v1` GET |
 
 ## Things worth knowing
@@ -36,3 +37,8 @@ submission to the user, rather than posting it on its own.
 
 **The hints endpoint answers 302.** Even with a valid session, so `hints` returns nothing on
 every challenge in this CTF. It is kept because another CTFd might publish hints.
+
+**`bloods` is slow on purpose.** It walks all 51 challenges and fetches each one's solve order,
+because CTFd has no endpoint that aggregates the ordering. Parallelising it would make it quick,
+but 18 seconds is short enough that the serial version was left alone. The team id is resolved
+once per run rather than per challenge; doing it inside the loop turned 18 seconds into 66.

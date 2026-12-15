@@ -2505,7 +2505,7 @@ The only behavioural gap left was the request *sequence*, which is what the next
 ## 02.12 17:04: request-sequence flags added to `dgwsleak`
 
 The Python tool does more than producer plus consumer, and the Go driver had been skipping parts of it.
-New flags, all in `challenges/Den_gode_gamle_web_server/tools/go/dgwsleak/main.go` (mirrored to `solver/dgwsleak.go`):
+New flags, all in `challenges/Den_gode_gamle_web_server/tools/go/dgwsleak/main.go` (mirrored to `solver/dgwsleak/main.go`):
 
 | Flag | Purpose |
 | --- | --- |
@@ -3170,7 +3170,7 @@ serialized session key and so sizes the chunk that reuses the freed slot). At
 |---|---|---|---|---|---|---|---|---|---|
 | result | LEAK | LEAK | LEAK | LEAK | near 48 | near 48 | near 48 | near 48 | LEAK |
 
-Mirrored into `solver/dgwsleak.go`.
+Mirrored into `solver/dgwsleak/main.go`.
 
 **Remote session-name length sweep is uninformative**: `-sname` lengths 8..40 all return
 200/200 and `cookie=0`, which only means the driver looked for the renamed cookie.
@@ -3256,7 +3256,7 @@ per cell, `-pairs 1`):
 | `-keepalive=false` (own connection per request) | huge 8..1020 | running |
 
 Two driver knobs added since the last note, both mirrored into
-`solver/dgwsleak.go`: `-fsize` and `-fname`, which size and name the `$_FILES` part of the
+`solver/dgwsleak/main.go`: `-fsize` and `-fname`, which size and name the `$_FILES` part of the
 producer. The page prints `fp as $fp`, so that upload's file pointer is live in the request,
 and its length is another allocation competing for the freed `arData` slot. Lab check at
 `-huge 1020`, `memory_limit 1024M`: every `-fsize` from 1 B to 4 MiB leaks identically
@@ -3294,7 +3294,7 @@ varied axis.
 `-ffile <path>` now reads the file part's bytes from a local file, and `fileBytes()` pads with
 `F` when `-fsize` exceeds the text, so one part can carry directives and size the heap at the
 same time. Added to `challenges/Den_gode_gamle_web_server/tools/go/dgwsleak/main.go` and mirrored to
-`challenges/Den_gode_gamle_web_server/solver/dgwsleak.go`.
+`challenges/Den_gode_gamle_web_server/solver/dgwsleak/main.go`.
 
 Measured with the corrected driver against the recreated instance:
 
@@ -3598,7 +3598,7 @@ per-request allocations that consume the freed slot before the next request read
 `dgwsleak` gained four flags that change what PHP allocates before the session is read: `-gn` and
 `-glen` add query-string parameters, which PHP parses into `$_GET`, and `-cn` and `-clen` add pairs
 to the `Cookie` header. The mirror at
-`challenges/Den_gode_gamle_web_server/solver/dgwsleak.go` is byte-identical to `challenges/Den_gode_gamle_web_server/tools/go/dgwsleak/main.go`.
+`challenges/Den_gode_gamle_web_server/solver/dgwsleak/main.go` was byte-identical to `challenges/Den_gode_gamle_web_server/tools/go/dgwsleak/main.go` at this point. The mirror has since gone stale: the tools copy grew `-ctdump`, `-ctmin`, `-rand` and `-seed`, taking it to 968 lines against the mirror's 751. **The tools copy is the one to build.** The mirror is kept because eight notes sections above cite it by path, and rewriting each would have hidden that the two diverged.
 
 **The lab responds to the query axis.** With `-huge 512 -n 841 -ulen 4096` fixed, the leak survives
 a wide region and fails outside it: `-gn 0` through `-gn 128` at `-glen 8` to `32` all print
@@ -3642,7 +3642,7 @@ it does not widen the leak.
 
 ## 124. Query-parameter axis, cookie-name knobs, and size-class flatness (2026-12-03 morning)
 
-New driver knobs in `challenges/Den_gode_gamle_web_server/tools/go/dgwsleak/main.go` (mirrored to `solver/dgwsleak.go`):
+New driver knobs in `challenges/Den_gode_gamle_web_server/tools/go/dgwsleak/main.go` (mirrored to `solver/dgwsleak/main.go`):
 
 * `-gn`/`-glen`: add `?k0=v0&…` filler query parameters.
 * `-cn`/`-clen`: add extra `k=v` pairs to the `Cookie` header.
@@ -4848,7 +4848,7 @@ word must point at `libphp.so`'s data page.
 
 ## 125. Structural axes, second pass: the leak follows the child, not the config (2026-12-03 15:30Z)
 
-Two new driver knobs, both mirrored into `solver/dgwsleak.go` and verified with
+Two new driver knobs, both mirrored into `solver/dgwsleak/main.go` and verified with
 `cmp` (`MIRROR-OK`):
 
 * `-plainprod` - the producer posts only the session id, the progress name and
@@ -5153,7 +5153,7 @@ New driver capability: `dgwsleak -ckdump <prefix>` writes the decoded `Set-Cooki
 First use captured the private-lab leak in 0.3 s: `tmp/labck-0-4096.bin`, 4096 bytes.
 
 New analysis tool `bin/leakparse` (`tmp/leakparse/main.go`, mirrored to
-`solver/leakparse.go`) walks a captured leak eight bytes at a time and reports every word that
+`solver/leakparse/main.go`) walks a captured leak eight bytes at a time and reports every word that
 looks like a user-space pointer, with its offset, its distance to the page-aligned base, and the
 delta to the previous pointer. It also histograms the deltas.
 

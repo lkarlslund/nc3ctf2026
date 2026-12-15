@@ -5,14 +5,26 @@ The platform is self-hosted CTFd. This repo is the working record: the challenge
 writeups, the tools built for them, and a small Go client so challenge work happens locally
 instead of in the browser.
 
-**48 of 51 challenges solved, 17 first bloods, 20th of 254 teams, 4,754 points.** The event ran
-1–15 December 2026. We stopped at 48 on purpose: the three left open were the three rarest solves
-in the whole field, and top three was out of reach regardless.
+**48 of 51 challenges solved, 17 first bloods, 20th of 254 teams.** The event ran 1–15 December
+2026. We stopped at 48 on purpose: the three left open were the three rarest solves in the whole
+field, and top three was out of reach regardless.
+
+## 17 first bloods
+
+We were the first team to solve seventeen of the 51 challenges, ahead of 254 others. Ten of them
+went between 09:02Z and 09:07Z, three to seven minutes after the open, on challenges as many as
+205 teams eventually finished. We also took second on Digital Julepost and third on three OP
+REDNOSE challenges.
+
+**[docs/bloods.md](docs/bloods.md)** is the full list, with the timestamps and how many teams
+solved each. `./bin/ctf bloods` regenerates it, and `reports/` holds the raw API responses it is
+read from, so the claim does not depend on a live session.
 
 | | |
 | --- | --- |
 | [challenges.md](challenges.md) | The live tracker: every challenge, its flag, its points, and its link to the writeup |
-| [docs/result.md](docs/result.md) | Where we finished, the 17 first bloods, what the three open challenges would have been worth, and why we stopped |
+| [docs/bloods.md](docs/bloods.md) | The 17 first bloods, the other podium finishes, and the data behind them |
+| [docs/result.md](docs/result.md) | Where we finished, what the three open challenges would have been worth, and why we stopped |
 | [docs/event.md](docs/event.md) | The event, the rules that shaped how we played, our account, and the platform |
 | [docs/setup.md](docs/setup.md) | Getting the session cookie and building the tools on a new machine |
 | [docs/client.md](docs/client.md) | Every `bin/ctf` subcommand, and the platform quirks behind them |

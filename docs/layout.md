@@ -43,6 +43,12 @@ Each tool folder under `challenges/*/tools/` is its own Go module, because a Go 
 cannot contain the Danish letters in the challenge folder names. Build one with
 `cd challenges/<name>/tools/go/<tool> && go build -o ../../../../bin/<tool> .`.
 
+The same rule applies under `solver/`. Two Go programs in one folder without a `go.mod` of their
+own both declare `func main` and the folder fails to build; Den gode gamle web server had exactly
+that, so its `dgwsleak.go` and `leakparse.go` now sit in `solver/dgwsleak/` and `solver/leakparse/`
+with a module each. Every module in the tree builds: 67 of them, checked with
+`go build ./...` in each.
+
 One challenge exists under two folder names on purpose: `Nordpolens æggejagt` holds the
 writeup and the artifact, and `Nordpolens_aeggejagt` holds the longer 160-line working record.
 The tracker row for challenge 25 says so.

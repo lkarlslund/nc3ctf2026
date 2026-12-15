@@ -1,0 +1,8680 @@
+[
+  {
+    "pos": 1,
+    "account_id": 141,
+    "account_url": "/teams/141",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "StoreEnheder",
+    "score": 5912,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 298,
+        "oauth_id": null,
+        "name": "UdueligIngeni\u00f8r",
+        "score": 2579,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 345,
+        "oauth_id": null,
+        "name": "SantaClaus",
+        "score": 1445,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 389,
+        "oauth_id": null,
+        "name": "TokenMaxxer",
+        "score": 1888,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 2,
+    "account_id": 97,
+    "account_url": "/teams/97",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Jingle Bells, Shells and Spells",
+    "score": 5912,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 193,
+        "oauth_id": null,
+        "name": "Ak3miz",
+        "score": 1549,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 194,
+        "oauth_id": null,
+        "name": "VistiMalik",
+        "score": 1840,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 206,
+        "oauth_id": null,
+        "name": "Testuser1337",
+        "score": 2403,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 259,
+        "oauth_id": null,
+        "name": "Hackerman",
+        "score": 120,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 265,
+        "oauth_id": null,
+        "name": "HasanRazhid",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 330,
+        "oauth_id": null,
+        "name": "MT",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 3,
+    "account_id": 25,
+    "account_url": "/teams/25",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Remoul8",
+    "score": 5912,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 34,
+        "oauth_id": null,
+        "name": "ch0wm3in",
+        "score": 2174,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 46,
+        "oauth_id": null,
+        "name": "Raccoon",
+        "score": 250,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 55,
+        "oauth_id": null,
+        "name": "credgetter",
+        "score": 623,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 64,
+        "oauth_id": null,
+        "name": "turrican",
+        "score": 1369,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 74,
+        "oauth_id": null,
+        "name": "emsko",
+        "score": 370,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 98,
+        "oauth_id": null,
+        "name": "Mumboz",
+        "score": 200,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 110,
+        "oauth_id": null,
+        "name": "Captain Port Plunder",
+        "score": 518,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 155,
+        "oauth_id": null,
+        "name": "Dudayev42",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 276,
+        "oauth_id": null,
+        "name": "V1",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 294,
+        "oauth_id": null,
+        "name": "shortnoodle",
+        "score": 238,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 340,
+        "oauth_id": null,
+        "name": "Looking",
+        "score": 35,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 367,
+        "oauth_id": null,
+        "name": "JensensSidePiece#5",
+        "score": 100,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 370,
+        "oauth_id": null,
+        "name": "unorthodox",
+        "score": 35,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 371,
+        "oauth_id": null,
+        "name": "HjuleLarsMegaJul",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 530,
+        "oauth_id": null,
+        "name": "SpillemandSeb",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 4,
+    "account_id": 104,
+    "account_url": "/teams/104",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "THUGSred / XXC-Defence",
+    "score": 5912,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 207,
+        "oauth_id": null,
+        "name": "kawaiipantsu",
+        "score": 2453,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 213,
+        "oauth_id": null,
+        "name": "Soda",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 431,
+        "oauth_id": null,
+        "name": "B3SK4R",
+        "score": 1732,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 434,
+        "oauth_id": null,
+        "name": "Tavshed",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 440,
+        "oauth_id": null,
+        "name": "r00tk00l",
+        "score": 1727,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 582,
+        "oauth_id": null,
+        "name": "zyxep",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 5,
+    "account_id": 44,
+    "account_url": "/teams/44",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Professionelle IT Konsulenter",
+    "score": 5912,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 71,
+        "oauth_id": null,
+        "name": "swordfischer",
+        "score": 100,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 89,
+        "oauth_id": null,
+        "name": "LasseLE",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 90,
+        "oauth_id": null,
+        "name": "silverwolf",
+        "score": 2331,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 91,
+        "oauth_id": null,
+        "name": "ferreus",
+        "score": 3128,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 202,
+        "oauth_id": null,
+        "name": "Silver",
+        "score": 353,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 630,
+        "oauth_id": null,
+        "name": "Wonkrevenisse",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 6,
+    "account_id": 19,
+    "account_url": "/teams/19",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "HackTheBank",
+    "score": 5912,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 26,
+        "oauth_id": null,
+        "name": "CapperBoi",
+        "score": 687,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 28,
+        "oauth_id": null,
+        "name": "Mois1337",
+        "score": 1492,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 36,
+        "oauth_id": null,
+        "name": "SkipSkovhugger",
+        "score": 3169,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 238,
+        "oauth_id": null,
+        "name": "shamelesssimon",
+        "score": 564,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 592,
+        "oauth_id": null,
+        "name": "Pakkeleg",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 7,
+    "account_id": 146,
+    "account_url": "/teams/146",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "\ud83d\udc38",
+    "score": 5912,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 304,
+        "oauth_id": null,
+        "name": "risengr00t",
+        "score": 5912,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 8,
+    "account_id": 179,
+    "account_url": "/teams/179",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "mmm",
+    "score": 5912,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 408,
+        "oauth_id": null,
+        "name": "m1kl0s",
+        "score": 5912,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 9,
+    "account_id": 217,
+    "account_url": "/teams/217",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "danish_mafia",
+    "score": 5912,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 504,
+        "oauth_id": null,
+        "name": "danish_mafia",
+        "score": 5912,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 10,
+    "account_id": 273,
+    "account_url": "/teams/273",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Larsen",
+    "score": 5912,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 633,
+        "oauth_id": null,
+        "name": "Larsen",
+        "score": 5912,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 11,
+    "account_id": 65,
+    "account_url": "/teams/65",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "ECS",
+    "score": 5912,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 137,
+        "oauth_id": null,
+        "name": "DrDoomOfDoom",
+        "score": 584,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 177,
+        "oauth_id": null,
+        "name": "JensJI",
+        "score": 646,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 233,
+        "oauth_id": null,
+        "name": "mikkelatephort",
+        "score": 1381,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 239,
+        "oauth_id": null,
+        "name": "drdal",
+        "score": 316,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 460,
+        "oauth_id": null,
+        "name": "R\u00f8rbukkeren",
+        "score": 2259,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 463,
+        "oauth_id": null,
+        "name": "Karim",
+        "score": 361,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 464,
+        "oauth_id": null,
+        "name": "Onkel CTF",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 687,
+        "oauth_id": null,
+        "name": "HasseGN",
+        "score": 235,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 688,
+        "oauth_id": null,
+        "name": "mlarsson",
+        "score": 30,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 690,
+        "oauth_id": null,
+        "name": "Dec071226",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 694,
+        "oauth_id": null,
+        "name": "Mason",
+        "score": 100,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 12,
+    "account_id": 31,
+    "account_url": "/teams/31",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Campfire Security",
+    "score": 5322,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 49,
+        "oauth_id": null,
+        "name": "cheriezard",
+        "score": 200,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 63,
+        "oauth_id": null,
+        "name": "Olivia",
+        "score": 1844,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 85,
+        "oauth_id": null,
+        "name": "ha1fdan",
+        "score": 1593,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 214,
+        "oauth_id": null,
+        "name": " marv1nh",
+        "score": 854,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 478,
+        "oauth_id": null,
+        "name": "MoonShadow",
+        "score": 376,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 501,
+        "oauth_id": null,
+        "name": "DerErIngenOnsdagsSneglQAQ",
+        "score": 455,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 13,
+    "account_id": 11,
+    "account_url": "/teams/11",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Rensdyrenes Pensionskasse",
+    "score": 5218,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 9,
+        "oauth_id": null,
+        "name": "revisorkurt",
+        "score": 529,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 12,
+        "oauth_id": null,
+        "name": "Blizzard",
+        "score": 555,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 14,
+        "oauth_id": null,
+        "name": "MortenR",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 76,
+        "oauth_id": null,
+        "name": "syk3",
+        "score": 1603,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 253,
+        "oauth_id": null,
+        "name": "IkkeMig",
+        "score": 1896,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 351,
+        "oauth_id": null,
+        "name": "Tastaturtroldmanden",
+        "score": 635,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 14,
+    "account_id": 137,
+    "account_url": "/teams/137",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Team Smatthesen",
+    "score": 5218,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 282,
+        "oauth_id": null,
+        "name": "Mr Smatthesen",
+        "score": 2469,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 283,
+        "oauth_id": null,
+        "name": "PapiPanda_",
+        "score": 500,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 285,
+        "oauth_id": null,
+        "name": "tngkr",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 286,
+        "oauth_id": null,
+        "name": "Pjat",
+        "score": 1176,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 288,
+        "oauth_id": null,
+        "name": "z0n",
+        "score": 376,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 291,
+        "oauth_id": null,
+        "name": "Skaarup",
+        "score": 697,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 15,
+    "account_id": 226,
+    "account_url": "/teams/226",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "TeamK\u00e6ppen",
+    "score": 5218,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 517,
+        "oauth_id": null,
+        "name": "K\u00e6ppen",
+        "score": 4248,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 528,
+        "oauth_id": null,
+        "name": "TFeld",
+        "score": 970,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 16,
+    "account_id": 27,
+    "account_url": "/teams/27",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Brunnerne",
+    "score": 5218,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 24,
+        "oauth_id": null,
+        "name": "HLVM",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 38,
+        "oauth_id": null,
+        "name": "Quack",
+        "score": 1529,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 53,
+        "oauth_id": null,
+        "name": "Vincent",
+        "score": 1622,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 117,
+        "oauth_id": null,
+        "name": "KyootyBella",
+        "score": 893,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 203,
+        "oauth_id": null,
+        "name": "0xjeppe",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 219,
+        "oauth_id": null,
+        "name": "H4N5",
+        "score": 365,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 317,
+        "oauth_id": null,
+        "name": "DaWiz",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 355,
+        "oauth_id": null,
+        "name": "repsej2003",
+        "score": 40,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 366,
+        "oauth_id": null,
+        "name": "firehawk",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 380,
+        "oauth_id": null,
+        "name": "TLN",
+        "score": 165,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 406,
+        "oauth_id": null,
+        "name": "toxicd",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 490,
+        "oauth_id": null,
+        "name": "Victor4X",
+        "score": 604,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 677,
+        "oauth_id": null,
+        "name": "anom",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 17,
+    "account_id": 185,
+    "account_url": "/teams/185",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Terma",
+    "score": 5110,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 418,
+        "oauth_id": null,
+        "name": "Zyrex",
+        "score": 937,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 419,
+        "oauth_id": null,
+        "name": "WilliamMSB",
+        "score": 4173,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 18,
+    "account_id": 225,
+    "account_url": "/teams/225",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "DRX",
+    "score": 4865,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 514,
+        "oauth_id": null,
+        "name": "DarkRX",
+        "score": 4865,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 19,
+    "account_id": 74,
+    "account_url": "/teams/74",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Cybernissernes Tekniske Service",
+    "score": 4865,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 152,
+        "oauth_id": null,
+        "name": "Oliver",
+        "score": 3273,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 489,
+        "oauth_id": null,
+        "name": "Anakin",
+        "score": 1592,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 20,
+    "account_id": 38,
+    "account_url": "/teams/38",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Crackerjacks",
+    "score": 4740,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 69,
+        "oauth_id": null,
+        "name": "Aurora",
+        "score": 676,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 84,
+        "oauth_id": null,
+        "name": "RampantTypewriterMonkey",
+        "score": 4064,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 21,
+    "account_id": 43,
+    "account_url": "/teams/43",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Googlelai",
+    "score": 4662,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 81,
+        "oauth_id": null,
+        "name": "Googlelai",
+        "score": 4662,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 22,
+    "account_id": 126,
+    "account_url": "/teams/126",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "N1ss3H4xx0rz",
+    "score": 4611,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 51,
+        "oauth_id": null,
+        "name": "BahLahMaeren",
+        "score": 155,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 250,
+        "oauth_id": null,
+        "name": "404_Skill_Not_Found",
+        "score": 4456,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 510,
+        "oauth_id": null,
+        "name": "BilboFaggins",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 23,
+    "account_id": 47,
+    "account_url": "/teams/47",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "fzhshzh",
+    "score": 4356,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 92,
+        "oauth_id": null,
+        "name": "fzhshzh",
+        "score": 4356,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 24,
+    "account_id": 21,
+    "account_url": "/teams/21",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Share Your Best Secrets",
+    "score": 4065,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 31,
+        "oauth_id": null,
+        "name": "mads",
+        "score": 1396,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 40,
+        "oauth_id": null,
+        "name": "JesperLR",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 42,
+        "oauth_id": null,
+        "name": "emil.dammeyer",
+        "score": 200,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 44,
+        "oauth_id": null,
+        "name": "lucasc_dk",
+        "score": 40,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 45,
+        "oauth_id": null,
+        "name": "rfa-frameo",
+        "score": 130,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 47,
+        "oauth_id": null,
+        "name": "tfa",
+        "score": 170,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 62,
+        "oauth_id": null,
+        "name": "Blast+",
+        "score": 100,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 93,
+        "oauth_id": null,
+        "name": "IT-sikkerheds-mads",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 136,
+        "oauth_id": null,
+        "name": "ChiliMedIldI",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 147,
+        "oauth_id": null,
+        "name": "BibBobByb",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 244,
+        "oauth_id": null,
+        "name": "nicoberwald",
+        "score": 100,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 245,
+        "oauth_id": null,
+        "name": "Nimbus",
+        "score": 1193,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 269,
+        "oauth_id": null,
+        "name": "Snakes",
+        "score": 481,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 270,
+        "oauth_id": null,
+        "name": "Tigerdyret",
+        "score": 10,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 278,
+        "oauth_id": null,
+        "name": "asb",
+        "score": 20,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 346,
+        "oauth_id": null,
+        "name": "noloxs",
+        "score": 70,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 347,
+        "oauth_id": null,
+        "name": "MagnusBogh",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 447,
+        "oauth_id": null,
+        "name": "belgiandubbel",
+        "score": 30,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 449,
+        "oauth_id": null,
+        "name": "Forty8",
+        "score": 100,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 452,
+        "oauth_id": null,
+        "name": "qwerty",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 454,
+        "oauth_id": null,
+        "name": "Tronie Pollock",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 455,
+        "oauth_id": null,
+        "name": "k3t3ls3n",
+        "score": 25,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 25,
+    "account_id": 128,
+    "account_url": "/teams/128",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Norlys' N\u00f8rder",
+    "score": 3919,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 260,
+        "oauth_id": null,
+        "name": "rensdyr",
+        "score": 3819,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 263,
+        "oauth_id": null,
+        "name": "TiresomeLime",
+        "score": 100,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 450,
+        "oauth_id": null,
+        "name": "tirsek",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 522,
+        "oauth_id": null,
+        "name": "lennan",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 550,
+        "oauth_id": null,
+        "name": "Ohm Alone",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 26,
+    "account_id": 77,
+    "account_url": "/teams/77",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "TeamLuna",
+    "score": 3867,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 162,
+        "oauth_id": null,
+        "name": "sevenbit",
+        "score": 3832,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 659,
+        "oauth_id": null,
+        "name": "Iamjusthereforfun",
+        "score": 35,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 27,
+    "account_id": 29,
+    "account_url": "/teams/29",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "BaXit",
+    "score": 3819,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 25,
+        "oauth_id": null,
+        "name": "Loff",
+        "score": 2184,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 43,
+        "oauth_id": null,
+        "name": "onero",
+        "score": 1375,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 205,
+        "oauth_id": null,
+        "name": "Unbleblublable",
+        "score": 100,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 432,
+        "oauth_id": null,
+        "name": "Themi",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 570,
+        "oauth_id": null,
+        "name": "Hellsted",
+        "score": 160,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 28,
+    "account_id": 119,
+    "account_url": "/teams/119",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Reindeer Recon",
+    "score": 3819,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 29,
+        "oauth_id": null,
+        "name": "Emil8250",
+        "score": 150,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 187,
+        "oauth_id": null,
+        "name": "Zikmadol",
+        "score": 3409,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 235,
+        "oauth_id": null,
+        "name": "Unkn0wn",
+        "score": 260,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 29,
+    "account_id": 152,
+    "account_url": "/teams/152",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Sl\u00e5brokkerne",
+    "score": 3541,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 315,
+        "oauth_id": null,
+        "name": "SurGammelNisse",
+        "score": 2966,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 502,
+        "oauth_id": null,
+        "name": "Klaverbokseren",
+        "score": 575,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 526,
+        "oauth_id": null,
+        "name": "Fork\u00f8letRensdyr",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 30,
+    "account_id": 73,
+    "account_url": "/teams/73",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "ShyBois",
+    "score": 3510,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 148,
+        "oauth_id": null,
+        "name": "Makrel",
+        "score": 818,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 151,
+        "oauth_id": null,
+        "name": "dozni",
+        "score": 1229,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 232,
+        "oauth_id": null,
+        "name": "XUq",
+        "score": 1463,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 31,
+    "account_id": 169,
+    "account_url": "/teams/169",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "OISIVNI",
+    "score": 3355,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 375,
+        "oauth_id": null,
+        "name": "Pigeon",
+        "score": 1637,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 379,
+        "oauth_id": null,
+        "name": "fiur",
+        "score": 205,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 423,
+        "oauth_id": null,
+        "name": "NKN",
+        "score": 45,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 425,
+        "oauth_id": null,
+        "name": "ChrissChross",
+        "score": 80,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 426,
+        "oauth_id": null,
+        "name": "itat_8666",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 527,
+        "oauth_id": null,
+        "name": "johtok",
+        "score": 1008,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 529,
+        "oauth_id": null,
+        "name": "Broendal",
+        "score": 345,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 597,
+        "oauth_id": null,
+        "name": "rsn",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 743,
+        "oauth_id": null,
+        "name": "GameOn",
+        "score": 35,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 32,
+    "account_id": 135,
+    "account_url": "/teams/135",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Santa2Shell",
+    "score": 3353,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 41,
+        "oauth_id": null,
+        "name": "Unipwny",
+        "score": 736,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 279,
+        "oauth_id": null,
+        "name": "0x4f",
+        "score": 1082,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 287,
+        "oauth_id": null,
+        "name": "r88ter",
+        "score": 554,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 333,
+        "oauth_id": null,
+        "name": "HackerBoi65 :)",
+        "score": 981,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 567,
+        "oauth_id": null,
+        "name": "PovlElskerTekstTV",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 33,
+    "account_id": 200,
+    "account_url": "/teams/200",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Rutsch",
+    "score": 3305,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 456,
+        "oauth_id": null,
+        "name": "WANG",
+        "score": 3305,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 34,
+    "account_id": 16,
+    "account_url": "/teams/16",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "team.blue",
+    "score": 3291,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 20,
+        "oauth_id": null,
+        "name": "casper",
+        "score": 1505,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 356,
+        "oauth_id": null,
+        "name": "ktb",
+        "score": 1786,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 35,
+    "account_id": 41,
+    "account_url": "/teams/41",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "@ndel",
+    "score": 3265,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 52,
+        "oauth_id": null,
+        "name": "steffenl",
+        "score": 3265,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 77,
+        "oauth_id": null,
+        "name": "Elf_on_the_shelf",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 36,
+    "account_id": 109,
+    "account_url": "/teams/109",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Bankdata",
+    "score": 3239,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 218,
+        "oauth_id": null,
+        "name": "madslundholm",
+        "score": 1912,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 520,
+        "oauth_id": null,
+        "name": "Overlord",
+        "score": 635,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 524,
+        "oauth_id": null,
+        "name": "Franzen",
+        "score": 200,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 595,
+        "oauth_id": null,
+        "name": "William Timmermann",
+        "score": 492,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 607,
+        "oauth_id": null,
+        "name": "Cornflakes",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 609,
+        "oauth_id": null,
+        "name": "Vilz",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 636,
+        "oauth_id": null,
+        "name": "HoHoHO",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 37,
+    "account_id": 24,
+    "account_url": "/teams/24",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "saabdk",
+    "score": 3039,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 32,
+        "oauth_id": null,
+        "name": "shk",
+        "score": 1351,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 37,
+        "oauth_id": null,
+        "name": "DonMathi",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 73,
+        "oauth_id": null,
+        "name": "Xyze",
+        "score": 829,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 125,
+        "oauth_id": null,
+        "name": "Hanno",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 443,
+        "oauth_id": null,
+        "name": "TONI",
+        "score": 130,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 714,
+        "oauth_id": null,
+        "name": "simonhein",
+        "score": 729,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 38,
+    "account_id": 18,
+    "account_url": "/teams/18",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Bricked devices",
+    "score": 2991,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 22,
+        "oauth_id": null,
+        "name": "nuky",
+        "score": 468,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 255,
+        "oauth_id": null,
+        "name": "Nigma",
+        "score": 1051,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 256,
+        "oauth_id": null,
+        "name": "jekci",
+        "score": 1192,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 272,
+        "oauth_id": null,
+        "name": "andyandpandy",
+        "score": 185,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 521,
+        "oauth_id": null,
+        "name": "LouiseGG",
+        "score": 95,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 39,
+    "account_id": 42,
+    "account_url": "/teams/42",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "0-Day aarhus",
+    "score": 2986,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 79,
+        "oauth_id": null,
+        "name": "tirrelirre",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 80,
+        "oauth_id": null,
+        "name": "DKvenom",
+        "score": 120,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 82,
+        "oauth_id": null,
+        "name": "jtor369",
+        "score": 1582,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 88,
+        "oauth_id": null,
+        "name": "Sibech",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 247,
+        "oauth_id": null,
+        "name": "LukasDerBurner",
+        "score": 277,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 301,
+        "oauth_id": null,
+        "name": "KristianLibo",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 349,
+        "oauth_id": null,
+        "name": "Luccas",
+        "score": 200,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 410,
+        "oauth_id": null,
+        "name": "briatlon",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 433,
+        "oauth_id": null,
+        "name": "MazRaz",
+        "score": 100,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 536,
+        "oauth_id": null,
+        "name": "JonathanColstrup",
+        "score": 507,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 608,
+        "oauth_id": null,
+        "name": "smavl",
+        "score": 35,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 622,
+        "oauth_id": null,
+        "name": "Sofka",
+        "score": 65,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 624,
+        "oauth_id": null,
+        "name": "BlazingWind",
+        "score": 100,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 625,
+        "oauth_id": null,
+        "name": "Pseudoleon",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 40,
+    "account_id": 107,
+    "account_url": "/teams/107",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "DTUHax",
+    "score": 2937,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 48,
+        "oauth_id": null,
+        "name": "Sec Nomad",
+        "score": 200,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 216,
+        "oauth_id": null,
+        "name": "Holmness",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 374,
+        "oauth_id": null,
+        "name": "Myldero",
+        "score": 694,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 461,
+        "oauth_id": null,
+        "name": "Bitty",
+        "score": 1066,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 462,
+        "oauth_id": null,
+        "name": "sock",
+        "score": 276,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 565,
+        "oauth_id": null,
+        "name": "Agpvpz",
+        "score": 431,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 571,
+        "oauth_id": null,
+        "name": "marcus_h04",
+        "score": 130,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 679,
+        "oauth_id": null,
+        "name": "marcus",
+        "score": 140,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 41,
+    "account_id": 148,
+    "account_url": "/teams/148",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Jutlandia",
+    "score": 2604,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 149,
+        "oauth_id": null,
+        "name": "ajstemp",
+        "score": 836,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 182,
+        "oauth_id": null,
+        "name": "absentia",
+        "score": 165,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 300,
+        "oauth_id": null,
+        "name": "ballademageren",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 305,
+        "oauth_id": null,
+        "name": "c3lphie",
+        "score": 150,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 309,
+        "oauth_id": null,
+        "name": "mikemike",
+        "score": 50,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 313,
+        "oauth_id": null,
+        "name": "Tirsvad",
+        "score": 425,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 322,
+        "oauth_id": null,
+        "name": "NeutronicJohn",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 332,
+        "oauth_id": null,
+        "name": "Atlas",
+        "score": 235,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 387,
+        "oauth_id": null,
+        "name": "jahrkob",
+        "score": 35,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 396,
+        "oauth_id": null,
+        "name": "Gundgaard",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 471,
+        "oauth_id": null,
+        "name": "critfinds",
+        "score": 100,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 472,
+        "oauth_id": null,
+        "name": "Mango",
+        "score": 100,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 477,
+        "oauth_id": null,
+        "name": "hipporippo47",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 669,
+        "oauth_id": null,
+        "name": "Cham",
+        "score": 508,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 723,
+        "oauth_id": null,
+        "name": "zaddmc",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 724,
+        "oauth_id": null,
+        "name": "SomewhatStaleCheeseSandwich",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 42,
+    "account_id": 76,
+    "account_url": "/teams/76",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Santa's Executable and Linkable Formats",
+    "score": 2522,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 160,
+        "oauth_id": null,
+        "name": "Kn0x",
+        "score": 2522,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 215,
+        "oauth_id": null,
+        "name": "goofy",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 43,
+    "account_id": 117,
+    "account_url": "/teams/117",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "TI NSPIRE",
+    "score": 2492,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 230,
+        "oauth_id": null,
+        "name": "pepesm0ke",
+        "score": 590,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 231,
+        "oauth_id": null,
+        "name": "Chikirinrin",
+        "score": 1657,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 395,
+        "oauth_id": null,
+        "name": "AB",
+        "score": 145,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 512,
+        "oauth_id": null,
+        "name": "Mudman",
+        "score": 100,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 44,
+    "account_id": 36,
+    "account_url": "/teams/36",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "The Three Bricketeers",
+    "score": 2479,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 60,
+        "oauth_id": null,
+        "name": "Brickolai",
+        "score": 225,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 61,
+        "oauth_id": null,
+        "name": "VisualBrick",
+        "score": 646,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 99,
+        "oauth_id": null,
+        "name": "Slow Reindeer",
+        "score": 1608,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 45,
+    "account_id": 213,
+    "account_url": "/teams/213",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Biggus Packetus",
+    "score": 2427,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 494,
+        "oauth_id": null,
+        "name": "6e796373",
+        "score": 1458,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 495,
+        "oauth_id": null,
+        "name": "Cake",
+        "score": 969,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 46,
+    "account_id": 132,
+    "account_url": "/teams/132",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Bamses Venner",
+    "score": 2413,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 268,
+        "oauth_id": null,
+        "name": "panton",
+        "score": 2088,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 292,
+        "oauth_id": null,
+        "name": "MonoOceans",
+        "score": 265,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 401,
+        "oauth_id": null,
+        "name": "Gl1tchWraith",
+        "score": 35,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 466,
+        "oauth_id": null,
+        "name": "G#057C",
+        "score": 25,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 468,
+        "oauth_id": null,
+        "name": "r00tmasjang",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 469,
+        "oauth_id": null,
+        "name": "Platypuscorn",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 623,
+        "oauth_id": null,
+        "name": "foldager",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 47,
+    "account_id": 12,
+    "account_url": "/teams/12",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "AO 40h4x",
+    "score": 2399,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 10,
+        "oauth_id": null,
+        "name": "Phiko",
+        "score": 176,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 11,
+        "oauth_id": null,
+        "name": "BR4M570RP",
+        "score": 245,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 13,
+        "oauth_id": null,
+        "name": "Macradon",
+        "score": 100,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 95,
+        "oauth_id": null,
+        "name": "wizard",
+        "score": 400,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 102,
+        "oauth_id": null,
+        "name": "switch",
+        "score": 730,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 352,
+        "oauth_id": null,
+        "name": "fireproof",
+        "score": 100,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 359,
+        "oauth_id": null,
+        "name": "andreas.hendriksen",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 429,
+        "oauth_id": null,
+        "name": "BusinessPug",
+        "score": 648,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 48,
+    "account_id": 45,
+    "account_url": "/teams/45",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Holmes",
+    "score": 2371,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 87,
+        "oauth_id": null,
+        "name": "ejiedufjfh",
+        "score": 712,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 168,
+        "oauth_id": null,
+        "name": "Luke",
+        "score": 100,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 176,
+        "oauth_id": null,
+        "name": "wovi",
+        "score": 300,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 326,
+        "oauth_id": null,
+        "name": "PolesApart",
+        "score": 235,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 377,
+        "oauth_id": null,
+        "name": "cocacola",
+        "score": 105,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 405,
+        "oauth_id": null,
+        "name": "Judithvdw",
+        "score": 729,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 654,
+        "oauth_id": null,
+        "name": "jessevz",
+        "score": 190,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 49,
+    "account_id": 78,
+    "account_url": "/teams/78",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "OmniKylling",
+    "score": 2246,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 164,
+        "oauth_id": null,
+        "name": "Frostar",
+        "score": 1746,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 715,
+        "oauth_id": null,
+        "name": "kenken",
+        "score": 500,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 50,
+    "account_id": 164,
+    "account_url": "/teams/164",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "chillzone",
+    "score": 2168,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 357,
+        "oauth_id": null,
+        "name": "duskeren",
+        "score": 2168,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 51,
+    "account_id": 294,
+    "account_url": "/teams/294",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "did_the_slurp",
+    "score": 2130,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 686,
+        "oauth_id": null,
+        "name": "slurp",
+        "score": 2130,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 52,
+    "account_id": 39,
+    "account_url": "/teams/39",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "ACT_AAU",
+    "score": 2059,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 72,
+        "oauth_id": null,
+        "name": "Lil_Iceberg",
+        "score": 415,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 170,
+        "oauth_id": null,
+        "name": "gjsingh",
+        "score": 125,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 192,
+        "oauth_id": null,
+        "name": "Moosti",
+        "score": 511,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 329,
+        "oauth_id": null,
+        "name": "TMosegaard",
+        "score": 35,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 331,
+        "oauth_id": null,
+        "name": "Echmil",
+        "score": 200,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 335,
+        "oauth_id": null,
+        "name": "Tuhu",
+        "score": 230,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 403,
+        "oauth_id": null,
+        "name": "d3b1t",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 417,
+        "oauth_id": null,
+        "name": "Williamx7",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 492,
+        "oauth_id": null,
+        "name": "MrMoist",
+        "score": 543,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 555,
+        "oauth_id": null,
+        "name": "bong",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 593,
+        "oauth_id": null,
+        "name": "katikistan",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 53,
+    "account_id": 171,
+    "account_url": "/teams/171",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Cyber Angels",
+    "score": 2058,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 54,
+        "oauth_id": null,
+        "name": "emilss",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 376,
+        "oauth_id": null,
+        "name": "anderskvist",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 612,
+        "oauth_id": null,
+        "name": "voo7ieX9",
+        "score": 2058,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 54,
+    "account_id": 95,
+    "account_url": "/teams/95",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "\u00c6 root",
+    "score": 1998,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 166,
+        "oauth_id": null,
+        "name": "Someone",
+        "score": 315,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 179,
+        "oauth_id": null,
+        "name": "mb_labs",
+        "score": 585,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 209,
+        "oauth_id": null,
+        "name": "NokIkNick",
+        "score": 782,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 211,
+        "oauth_id": null,
+        "name": "Adam",
+        "score": 316,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 55,
+    "account_id": 302,
+    "account_url": "/teams/302",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "404 Skill Not Found",
+    "score": 1985,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 23,
+        "oauth_id": null,
+        "name": "Stpo",
+        "score": 1317,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 711,
+        "oauth_id": null,
+        "name": "Glemdet",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 713,
+        "oauth_id": null,
+        "name": "mgj",
+        "score": 568,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 732,
+        "oauth_id": null,
+        "name": "Eggnog Overflow",
+        "score": 100,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 56,
+    "account_id": 292,
+    "account_url": "/teams/292",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "J1ngl3Sh3lls",
+    "score": 1871,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 684,
+        "oauth_id": null,
+        "name": "Rud0lf",
+        "score": 1871,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 57,
+    "account_id": 147,
+    "account_url": "/teams/147",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "OGEL-MAI",
+    "score": 1856,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 114,
+        "oauth_id": null,
+        "name": "01nick01",
+        "score": 813,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 121,
+        "oauth_id": null,
+        "name": "LedeKarl",
+        "score": 908,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 327,
+        "oauth_id": null,
+        "name": "biloen",
+        "score": 135,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 457,
+        "oauth_id": null,
+        "name": "elliot alderson",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 58,
+    "account_id": 134,
+    "account_url": "/teams/134",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Telenor Tech Security",
+    "score": 1787,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 8,
+        "oauth_id": null,
+        "name": "ntns",
+        "score": 1142,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 33,
+        "oauth_id": null,
+        "name": "Teddy",
+        "score": 410,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 348,
+        "oauth_id": null,
+        "name": "mhoje",
+        "score": 185,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 459,
+        "oauth_id": null,
+        "name": "Starcat",
+        "score": 50,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 59,
+    "account_id": 221,
+    "account_url": "/teams/221",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "team supersej B)",
+    "score": 1638,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 188,
+        "oauth_id": null,
+        "name": "Bassusour",
+        "score": 1638,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 60,
+    "account_id": 55,
+    "account_url": "/teams/55",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "NetCrawlers",
+    "score": 1622,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 108,
+        "oauth_id": null,
+        "name": "mbrm",
+        "score": 90,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 109,
+        "oauth_id": null,
+        "name": "aeroplane",
+        "score": 1297,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 111,
+        "oauth_id": null,
+        "name": "mafm",
+        "score": 60,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 112,
+        "oauth_id": null,
+        "name": "cpj",
+        "score": 40,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 552,
+        "oauth_id": null,
+        "name": "abhv",
+        "score": 135,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 61,
+    "account_id": 48,
+    "account_url": "/teams/48",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Cupid&Comet",
+    "score": 1613,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 97,
+        "oauth_id": null,
+        "name": "Dabuf",
+        "score": 1613,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 62,
+    "account_id": 259,
+    "account_url": "/teams/259",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "The righteous impartial \u00e6ngels",
+    "score": 1578,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 596,
+        "oauth_id": null,
+        "name": "Bord8",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 598,
+        "oauth_id": null,
+        "name": "Lanther",
+        "score": 400,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 614,
+        "oauth_id": null,
+        "name": "lasse",
+        "score": 242,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 616,
+        "oauth_id": null,
+        "name": "Theis",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 637,
+        "oauth_id": null,
+        "name": "alexanderrae",
+        "score": 936,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 63,
+    "account_id": 118,
+    "account_url": "/teams/118",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "n1553r00ts disciple",
+    "score": 1553,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 234,
+        "oauth_id": null,
+        "name": "r00t0lf",
+        "score": 180,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 246,
+        "oauth_id": null,
+        "name": "th0ger",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 428,
+        "oauth_id": null,
+        "name": "M1stl3Pwn",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 689,
+        "oauth_id": null,
+        "name": "n1553r00t",
+        "score": 50,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 691,
+        "oauth_id": null,
+        "name": "sudo3lf",
+        "score": 285,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 692,
+        "oauth_id": null,
+        "name": "Gl0gg.exe",
+        "score": 115,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 693,
+        "oauth_id": null,
+        "name": "kr1s_kr1ngl3",
+        "score": 395,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 697,
+        "oauth_id": null,
+        "name": "G4mm3l_N0k",
+        "score": 288,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 733,
+        "oauth_id": null,
+        "name": "Ru601f",
+        "score": 100,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 734,
+        "oauth_id": null,
+        "name": "G4v3Wr4pp3r",
+        "score": 140,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 64,
+    "account_id": 139,
+    "account_url": "/teams/139",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Forsvarets Cyberv\u00e6rnepligt",
+    "score": 1514,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 289,
+        "oauth_id": null,
+        "name": "Kj\u00e6r",
+        "score": 235,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 290,
+        "oauth_id": null,
+        "name": "Sepstrup",
+        "score": 230,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 293,
+        "oauth_id": null,
+        "name": "Doing_It",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 296,
+        "oauth_id": null,
+        "name": "Luckyz",
+        "score": 100,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 297,
+        "oauth_id": null,
+        "name": "Fogh",
+        "score": 85,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 311,
+        "oauth_id": null,
+        "name": "LP",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 318,
+        "oauth_id": null,
+        "name": "xyper",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 354,
+        "oauth_id": null,
+        "name": "user",
+        "score": 679,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 384,
+        "oauth_id": null,
+        "name": "Fabricius",
+        "score": 185,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 422,
+        "oauth_id": null,
+        "name": "verner",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 424,
+        "oauth_id": null,
+        "name": "Fredeblok",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 430,
+        "oauth_id": null,
+        "name": "Hesselberg",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 65,
+    "account_id": 204,
+    "account_url": "/teams/204",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Pti",
+    "score": 1510,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 467,
+        "oauth_id": null,
+        "name": "Mad$",
+        "score": 280,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 525,
+        "oauth_id": null,
+        "name": "stigaard",
+        "score": 1020,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 728,
+        "oauth_id": null,
+        "name": "DT07",
+        "score": 210,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 66,
+    "account_id": 13,
+    "account_url": "/teams/13",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Pebern\u00f8dderne",
+    "score": 1477,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 15,
+        "oauth_id": null,
+        "name": "Muffin",
+        "score": 150,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 21,
+        "oauth_id": null,
+        "name": "cf",
+        "score": 600,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 68,
+        "oauth_id": null,
+        "name": "MisterMe",
+        "score": 727,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 67,
+    "account_id": 130,
+    "account_url": "/teams/130",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Snem\u00e6ndene",
+    "score": 1398,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 264,
+        "oauth_id": null,
+        "name": "lazesmash",
+        "score": 1398,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 68,
+    "account_id": 83,
+    "account_url": "/teams/83",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Valknut",
+    "score": 1386,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 173,
+        "oauth_id": null,
+        "name": "A14x01",
+        "score": 140,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 661,
+        "oauth_id": null,
+        "name": "KennyZ",
+        "score": 200,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 662,
+        "oauth_id": null,
+        "name": "ch1qo",
+        "score": 150,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 663,
+        "oauth_id": null,
+        "name": "burlokin",
+        "score": 476,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 664,
+        "oauth_id": null,
+        "name": "Vaseekk",
+        "score": 10,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 665,
+        "oauth_id": null,
+        "name": "emburcke",
+        "score": 305,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 666,
+        "oauth_id": null,
+        "name": "Linktorm",
+        "score": 70,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 667,
+        "oauth_id": null,
+        "name": "alex",
+        "score": 35,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 744,
+        "oauth_id": null,
+        "name": "biankahanesova",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 745,
+        "oauth_id": null,
+        "name": "Vaseekk2",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 69,
+    "account_id": 244,
+    "account_url": "/teams/244",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Anonymmedvilje",
+    "score": 1338,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 220,
+        "oauth_id": null,
+        "name": "G3nner",
+        "score": 1338,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 70,
+    "account_id": 133,
+    "account_url": "/teams/133",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Single Point of Failure",
+    "score": 1326,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 178,
+        "oauth_id": null,
+        "name": "T3lk4mp",
+        "score": 880,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 273,
+        "oauth_id": null,
+        "name": "Konaz",
+        "score": 30,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 274,
+        "oauth_id": null,
+        "name": "taimhassouni",
+        "score": 376,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 275,
+        "oauth_id": null,
+        "name": "aZyyyy",
+        "score": 40,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 675,
+        "oauth_id": null,
+        "name": "SR",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 710,
+        "oauth_id": null,
+        "name": "Daoud",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 71,
+    "account_id": 216,
+    "account_url": "/teams/216",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "sebastianpc",
+    "score": 1325,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 500,
+        "oauth_id": null,
+        "name": "sebastianpc",
+        "score": 1325,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 72,
+    "account_id": 237,
+    "account_url": "/teams/237",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Hackoholics",
+    "score": 1268,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 557,
+        "oauth_id": null,
+        "name": "hotcodedbit",
+        "score": 1153,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 562,
+        "oauth_id": null,
+        "name": "n4g1_z4k1",
+        "score": 115,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 73,
+    "account_id": 299,
+    "account_url": "/teams/299",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Sagalabs's L\u00e6rlinge",
+    "score": 1238,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 701,
+        "oauth_id": null,
+        "name": "1ia",
+        "score": 853,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 703,
+        "oauth_id": null,
+        "name": "JegErRandysNr1Fan",
+        "score": 215,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 705,
+        "oauth_id": null,
+        "name": "Turtle",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 706,
+        "oauth_id": null,
+        "name": "Randy",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 707,
+        "oauth_id": null,
+        "name": "Turtle_in_a_pool",
+        "score": 30,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 718,
+        "oauth_id": null,
+        "name": "Blast off",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 739,
+        "oauth_id": null,
+        "name": "bachie",
+        "score": 140,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 74,
+    "account_id": 99,
+    "account_url": "/teams/99",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Barnets",
+    "score": 1215,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 198,
+        "oauth_id": null,
+        "name": "barnet2611",
+        "score": 1030,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 199,
+        "oauth_id": null,
+        "name": "theis194",
+        "score": 185,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 75,
+    "account_id": 87,
+    "account_url": "/teams/87",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Team531",
+    "score": 1184,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 132,
+        "oauth_id": null,
+        "name": "12bots",
+        "score": 1184,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 76,
+    "account_id": 37,
+    "account_url": "/teams/37",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "ShinyHunters",
+    "score": 1172,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 65,
+        "oauth_id": null,
+        "name": "umbreon",
+        "score": 1072,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 66,
+        "oauth_id": null,
+        "name": "Rey",
+        "score": 100,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 77,
+    "account_id": 28,
+    "account_url": "/teams/28",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Fermat\u2019s Last Hack",
+    "score": 1118,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 39,
+        "oauth_id": null,
+        "name": "Blackbird",
+        "score": 1118,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 78,
+    "account_id": 196,
+    "account_url": "/teams/196",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Hackerman404420",
+    "score": 1118,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 17,
+        "oauth_id": null,
+        "name": "G1itch",
+        "score": 1118,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 79,
+    "account_id": 20,
+    "account_url": "/teams/20",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "D3fault Cr3d3ntials",
+    "score": 1118,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 27,
+        "oauth_id": null,
+        "name": "Un1c0rnR1d3r",
+        "score": 558,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 139,
+        "oauth_id": null,
+        "name": "Jeinerman",
+        "score": 320,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 172,
+        "oauth_id": null,
+        "name": "NicolaiWissing",
+        "score": 240,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 80,
+    "account_id": 115,
+    "account_url": "/teams/115",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Skovhackerne",
+    "score": 1110,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 226,
+        "oauth_id": null,
+        "name": "isager",
+        "score": 1025,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 511,
+        "oauth_id": null,
+        "name": "NotJensen",
+        "score": 85,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 81,
+    "account_id": 40,
+    "account_url": "/teams/40",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "T&O\u2019s Julenisser",
+    "score": 1073,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 70,
+        "oauth_id": null,
+        "name": "ChrisHvolby",
+        "score": 230,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 75,
+        "oauth_id": null,
+        "name": "Cyberbuddha",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 83,
+        "oauth_id": null,
+        "name": "MOBMATRIX",
+        "score": 833,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 271,
+        "oauth_id": null,
+        "name": "Oli",
+        "score": 10,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 82,
+    "account_id": 192,
+    "account_url": "/teams/192",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Team Joker",
+    "score": 1051,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 438,
+        "oauth_id": null,
+        "name": "naza",
+        "score": 1051,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 83,
+    "account_id": 260,
+    "account_url": "/teams/260",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "De Sl\u00f8ve",
+    "score": 1018,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 599,
+        "oauth_id": null,
+        "name": "mrand3rs3n",
+        "score": 230,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 601,
+        "oauth_id": null,
+        "name": "tfra",
+        "score": 380,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 649,
+        "oauth_id": null,
+        "name": "ultramegasuperduperprohacker",
+        "score": 408,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 84,
+    "account_id": 124,
+    "account_url": "/teams/124",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Wades Disciple",
+    "score": 1010,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 19,
+        "oauth_id": null,
+        "name": "Alkatrazz",
+        "score": 1010,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 85,
+    "account_id": 142,
+    "account_url": "/teams/142",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Wasted",
+    "score": 975,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 280,
+        "oauth_id": null,
+        "name": "4D4B",
+        "score": 975,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 86,
+    "account_id": 177,
+    "account_url": "/teams/177",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Air Gapped Cowboys",
+    "score": 975,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 394,
+        "oauth_id": null,
+        "name": "MasterOfNone",
+        "score": 495,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 397,
+        "oauth_id": null,
+        "name": "WW3",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 400,
+        "oauth_id": null,
+        "name": "JoeDohn",
+        "score": 435,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 402,
+        "oauth_id": null,
+        "name": "Finnen Niels",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 404,
+        "oauth_id": null,
+        "name": "Burdy",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 566,
+        "oauth_id": null,
+        "name": "Madsen",
+        "score": 45,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 87,
+    "account_id": 160,
+    "account_url": "/teams/160",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Team Gruff",
+    "score": 975,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 338,
+        "oauth_id": null,
+        "name": "DrGruff",
+        "score": 975,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 88,
+    "account_id": 289,
+    "account_url": "/teams/289",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Bombaclat",
+    "score": 973,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 680,
+        "oauth_id": null,
+        "name": "Aurah",
+        "score": 973,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 681,
+        "oauth_id": null,
+        "name": "Tillema",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 89,
+    "account_id": 127,
+    "account_url": "/teams/127",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Ordre nr.  61746561",
+    "score": 968,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 251,
+        "oauth_id": null,
+        "name": "br0ther",
+        "score": 553,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 258,
+        "oauth_id": null,
+        "name": "Randiisl",
+        "score": 165,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 262,
+        "oauth_id": null,
+        "name": "XxMemeMachinexX",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 409,
+        "oauth_id": null,
+        "name": "BNohr",
+        "score": 125,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 415,
+        "oauth_id": null,
+        "name": "Jspr",
+        "score": 20,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 537,
+        "oauth_id": null,
+        "name": "PalleH",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 685,
+        "oauth_id": null,
+        "name": "Peter Dinesen",
+        "score": 70,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 698,
+        "oauth_id": null,
+        "name": "Solonet",
+        "score": 35,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 90,
+    "account_id": 131,
+    "account_url": "/teams/131",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "TeamTest",
+    "score": 961,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 266,
+        "oauth_id": null,
+        "name": "Tigress",
+        "score": 961,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 91,
+    "account_id": 67,
+    "account_url": "/teams/67",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "ITUnderground",
+    "score": 960,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 138,
+        "oauth_id": null,
+        "name": "birdlover",
+        "score": 335,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 224,
+        "oauth_id": null,
+        "name": "Toby",
+        "score": 315,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 249,
+        "oauth_id": null,
+        "name": "FancyPenguin3",
+        "score": 80,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 267,
+        "oauth_id": null,
+        "name": "last_2_braincells",
+        "score": 130,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 569,
+        "oauth_id": null,
+        "name": "david",
+        "score": 100,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 92,
+    "account_id": 49,
+    "account_url": "/teams/49",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "b4bu_b4bu",
+    "score": 935,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 100,
+        "oauth_id": null,
+        "name": "su_d0ku",
+        "score": 520,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 337,
+        "oauth_id": null,
+        "name": "Rude Dolph",
+        "score": 305,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 342,
+        "oauth_id": null,
+        "name": "THF",
+        "score": 110,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 93,
+    "account_id": 246,
+    "account_url": "/teams/246",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Refurbished Password",
+    "score": 925,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 485,
+        "oauth_id": null,
+        "name": "JesperF\u00e5rekylling",
+        "score": 925,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 94,
+    "account_id": 158,
+    "account_url": "/teams/158",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Snow_Riders",
+    "score": 875,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 334,
+        "oauth_id": null,
+        "name": "D0min0",
+        "score": 875,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 95,
+    "account_id": 195,
+    "account_url": "/teams/195",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "SMS",
+    "score": 843,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 445,
+        "oauth_id": null,
+        "name": "Plast1c",
+        "score": 595,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 486,
+        "oauth_id": null,
+        "name": "Bosssebastian",
+        "score": 248,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 96,
+    "account_id": 82,
+    "account_url": "/teams/82",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Ratz",
+    "score": 821,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 159,
+        "oauth_id": null,
+        "name": "Poul",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 161,
+        "oauth_id": null,
+        "name": "Kennet",
+        "score": 500,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 174,
+        "oauth_id": null,
+        "name": "RKChrist",
+        "score": 321,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 97,
+    "account_id": 173,
+    "account_url": "/teams/173",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Kabel-Aberne A/S",
+    "score": 820,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 382,
+        "oauth_id": null,
+        "name": "rasmus3650",
+        "score": 820,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 98,
+    "account_id": 62,
+    "account_url": "/teams/62",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "OGS\u00c5 DUNKER GARTNER #JESPER!",
+    "score": 816,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 126,
+        "oauth_id": null,
+        "name": "Thilos",
+        "score": 15,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 127,
+        "oauth_id": null,
+        "name": "Den Helt Store Dunker",
+        "score": 75,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 128,
+        "oauth_id": null,
+        "name": "dunker",
+        "score": 120,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 129,
+        "oauth_id": null,
+        "name": "MAHM",
+        "score": 606,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 99,
+    "account_id": 258,
+    "account_url": "/teams/258",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "make_up_a_name XD",
+    "score": 812,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 590,
+        "oauth_id": null,
+        "name": "mazsibazsi",
+        "score": 10,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 591,
+        "oauth_id": null,
+        "name": "Lukisko",
+        "score": 802,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 604,
+        "oauth_id": null,
+        "name": "tulkas22",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 100,
+    "account_id": 69,
+    "account_url": "/teams/69",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "KPNORD",
+    "score": 810,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 143,
+        "oauth_id": null,
+        "name": "THSBSEC",
+        "score": 810,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 146,
+        "oauth_id": null,
+        "name": "ColdBridgeDK",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 101,
+    "account_id": 46,
+    "account_url": "/teams/46",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Cracker",
+    "score": 810,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 86,
+        "oauth_id": null,
+        "name": "tsumetai-te",
+        "score": 810,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 339,
+        "oauth_id": null,
+        "name": "PowerDuDe",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 102,
+    "account_id": 59,
+    "account_url": "/teams/59",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "placid minds",
+    "score": 803,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 120,
+        "oauth_id": null,
+        "name": "DavidXiao",
+        "score": 245,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 577,
+        "oauth_id": null,
+        "name": "Lynet",
+        "score": 100,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 579,
+        "oauth_id": null,
+        "name": "elbarcode",
+        "score": 373,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 580,
+        "oauth_id": null,
+        "name": "duk3",
+        "score": 85,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 103,
+    "account_id": 86,
+    "account_url": "/teams/86",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "NoPatching",
+    "score": 796,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 175,
+        "oauth_id": null,
+        "name": "TheDarkChemist",
+        "score": 796,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 252,
+        "oauth_id": null,
+        "name": "DrDalager",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 104,
+    "account_id": 269,
+    "account_url": "/teams/269",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "BrunSovs",
+    "score": 795,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 626,
+        "oauth_id": null,
+        "name": "Awesome_Tomato",
+        "score": 795,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 105,
+    "account_id": 288,
+    "account_url": "/teams/288",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "mfg",
+    "score": 795,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 678,
+        "oauth_id": null,
+        "name": "jks",
+        "score": 795,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 106,
+    "account_id": 272,
+    "account_url": "/teams/272",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Hidsig",
+    "score": 786,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 629,
+        "oauth_id": null,
+        "name": "mattix0",
+        "score": 616,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 632,
+        "oauth_id": null,
+        "name": "Dunkstormen",
+        "score": 170,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 107,
+    "account_id": 120,
+    "account_url": "/teams/120",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Safety Third",
+    "score": 745,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 223,
+        "oauth_id": null,
+        "name": "kollefar",
+        "score": 400,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 240,
+        "oauth_id": null,
+        "name": "MrTickels",
+        "score": 325,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 610,
+        "oauth_id": null,
+        "name": "Statler_Waldorf",
+        "score": 20,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 108,
+    "account_id": 266,
+    "account_url": "/teams/266",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "UCNCyber",
+    "score": 710,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 605,
+        "oauth_id": null,
+        "name": "retsam",
+        "score": 500,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 613,
+        "oauth_id": null,
+        "name": "svu",
+        "score": 25,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 615,
+        "oauth_id": null,
+        "name": "Northwind",
+        "score": 45,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 619,
+        "oauth_id": null,
+        "name": "Kl\u00f8ve",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 621,
+        "oauth_id": null,
+        "name": "brhv",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 650,
+        "oauth_id": null,
+        "name": "lany",
+        "score": 140,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 109,
+    "account_id": 172,
+    "account_url": "/teams/172",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Freecheckpoint",
+    "score": 708,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 381,
+        "oauth_id": null,
+        "name": "thevaal",
+        "score": 300,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 498,
+        "oauth_id": null,
+        "name": "marin_",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 503,
+        "oauth_id": null,
+        "name": "Ola Titova",
+        "score": 35,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 538,
+        "oauth_id": null,
+        "name": "Le0ff",
+        "score": 348,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 539,
+        "oauth_id": null,
+        "name": "Sasza",
+        "score": 15,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 540,
+        "oauth_id": null,
+        "name": "Szalony bak\u0142a\u017can",
+        "score": 10,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 542,
+        "oauth_id": null,
+        "name": "GangusBambino",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 110,
+    "account_id": 241,
+    "account_url": "/teams/241",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "AXE",
+    "score": 700,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 558,
+        "oauth_id": null,
+        "name": "AXE",
+        "score": 700,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 111,
+    "account_id": 80,
+    "account_url": "/teams/80",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "{Bin@ry}",
+    "score": 675,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 167,
+        "oauth_id": null,
+        "name": "vigolz",
+        "score": 75,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 169,
+        "oauth_id": null,
+        "name": "spandauer",
+        "score": 270,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 225,
+        "oauth_id": null,
+        "name": "Paygornian",
+        "score": 330,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 112,
+    "account_id": 122,
+    "account_url": "/teams/122",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Telenor BM - 404 Business Not Found",
+    "score": 660,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 241,
+        "oauth_id": null,
+        "name": "LDV",
+        "score": 540,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 368,
+        "oauth_id": null,
+        "name": "Netninja",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 373,
+        "oauth_id": null,
+        "name": "Snake",
+        "score": 15,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 390,
+        "oauth_id": null,
+        "name": "Morpheus",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 549,
+        "oauth_id": null,
+        "name": "L\u00e6rke",
+        "score": 105,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 113,
+    "account_id": 316,
+    "account_url": "/teams/316",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "evergreen",
+    "score": 656,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 746,
+        "oauth_id": null,
+        "name": "julmust",
+        "score": 561,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 749,
+        "oauth_id": null,
+        "name": "Lorac",
+        "score": 95,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 114,
+    "account_id": 203,
+    "account_url": "/teams/203",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "duck",
+    "score": 650,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 142,
+        "oauth_id": null,
+        "name": "duck",
+        "score": 650,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 115,
+    "account_id": 188,
+    "account_url": "/teams/188",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "WorksOnMine",
+    "score": 635,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 133,
+        "oauth_id": null,
+        "name": "MrFaws",
+        "score": 520,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 435,
+        "oauth_id": null,
+        "name": "turell4k",
+        "score": 115,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 436,
+        "oauth_id": null,
+        "name": "Deevilman",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 470,
+        "oauth_id": null,
+        "name": "Sebbisebsi",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 116,
+    "account_id": 297,
+    "account_url": "/teams/297",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Muffins",
+    "score": 610,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 699,
+        "oauth_id": null,
+        "name": "MuffinFar",
+        "score": 610,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 117,
+    "account_id": 186,
+    "account_url": "/teams/186",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Just4Fun",
+    "score": 610,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 420,
+        "oauth_id": null,
+        "name": "loneW0lf",
+        "score": 610,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 118,
+    "account_id": 96,
+    "account_url": "/teams/96",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Hundredekodeforsoeg",
+    "score": 610,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 190,
+        "oauth_id": null,
+        "name": "Hundredekodeforsoeg",
+        "score": 610,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 119,
+    "account_id": 307,
+    "account_url": "/teams/307",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Lone",
+    "score": 595,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 720,
+        "oauth_id": null,
+        "name": "Anders",
+        "score": 595,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 120,
+    "account_id": 32,
+    "account_url": "/teams/32",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "ADO",
+    "score": 585,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 50,
+        "oauth_id": null,
+        "name": "zetles",
+        "score": 200,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 58,
+        "oauth_id": null,
+        "name": "sh1nobi",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 243,
+        "oauth_id": null,
+        "name": "banjo",
+        "score": 200,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 363,
+        "oauth_id": null,
+        "name": "justgab",
+        "score": 185,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 121,
+    "account_id": 265,
+    "account_url": "/teams/265",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "-W-",
+    "score": 576,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 606,
+        "oauth_id": null,
+        "name": "W",
+        "score": 576,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 122,
+    "account_id": 145,
+    "account_url": "/teams/145",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "u5ual9uy",
+    "score": 575,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 303,
+        "oauth_id": null,
+        "name": "TheUsual",
+        "score": 575,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 123,
+    "account_id": 165,
+    "account_url": "/teams/165",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "De tunge skinner",
+    "score": 570,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 361,
+        "oauth_id": null,
+        "name": "babuman",
+        "score": 530,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 391,
+        "oauth_id": null,
+        "name": "Marineret\u00c6g",
+        "score": 40,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 474,
+        "oauth_id": null,
+        "name": "Sander_GOAT",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 617,
+        "oauth_id": null,
+        "name": "kaws",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 124,
+    "account_id": 264,
+    "account_url": "/teams/264",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "HTC lugter af GNU",
+    "score": 560,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 584,
+        "oauth_id": null,
+        "name": "oddbit",
+        "score": 560,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 750,
+        "oauth_id": null,
+        "name": "onkel_thorvald",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 125,
+    "account_id": 98,
+    "account_url": "/teams/98",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Hjemmesyltet siden 23",
+    "score": 555,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 191,
+        "oauth_id": null,
+        "name": "ArtTheRestart",
+        "score": 120,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 197,
+        "oauth_id": null,
+        "name": "CloudyToast",
+        "score": 435,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 126,
+    "account_id": 176,
+    "account_url": "/teams/176",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "TE",
+    "score": 550,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 393,
+        "oauth_id": null,
+        "name": "civ007",
+        "score": 355,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 473,
+        "oauth_id": null,
+        "name": "bitsPlease",
+        "score": 195,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 127,
+    "account_id": 163,
+    "account_url": "/teams/163",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "PDNisserne",
+    "score": 545,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 185,
+        "oauth_id": null,
+        "name": "NOPLord",
+        "score": 545,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 128,
+    "account_id": 286,
+    "account_url": "/teams/286",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "aogt",
+    "score": 545,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 672,
+        "oauth_id": null,
+        "name": "feotopia",
+        "score": 115,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 725,
+        "oauth_id": null,
+        "name": "wincing",
+        "score": 430,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 129,
+    "account_id": 199,
+    "account_url": "/teams/199",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "horselover123",
+    "score": 540,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 451,
+        "oauth_id": null,
+        "name": "horselover123",
+        "score": 540,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 130,
+    "account_id": 287,
+    "account_url": "/teams/287",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "CloisterF",
+    "score": 510,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 673,
+        "oauth_id": null,
+        "name": "CloisterF",
+        "score": 435,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 700,
+        "oauth_id": null,
+        "name": "DrPeb",
+        "score": 75,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 131,
+    "account_id": 239,
+    "account_url": "/teams/239",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "limeeattack",
+    "score": 505,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 559,
+        "oauth_id": null,
+        "name": "limeeattack",
+        "score": 505,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 132,
+    "account_id": 93,
+    "account_url": "/teams/93",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "TehGrills",
+    "score": 500,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 94,
+        "oauth_id": null,
+        "name": "hackergrrl",
+        "score": 500,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 133,
+    "account_id": 211,
+    "account_url": "/teams/211",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Netcompany123",
+    "score": 500,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 491,
+        "oauth_id": null,
+        "name": "janipai",
+        "score": 95,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 523,
+        "oauth_id": null,
+        "name": "torben2sm\u00f8gs",
+        "score": 405,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 134,
+    "account_id": 315,
+    "account_url": "/teams/315",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Databrocks",
+    "score": 495,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 742,
+        "oauth_id": null,
+        "name": "L4nka",
+        "score": 495,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 135,
+    "account_id": 54,
+    "account_url": "/teams/54",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "ProServ",
+    "score": 485,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 105,
+        "oauth_id": null,
+        "name": "mdy",
+        "score": 35,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 157,
+        "oauth_id": null,
+        "name": "Marek",
+        "score": 130,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 358,
+        "oauth_id": null,
+        "name": "Piotr",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 360,
+        "oauth_id": null,
+        "name": "eha-tu",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 362,
+        "oauth_id": null,
+        "name": "mrj",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 364,
+        "oauth_id": null,
+        "name": "lexo",
+        "score": 320,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 136,
+    "account_id": 149,
+    "account_url": "/teams/149",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Potatos",
+    "score": 475,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 307,
+        "oauth_id": null,
+        "name": "dossen",
+        "score": 90,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 308,
+        "oauth_id": null,
+        "name": "Fl\u00f8dekartoffel",
+        "score": 385,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 310,
+        "oauth_id": null,
+        "name": "Chips",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 137,
+    "account_id": 245,
+    "account_url": "/teams/245",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "TegneStuen",
+    "score": 475,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 532,
+        "oauth_id": null,
+        "name": "Yannchick",
+        "score": 475,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 618,
+        "oauth_id": null,
+        "name": "esben",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 655,
+        "oauth_id": null,
+        "name": "BOb4",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 138,
+    "account_id": 263,
+    "account_url": "/teams/263",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "larpers",
+    "score": 475,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 603,
+        "oauth_id": null,
+        "name": "larper_0x0",
+        "score": 475,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 139,
+    "account_id": 243,
+    "account_url": "/teams/243",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Team gareN",
+    "score": 475,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 564,
+        "oauth_id": null,
+        "name": "gareN",
+        "score": 475,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 140,
+    "account_id": 209,
+    "account_url": "/teams/209",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Javo",
+    "score": 470,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 487,
+        "oauth_id": null,
+        "name": "Javo",
+        "score": 420,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 496,
+        "oauth_id": null,
+        "name": "Amos",
+        "score": 50,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 141,
+    "account_id": 53,
+    "account_url": "/teams/53",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Banditter i Habitter",
+    "score": 470,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 107,
+        "oauth_id": null,
+        "name": "IKnowYouRider",
+        "score": 470,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 142,
+    "account_id": 193,
+    "account_url": "/teams/193",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "LiveLoveAsbestos",
+    "score": 465,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 439,
+        "oauth_id": null,
+        "name": "Fewwick",
+        "score": 175,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 441,
+        "oauth_id": null,
+        "name": "fox_combo",
+        "score": 245,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 444,
+        "oauth_id": null,
+        "name": "53m3n470r",
+        "score": 45,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 143,
+    "account_id": 143,
+    "account_url": "/teams/143",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "lucile j",
+    "score": 460,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 299,
+        "oauth_id": null,
+        "name": "lucile",
+        "score": 460,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 144,
+    "account_id": 312,
+    "account_url": "/teams/312",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "mit eget team",
+    "score": 460,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 736,
+        "oauth_id": null,
+        "name": "daspan",
+        "score": 460,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 145,
+    "account_id": 136,
+    "account_url": "/teams/136",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Suhrs",
+    "score": 435,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 281,
+        "oauth_id": null,
+        "name": "Tytteb\u00e6r",
+        "score": 435,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 146,
+    "account_id": 293,
+    "account_url": "/teams/293",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "banjomin",
+    "score": 435,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 479,
+        "oauth_id": null,
+        "name": "banjomin",
+        "score": 435,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 147,
+    "account_id": 268,
+    "account_url": "/teams/268",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Cybersikkerhed UCN",
+    "score": 430,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 620,
+        "oauth_id": null,
+        "name": "Hackerman05",
+        "score": 175,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 640,
+        "oauth_id": null,
+        "name": "Knoglen",
+        "score": 130,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 641,
+        "oauth_id": null,
+        "name": "Ivana",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 642,
+        "oauth_id": null,
+        "name": "Frikard Ellemand",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 645,
+        "oauth_id": null,
+        "name": "kasperth.kt",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 646,
+        "oauth_id": null,
+        "name": "Tobs",
+        "score": 90,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 647,
+        "oauth_id": null,
+        "name": "CYBChris",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 651,
+        "oauth_id": null,
+        "name": "Hackerman07",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 653,
+        "oauth_id": null,
+        "name": "Inely",
+        "score": 35,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 704,
+        "oauth_id": null,
+        "name": "Young_kapsel",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 148,
+    "account_id": 278,
+    "account_url": "/teams/278",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "CCNH",
+    "score": 425,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 648,
+        "oauth_id": null,
+        "name": "Neoks",
+        "score": 425,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 149,
+    "account_id": 253,
+    "account_url": "/teams/253",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "OT_Reindeer",
+    "score": 420,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 585,
+        "oauth_id": null,
+        "name": "Finn",
+        "score": 420,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 587,
+        "oauth_id": null,
+        "name": "AutoPwn_Agent",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 150,
+    "account_id": 208,
+    "account_url": "/teams/208",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "AMF",
+    "score": 410,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 482,
+        "oauth_id": null,
+        "name": "AMF",
+        "score": 410,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 151,
+    "account_id": 140,
+    "account_url": "/teams/140",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "404:flagNotFound{}",
+    "score": 410,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 295,
+        "oauth_id": null,
+        "name": "DefaultUser",
+        "score": 410,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 152,
+    "account_id": 304,
+    "account_url": "/teams/304",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "AspIT Esbjerg",
+    "score": 410,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 716,
+        "oauth_id": null,
+        "name": "RasmusMidjord",
+        "score": 265,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 721,
+        "oauth_id": null,
+        "name": "Toxins",
+        "score": 145,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 727,
+        "oauth_id": null,
+        "name": "ll",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 153,
+    "account_id": 88,
+    "account_url": "/teams/88",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "mapping",
+    "score": 407,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 180,
+        "oauth_id": null,
+        "name": "skn",
+        "score": 407,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 154,
+    "account_id": 197,
+    "account_url": "/teams/197",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "OUHohoho",
+    "score": 400,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 306,
+        "oauth_id": null,
+        "name": "Stigth",
+        "score": 155,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 446,
+        "oauth_id": null,
+        "name": "rsyd-jbild",
+        "score": 245,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 155,
+    "account_id": 212,
+    "account_url": "/teams/212",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "__ __",
+    "score": 395,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 493,
+        "oauth_id": null,
+        "name": "37a6259cc0c1dae299a7866489dff0bd",
+        "score": 395,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 156,
+    "account_id": 138,
+    "account_url": "/teams/138",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": ":(){ :|:& };:",
+    "score": 390,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 284,
+        "oauth_id": null,
+        "name": "lukas",
+        "score": 390,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 157,
+    "account_id": 252,
+    "account_url": "/teams/252",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "NamingTeamsIsAlsoHard",
+    "score": 387,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 583,
+        "oauth_id": null,
+        "name": "NamingThingsIsHard",
+        "score": 387,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 158,
+    "account_id": 184,
+    "account_url": "/teams/184",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "team.red",
+    "score": 385,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 414,
+        "oauth_id": null,
+        "name": "stahl",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 421,
+        "oauth_id": null,
+        "name": "Hegelund",
+        "score": 385,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 159,
+    "account_id": 238,
+    "account_url": "/teams/238",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "\\(\\zeta(s) = \\sum_{n=1}^{\\infty} \\frac{1}{n^s}\\)",
+    "score": 385,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 556,
+        "oauth_id": null,
+        "name": "\ud83d\ude0f",
+        "score": 385,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 160,
+    "account_id": 154,
+    "account_url": "/teams/154",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Valdyr",
+    "score": 380,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 320,
+        "oauth_id": null,
+        "name": "r4gn4r0k7",
+        "score": 380,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 161,
+    "account_id": 318,
+    "account_url": "/teams/318",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Auranyx",
+    "score": 370,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 751,
+        "oauth_id": null,
+        "name": "auranyx",
+        "score": 370,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 162,
+    "account_id": 155,
+    "account_url": "/teams/155",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "ChristmasTreeFoot_and_decorations",
+    "score": 365,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 321,
+        "oauth_id": null,
+        "name": "Nathan.Zachary",
+        "score": 365,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 163,
+    "account_id": 61,
+    "account_url": "/teams/61",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "The Enablers",
+    "score": 360,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 119,
+        "oauth_id": null,
+        "name": "Plug Four",
+        "score": 160,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 124,
+        "oauth_id": null,
+        "name": "CamolCase",
+        "score": 200,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 164,
+    "account_id": 205,
+    "account_url": "/teams/205",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "MeMyselfAndI",
+    "score": 350,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 344,
+        "oauth_id": null,
+        "name": "Sander",
+        "score": 350,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 165,
+    "account_id": 75,
+    "account_url": "/teams/75",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Santas LAMA",
+    "score": 345,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 154,
+        "oauth_id": null,
+        "name": "AVIJ",
+        "score": 335,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 236,
+        "oauth_id": null,
+        "name": "CM er sej!",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 237,
+        "oauth_id": null,
+        "name": "JSLH",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 343,
+        "oauth_id": null,
+        "name": "BigD",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 383,
+        "oauth_id": null,
+        "name": "Thomasr13",
+        "score": 10,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 166,
+    "account_id": 267,
+    "account_url": "/teams/267",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "danish bacon",
+    "score": 345,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 611,
+        "oauth_id": null,
+        "name": "soyakongen",
+        "score": 345,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 167,
+    "account_id": 295,
+    "account_url": "/teams/295",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "codecrackers",
+    "score": 345,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 656,
+        "oauth_id": null,
+        "name": "alexpolo",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 695,
+        "oauth_id": null,
+        "name": "Dk-ild",
+        "score": 345,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 168,
+    "account_id": 191,
+    "account_url": "/teams/191",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "E42494",
+    "score": 335,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 437,
+        "oauth_id": null,
+        "name": "thuf1r",
+        "score": 335,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 169,
+    "account_id": 111,
+    "account_url": "/teams/111",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Jensen Huang",
+    "score": 335,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 78,
+        "oauth_id": null,
+        "name": "lilLeslie",
+        "score": 335,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 170,
+    "account_id": 85,
+    "account_url": "/teams/85",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "tefyn",
+    "score": 325,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 171,
+        "oauth_id": null,
+        "name": "helged",
+        "score": 250,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 277,
+        "oauth_id": null,
+        "name": "JULie",
+        "score": 75,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 171,
+    "account_id": 187,
+    "account_url": "/teams/187",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Julekuglerne",
+    "score": 320,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 412,
+        "oauth_id": null,
+        "name": "trk",
+        "score": 320,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 172,
+    "account_id": 34,
+    "account_url": "/teams/34",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "DNMH",
+    "score": 315,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 57,
+        "oauth_id": null,
+        "name": "DLOC",
+        "score": 115,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 740,
+        "oauth_id": null,
+        "name": "ForeverNissen",
+        "score": 200,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 173,
+    "account_id": 68,
+    "account_url": "/teams/68",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "RegionMidt",
+    "score": 300,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 140,
+        "oauth_id": null,
+        "name": "Sophienator",
+        "score": 20,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 141,
+        "oauth_id": null,
+        "name": "0xFunk",
+        "score": 280,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 174,
+    "account_id": 275,
+    "account_url": "/teams/275",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "ChristmasTime",
+    "score": 280,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 635,
+        "oauth_id": null,
+        "name": "Just4Fun",
+        "score": 280,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 175,
+    "account_id": 255,
+    "account_url": "/teams/255",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "mark5108",
+    "score": 275,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 588,
+        "oauth_id": null,
+        "name": "mark5108",
+        "score": 275,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 176,
+    "account_id": 250,
+    "account_url": "/teams/250",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "off balance",
+    "score": 260,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 518,
+        "oauth_id": null,
+        "name": "Off Balance",
+        "score": 260,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 177,
+    "account_id": 207,
+    "account_url": "/teams/207",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "slydane",
+    "score": 255,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 480,
+        "oauth_id": null,
+        "name": "slydane",
+        "score": 30,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 481,
+        "oauth_id": null,
+        "name": "oscar",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 483,
+        "oauth_id": null,
+        "name": "UsifedNQP",
+        "score": 60,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 484,
+        "oauth_id": null,
+        "name": "Phalai",
+        "score": 165,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 178,
+    "account_id": 101,
+    "account_url": "/teams/101",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Team U-dal",
+    "score": 240,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 201,
+        "oauth_id": null,
+        "name": "PeterFisk",
+        "score": 240,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 179,
+    "account_id": 254,
+    "account_url": "/teams/254",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Heiberg",
+    "score": 240,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 586,
+        "oauth_id": null,
+        "name": "Lauge Heiberg",
+        "score": 240,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 180,
+    "account_id": 159,
+    "account_url": "/teams/159",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "d3vboi",
+    "score": 225,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 336,
+        "oauth_id": null,
+        "name": "d3vboi",
+        "score": 225,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 181,
+    "account_id": 14,
+    "account_url": "/teams/14",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "TFF",
+    "score": 220,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 16,
+        "oauth_id": null,
+        "name": "Defterdar",
+        "score": 220,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 182,
+    "account_id": 224,
+    "account_url": "/teams/224",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "LittleBrother",
+    "score": 215,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 513,
+        "oauth_id": null,
+        "name": "blobbor",
+        "score": 190,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 551,
+        "oauth_id": null,
+        "name": "Beneh4ckr",
+        "score": 25,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 183,
+    "account_id": 156,
+    "account_url": "/teams/156",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Sleigh The System",
+    "score": 215,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 324,
+        "oauth_id": null,
+        "name": "Nikolai",
+        "score": 215,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 325,
+        "oauth_id": null,
+        "name": "Derek",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 184,
+    "account_id": 166,
+    "account_url": "/teams/166",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "pays123456",
+    "score": 215,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 229,
+        "oauth_id": null,
+        "name": "hunter2",
+        "score": 215,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 185,
+    "account_id": 285,
+    "account_url": "/teams/285",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "SoloRevisorKurt",
+    "score": 210,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 671,
+        "oauth_id": null,
+        "name": "RevisorKurtSolo",
+        "score": 210,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 186,
+    "account_id": 183,
+    "account_url": "/teams/183",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Team Spirit",
+    "score": 205,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 413,
+        "oauth_id": null,
+        "name": "Khanoah",
+        "score": 10,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 416,
+        "oauth_id": null,
+        "name": "notanalien",
+        "score": 40,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 453,
+        "oauth_id": null,
+        "name": "NissenHackeren",
+        "score": 155,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 553,
+        "oauth_id": null,
+        "name": "Yeatlover1337",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 554,
+        "oauth_id": null,
+        "name": "AndyMannyKanIkkeCTFe",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 187,
+    "account_id": 236,
+    "account_url": "/teams/236",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "noob",
+    "score": 205,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 547,
+        "oauth_id": null,
+        "name": "battleboy123",
+        "score": 205,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 188,
+    "account_id": 50,
+    "account_url": "/teams/50",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Nisserne_Fra_NIRAS",
+    "score": 200,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 101,
+        "oauth_id": null,
+        "name": "Luxor",
+        "score": 200,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 103,
+        "oauth_id": null,
+        "name": "Ruderkonge",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 189,
+    "account_id": 228,
+    "account_url": "/teams/228",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "s1ngl3_cr0mes",
+    "score": 200,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 153,
+        "oauth_id": null,
+        "name": "Emmatl",
+        "score": 200,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 190,
+    "account_id": 230,
+    "account_url": "/teams/230",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "CW82",
+    "score": 195,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 533,
+        "oauth_id": null,
+        "name": "CW82",
+        "score": 195,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 191,
+    "account_id": 234,
+    "account_url": "/teams/234",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Bj\u00f8rnebanden",
+    "score": 175,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 546,
+        "oauth_id": null,
+        "name": "Muscle-baby",
+        "score": 25,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 576,
+        "oauth_id": null,
+        "name": "SandySandals",
+        "score": 25,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 578,
+        "oauth_id": null,
+        "name": "Snowysandals",
+        "score": 125,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 192,
+    "account_id": 313,
+    "account_url": "/teams/313",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "De tre pulled pork burgere",
+    "score": 175,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 737,
+        "oauth_id": null,
+        "name": "escargot",
+        "score": 175,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 193,
+    "account_id": 222,
+    "account_url": "/teams/222",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "tabletop",
+    "score": 170,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 509,
+        "oauth_id": null,
+        "name": "santacookies",
+        "score": 170,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 515,
+        "oauth_id": null,
+        "name": "jak",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 194,
+    "account_id": 56,
+    "account_url": "/teams/56",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Telenor BSA - 404 Solution Not Found",
+    "score": 145,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 113,
+        "oauth_id": null,
+        "name": "louise",
+        "score": 10,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 115,
+        "oauth_id": null,
+        "name": "FRTB",
+        "score": 135,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 118,
+        "oauth_id": null,
+        "name": "SJAKO",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 163,
+        "oauth_id": null,
+        "name": "Haacki",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 195,
+    "account_id": 198,
+    "account_url": "/teams/198",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Kernel Sanders",
+    "score": 140,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 448,
+        "oauth_id": null,
+        "name": "Daloonofdoom",
+        "score": 140,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 196,
+    "account_id": 281,
+    "account_url": "/teams/281",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "ItsAliens",
+    "score": 135,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 254,
+        "oauth_id": null,
+        "name": "alienspacescout",
+        "score": 135,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 197,
+    "account_id": 210,
+    "account_url": "/teams/210",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Holger",
+    "score": 115,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 488,
+        "oauth_id": null,
+        "name": "jebi",
+        "score": 115,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 198,
+    "account_id": 249,
+    "account_url": "/teams/249",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "SpeedyGoose",
+    "score": 115,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 581,
+        "oauth_id": null,
+        "name": "Username",
+        "score": 115,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 199,
+    "account_id": 33,
+    "account_url": "/teams/33",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Async Return",
+    "score": 115,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 56,
+        "oauth_id": null,
+        "name": "CacheOverwrite",
+        "score": 115,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 200,
+    "account_id": 310,
+    "account_url": "/teams/310",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "ITT",
+    "score": 115,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 729,
+        "oauth_id": null,
+        "name": "Emilhk123",
+        "score": 10,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 730,
+        "oauth_id": null,
+        "name": "MARTEN",
+        "score": 105,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 731,
+        "oauth_id": null,
+        "name": "Bogdan",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 201,
+    "account_id": 72,
+    "account_url": "/teams/72",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Sol",
+    "score": 110,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 150,
+        "oauth_id": null,
+        "name": "zuabua",
+        "score": 110,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 202,
+    "account_id": 242,
+    "account_url": "/teams/242",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "kaktus",
+    "score": 110,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 563,
+        "oauth_id": null,
+        "name": "kaktsu",
+        "score": 110,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 203,
+    "account_id": 106,
+    "account_url": "/teams/106",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "lilleole",
+    "score": 100,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 212,
+        "oauth_id": null,
+        "name": "Malte Burhenne",
+        "score": 100,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 204,
+    "account_id": 100,
+    "account_url": "/teams/100",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "NCO",
+    "score": 100,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 189,
+        "oauth_id": null,
+        "name": "M",
+        "score": 100,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 205,
+    "account_id": 215,
+    "account_url": "/teams/215",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "TeamSnaps",
+    "score": 95,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 499,
+        "oauth_id": null,
+        "name": "TestTheNisse",
+        "score": 95,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 206,
+    "account_id": 70,
+    "account_url": "/teams/70",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "CC",
+    "score": 90,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 144,
+        "oauth_id": null,
+        "name": "circuitcicada",
+        "score": 90,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 207,
+    "account_id": 271,
+    "account_url": "/teams/271",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "a",
+    "score": 90,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 628,
+        "oauth_id": null,
+        "name": "MIVV",
+        "score": 90,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 208,
+    "account_id": 303,
+    "account_url": "/teams/303",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "x3Yr55YbxrwiXam!RU8aU3F&rz3xhXlFU5*^x4NYmnNRkB2S10OiKmjfBUlKP6Le%Q6WKHEgHZ*@*FlHMkDWAoSkrA%J*#Uy^*nlFY1YjAJ!k%@LAv2N^u7eGZc2jbBb",
+    "score": 90,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 712,
+        "oauth_id": null,
+        "name": "hjulmand",
+        "score": 90,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 209,
+    "account_id": 301,
+    "account_url": "/teams/301",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Baws Team",
+    "score": 90,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 709,
+        "oauth_id": null,
+        "name": "Tke",
+        "score": 90,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 210,
+    "account_id": 108,
+    "account_url": "/teams/108",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "teamotter",
+    "score": 70,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 217,
+        "oauth_id": null,
+        "name": "secretotter",
+        "score": 70,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 211,
+    "account_id": 157,
+    "account_url": "/teams/157",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Gubbarna",
+    "score": 70,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 204,
+        "oauth_id": null,
+        "name": "S\u00f8ren",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 328,
+        "oauth_id": null,
+        "name": "Fihl",
+        "score": 70,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 212,
+    "account_id": 15,
+    "account_url": "/teams/15",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Travl og tr\u00e6t",
+    "score": 65,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 18,
+        "oauth_id": null,
+        "name": "BigPharmand",
+        "score": 10,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 385,
+        "oauth_id": null,
+        "name": "TAX",
+        "score": 55,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 213,
+    "account_id": 214,
+    "account_url": "/teams/214",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Team Fisk",
+    "score": 65,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 497,
+        "oauth_id": null,
+        "name": "Fisker",
+        "score": 65,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 214,
+    "account_id": 284,
+    "account_url": "/teams/284",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "LokesTeam",
+    "score": 65,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 670,
+        "oauth_id": null,
+        "name": "loke",
+        "score": 65,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 215,
+    "account_id": 227,
+    "account_url": "/teams/227",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Svend Sveskesk\u00e6g",
+    "score": 60,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 519,
+        "oauth_id": null,
+        "name": "Svend Sveskesk\u00e6g",
+        "score": 60,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 216,
+    "account_id": 262,
+    "account_url": "/teams/262",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "vmp",
+    "score": 60,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 602,
+        "oauth_id": null,
+        "name": "emil-ey",
+        "score": 60,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 217,
+    "account_id": 150,
+    "account_url": "/teams/150",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Theflyingpenguins",
+    "score": 55,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 312,
+        "oauth_id": null,
+        "name": "jensjakobandersen",
+        "score": 55,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 218,
+    "account_id": 219,
+    "account_url": "/teams/219",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Firefighter",
+    "score": 50,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 507,
+        "oauth_id": null,
+        "name": "Firefighter",
+        "score": 50,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 219,
+    "account_id": 257,
+    "account_url": "/teams/257",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Aquelty",
+    "score": 50,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 589,
+        "oauth_id": null,
+        "name": "Aquelty",
+        "score": 50,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 220,
+    "account_id": 170,
+    "account_url": "/teams/170",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "|-|1st0r3an",
+    "score": 45,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 378,
+        "oauth_id": null,
+        "name": "|-|1st0r3an",
+        "score": 45,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 221,
+    "account_id": 298,
+    "account_url": "/teams/298",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "citronm\u00e5ne",
+    "score": 45,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 702,
+        "oauth_id": null,
+        "name": "citronm\u00e5ne",
+        "score": 45,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 222,
+    "account_id": 167,
+    "account_url": "/teams/167",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Team Vidar",
+    "score": 45,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 365,
+        "oauth_id": null,
+        "name": "Potifar",
+        "score": 45,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 223,
+    "account_id": 182,
+    "account_url": "/teams/182",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "DanskeSigmas",
+    "score": 40,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 386,
+        "oauth_id": null,
+        "name": "SnivySniper",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 398,
+        "oauth_id": null,
+        "name": "ChickenJockey64",
+        "score": 40,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 224,
+    "account_id": 229,
+    "account_url": "/teams/229",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Snowmans",
+    "score": 30,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 531,
+        "oauth_id": null,
+        "name": "Snowmans",
+        "score": 30,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 225,
+    "account_id": 233,
+    "account_url": "/teams/233",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Hackface",
+    "score": 30,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 545,
+        "oauth_id": null,
+        "name": "Hackface",
+        "score": 30,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 226,
+    "account_id": 280,
+    "account_url": "/teams/280",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "You always walk alone",
+    "score": 30,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 657,
+        "oauth_id": null,
+        "name": "sebbelebbe",
+        "score": 30,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 227,
+    "account_id": 112,
+    "account_url": "/teams/112",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "IRCMonkey",
+    "score": 30,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 221,
+        "oauth_id": null,
+        "name": "IRCMonkey",
+        "score": 30,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 228,
+    "account_id": 121,
+    "account_url": "/teams/121",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "nbondesen",
+    "score": 25,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 227,
+        "oauth_id": null,
+        "name": "nbondesen",
+        "score": 25,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 229,
+    "account_id": 206,
+    "account_url": "/teams/206",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Kina",
+    "score": 25,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 476,
+        "oauth_id": null,
+        "name": "Gongbao",
+        "score": 25,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 230,
+    "account_id": 309,
+    "account_url": "/teams/309",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Bounty",
+    "score": 25,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 726,
+        "oauth_id": null,
+        "name": "Bligh",
+        "score": 25,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 231,
+    "account_id": 161,
+    "account_url": "/teams/161",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "skovtroldene",
+    "score": 10,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 186,
+        "oauth_id": null,
+        "name": "Holmefar",
+        "score": 10,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 232,
+    "account_id": 168,
+    "account_url": "/teams/168",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "DingDong",
+    "score": 10,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 372,
+        "oauth_id": null,
+        "name": "Donseladen",
+        "score": 10,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 233,
+    "account_id": 174,
+    "account_url": "/teams/174",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Giraffens venner",
+    "score": 10,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 388,
+        "oauth_id": null,
+        "name": "Den st\u00e5lsatte giraf",
+        "score": 10,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 234,
+    "account_id": 60,
+    "account_url": "/teams/60",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Benign Malware",
+    "score": 10,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 122,
+        "oauth_id": null,
+        "name": "William",
+        "score": 10,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 235,
+    "account_id": 129,
+    "account_url": "/teams/129",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Yep",
+    "score": 10,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 261,
+        "oauth_id": null,
+        "name": "Stiggo",
+        "score": 10,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 236,
+    "account_id": 162,
+    "account_url": "/teams/162",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "sghl",
+    "score": 10,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 353,
+        "oauth_id": null,
+        "name": "juba",
+        "score": 10,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 237,
+    "account_id": 189,
+    "account_url": "/teams/189",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Tester1",
+    "score": 10,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 427,
+        "oauth_id": null,
+        "name": "Tester1",
+        "score": 10,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 238,
+    "account_id": 202,
+    "account_url": "/teams/202",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Solo",
+    "score": 10,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 465,
+        "oauth_id": null,
+        "name": "magnus5000",
+        "score": 10,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 239,
+    "account_id": 153,
+    "account_url": "/teams/153",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "team_ra",
+    "score": 10,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 319,
+        "oauth_id": null,
+        "name": "n7000",
+        "score": 10,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 240,
+    "account_id": 218,
+    "account_url": "/teams/218",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "ghostdog",
+    "score": 10,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 505,
+        "oauth_id": null,
+        "name": "ghostdog",
+        "score": 10,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 241,
+    "account_id": 220,
+    "account_url": "/teams/220",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "hsm",
+    "score": 10,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 508,
+        "oauth_id": null,
+        "name": "r00thun7er",
+        "score": 10,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 242,
+    "account_id": 223,
+    "account_url": "/teams/223",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Testa",
+    "score": 10,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 506,
+        "oauth_id": null,
+        "name": "mp3manse",
+        "score": 10,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 243,
+    "account_id": 151,
+    "account_url": "/teams/151",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Momse&Thomse",
+    "score": 10,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 314,
+        "oauth_id": null,
+        "name": "Adathing",
+        "score": 10,
+        "bracket_id": null,
+        "bracket_name": null
+      },
+      {
+        "id": 316,
+        "oauth_id": null,
+        "name": "Momse",
+        "score": 0,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 244,
+    "account_id": 194,
+    "account_url": "/teams/194",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "skaljegvirkeligdet?",
+    "score": 10,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 442,
+        "oauth_id": null,
+        "name": "jegnissermedminnissemand",
+        "score": 10,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 245,
+    "account_id": 231,
+    "account_url": "/teams/231",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "SpeedAdmin",
+    "score": 10,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 534,
+        "oauth_id": null,
+        "name": "c3rkuit",
+        "score": 10,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 246,
+    "account_id": 232,
+    "account_url": "/teams/232",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Iceman",
+    "score": 10,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 543,
+        "oauth_id": null,
+        "name": "Iceman",
+        "score": 10,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 247,
+    "account_id": 240,
+    "account_url": "/teams/240",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Vendelboerne",
+    "score": 10,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 560,
+        "oauth_id": null,
+        "name": "TheSofa4",
+        "score": 10,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 248,
+    "account_id": 251,
+    "account_url": "/teams/251",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Minimum Effort",
+    "score": 10,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 200,
+        "oauth_id": null,
+        "name": "minimumeffort",
+        "score": 10,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 249,
+    "account_id": 276,
+    "account_url": "/teams/276",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Holbech-Klanen",
+    "score": 10,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 639,
+        "oauth_id": null,
+        "name": "Plantemand",
+        "score": 10,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 250,
+    "account_id": 277,
+    "account_url": "/teams/277",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "MO3",
+    "score": 10,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 643,
+        "oauth_id": null,
+        "name": "SorenMDK",
+        "score": 10,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 251,
+    "account_id": 291,
+    "account_url": "/teams/291",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Sejehugo",
+    "score": 10,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 683,
+        "oauth_id": null,
+        "name": "sejehugo",
+        "score": 10,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 252,
+    "account_id": 113,
+    "account_url": "/teams/113",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Pridbor",
+    "score": 10,
+    "bracket_id": 2,
+    "bracket_name": "AI-brug",
+    "members": [
+      {
+        "id": 222,
+        "oauth_id": null,
+        "name": "Pridbor",
+        "score": 10,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 253,
+    "account_id": 314,
+    "account_url": "/teams/314",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "Ale heca",
+    "score": 10,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 741,
+        "oauth_id": null,
+        "name": "Sta\u015bko&Marianko",
+        "score": 10,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  },
+  {
+    "pos": 254,
+    "account_id": 317,
+    "account_url": "/teams/317",
+    "account_type": "team",
+    "oauth_id": null,
+    "name": "AdamsFamely",
+    "score": 10,
+    "bracket_id": 1,
+    "bracket_name": "Intet AI-brug",
+    "members": [
+      {
+        "id": 747,
+        "oauth_id": null,
+        "name": "TheAdams",
+        "score": 10,
+        "bracket_id": null,
+        "bracket_name": null
+      }
+    ]
+  }
+]
