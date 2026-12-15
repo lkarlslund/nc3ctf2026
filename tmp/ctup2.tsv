@@ -1,9 +1,0 @@
-sib-tuple pair=0 ka=true huge=32M n=841 prod=200 cons=200 cookie=0 mode=0x0 hits=0 short cname="" ct="text/html; charset=UTF-8" pct="text/html; charset=UTF-8" ulen=0x400 foff=0 fsize=128 pvlen=3 fill=6 ckx=0 cklen=0 parts=1 nonhex=0 t=1.9s
-pair=1 ka=true huge=32M n=841 prod=200 cons=200 cookie=0 mode=0x0 hits=0 short cname="" ct="text/html; charset=UTF-8" pct="text/html; charset=UTF-8" ulen=0x400 foff=0 fsize=128 pvlen=3 fill=6 ckx=0 cklen=0 parts=1 nonhex=0 t=2.3s
-pair=2 ka=true huge=32M n=841 prod=200 cons=200 cookie=0 mode=0x0 hits=0 short cname="" ct="text/html; charset=UTF-8" pct="text/html; charset=UTF-8" ulen=0x400 foff=0 fsize=128 pvlen=3 fill=6 ckx=0 cklen=0 parts=1 nonhex=0 t=3.3s
-pair=3 ka=true huge=32M n=841 prod=200 cons=200 cookie=0 mode=0x0 hits=0 short cname="" ct="text/html; charset=UTF-8" pct="text/html; charset=UTF-8" ulen=0x400 foff=0 fsize=128 pvlen=3 fill=6 ckx=0 cklen=0 parts=1 nonhex=0 t=2.8s
-pair=4 ka=true huge=32M n=841 prod=200 cons=200 cookie=0 mode=0x0 hits=0 short cname="" ct="text/html; charset=UTF-8" pct="text/html; charset=UTF-8" ulen=0x400 foff=0 fsize=128 pvlen=3 fill=6 ckx=0 cklen=0 parts=1 nonhex=0 t=2.2s
-pair=5 ka=true huge=32M n=841 prod=200 cons=200 cookie=0 mode=0x0 hits=0 short cname="" ct="text/html; charset=UTF-8" pct="text/html; charset=UTF-8" ulen=0x400 foff=0 fsize=128 pvlen=3 fill=6 ckx=0 cklen=0 parts=1 nonhex=0 t=2.8s
-pair=6 ka=true huge=32M n=841 prod=200 cons=200 cookie=0 mode=0x0 hits=0 short cname="" ct="text/html; charset=UTF-8" pct="text/html; charset=UTF-8" ulen=0x400 foff=0 fsize=128 pvlen=3 fill=6 ckx=0 cklen=0 parts=1 nonhex=0 t=2.5s
-pair=7 ka=true huge=32M n=841 prod=200 cons=200 cookie=0 mode=0x0 hits=0 short cname="" ct="text/html; charset=UTF-8" pct="text/html; charset=UTF-8" ulen=0x400 foff=0 fsize=128 pvlen=3 fill=6 ckx=0 cklen=0 parts=1 nonhex=0 t=4.1s
-SIB-done

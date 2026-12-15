@@ -1,3 +1,0 @@
-== path=/index.php	pair=7 ka=true huge=64M n=841 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x1000 foff=0 fsize=64 pvlen=3 fill=48 ckx=0 cklen=0 parts=1 nonhex=0 sets=- psets=- lcookie=0 lmode=0x0 lhits=0 perr=EOF cerr=EOF t=0.8s
-== path=/live.php	pair=7 ka=true huge=64M n=841 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x1000 foff=0 fsize=64 pvlen=3 fill=48 ckx=0 cklen=0 parts=1 nonhex=0 sets=- psets=- lcookie=0 lmode=0x0 lhits=0 perr=EOF cerr=EOF t=0.8s
-== path=/upload.php	pair=7 ka=true huge=64M n=841 prod=0 cons=0 cookie=0 mode=0x0 hits=0 short cname="" ct="" pct="" ulen=0x1000 foff=0 fsize=64 pvlen=3 fill=48 ckx=0 cklen=0 parts=1 nonhex=0 sets=- psets=- lcookie=0 lmode=0x0 lhits=0 perr=EOF cerr=EOF t=0.8s

@@ -2390,7 +2390,7 @@ with how much the producer allocated before the fatal.
 
 ## 02.12 16:44: worker locality is not the problem either
 
-`bin/dgwsleak` (from `tmp/dgwsleak/main.go`, Go, stdlib only) sends the producer and the consumer of
+`bin/dgwsleak` (from `challenges/Den_gode_gamle_web_server/tools/go/dgwsleak/main.go`, Go, stdlib only) sends the producer and the consumer of
 stage 1 itself: the 1001 `p%04d` parts, the `PHPSESSID` NUL part, the progress part, the 64-byte file part
 and the `big` field, then `attacksessionid0001`, the `v%04d` filler fields and the 79-byte forged `1999`
 part with `len = 0x1000` at `0x10` and `L` at `0x18`. It reports the decoded cookie length and the dominant
@@ -2505,7 +2505,7 @@ The only behavioural gap left was the request *sequence*, which is what the next
 ## 02.12 17:04: request-sequence flags added to `dgwsleak`
 
 The Python tool does more than producer plus consumer, and the Go driver had been skipping parts of it.
-New flags, all in `tmp/dgwsleak/main.go` (mirrored to `solver/dgwsleak.go`):
+New flags, all in `challenges/Den_gode_gamle_web_server/tools/go/dgwsleak/main.go` (mirrored to `solver/dgwsleak.go`):
 
 | Flag | Purpose |
 | --- | --- |
@@ -2968,7 +2968,7 @@ That is the reason the remote has been inert: every remote run so far used
 
 Tools and files added in this stretch:
 
-- `tmp/dgwsleak`: new `-body <prefix>` writes the last pair's producer and
+- `challenges/Den_gode_gamle_web_server/tools/go/dgwsleak`: new `-body <prefix>` writes the last pair's producer and
   consumer response bodies to `<prefix>.pro`/`<prefix>.con`. The live consumer
   body is the static 1998 Santa page (`Content-Length: 3431`,
   `Server: Apache/2.4.66 (Ubuntu)`, `X-Powered-By: PHP/8.5.11`), with no
@@ -3293,7 +3293,7 @@ varied axis.
 
 `-ffile <path>` now reads the file part's bytes from a local file, and `fileBytes()` pads with
 `F` when `-fsize` exceeds the text, so one part can carry directives and size the heap at the
-same time. Added to `tmp/dgwsleak/main.go` and mirrored to
+same time. Added to `challenges/Den_gode_gamle_web_server/tools/go/dgwsleak/main.go` and mirrored to
 `challenges/Den_gode_gamle_web_server/solver/dgwsleak.go`.
 
 Measured with the corrected driver against the recreated instance:
@@ -3598,7 +3598,7 @@ per-request allocations that consume the freed slot before the next request read
 `dgwsleak` gained four flags that change what PHP allocates before the session is read: `-gn` and
 `-glen` add query-string parameters, which PHP parses into `$_GET`, and `-cn` and `-clen` add pairs
 to the `Cookie` header. The mirror at
-`challenges/Den_gode_gamle_web_server/solver/dgwsleak.go` is byte-identical to `tmp/dgwsleak/main.go`.
+`challenges/Den_gode_gamle_web_server/solver/dgwsleak.go` is byte-identical to `challenges/Den_gode_gamle_web_server/tools/go/dgwsleak/main.go`.
 
 **The lab responds to the query axis.** With `-huge 512 -n 841 -ulen 4096` fixed, the leak survives
 a wide region and fails outside it: `-gn 0` through `-gn 128` at `-glen 8` to `32` all print
@@ -3642,7 +3642,7 @@ it does not widen the leak.
 
 ## 124. Query-parameter axis, cookie-name knobs, and size-class flatness (2026-12-03 morning)
 
-New driver knobs in `tmp/dgwsleak/main.go` (mirrored to `solver/dgwsleak.go`):
+New driver knobs in `challenges/Den_gode_gamle_web_server/tools/go/dgwsleak/main.go` (mirrored to `solver/dgwsleak.go`):
 
 * `-gn`/`-glen`: add `?k0=v0&…` filler query parameters.
 * `-cn`/`-clen`: add extra `k=v` pairs to the `Cookie` header.
@@ -5192,7 +5192,7 @@ session-id string into the freed upload-progress bucket without an ini change.
 ## 148. `-fill` is a length, `-huge 32` is the cheap remote row, and the two containers disagree
 
 Corrected knob reading. `-fill` is the **consumer filler field length in bytes** (default 48,
-minimum 6), not a fill character (`tmp/dgwsleak/main.go:567`). The leaked row printed with
+minimum 6), not a fill character (`challenges/Den_gode_gamle_web_server/tools/go/dgwsleak/main.go:567`). The leaked row printed with
 `-fill 48` begins `cookie_prefix="LAAAAAAAA…\x15<4ul\xa0p\xcaw\x16\x7f\x00\x00"`, so our filler
 run sits at the start of the printed string and the leftover heap with pointers follows it. This
 matters because the filler length is what decides how many bytes of the reused slot stay ours and
@@ -5542,7 +5542,7 @@ exec_5588) and three names again after the harness change:
 produce a differently-sized cookie, it suppresses the cookie. `cookieValue()` reads the value of the
 *first* `Set-Cookie` whatever its name, which is why the earlier `tmp/remsname.tsv` readings looked
 like "wrong name = empty cookie". The row print now carries `cname=%q` (`cookieName(craw)`, row
-printf in `tmp/dgwsleak/main.go`) so a name reading and a missing cookie are distinguishable.
+printf in `challenges/Den_gode_gamle_web_server/tools/go/dgwsleak/main.go`) so a name reading and a missing cookie are distinguishable.
 Rebuilt `bin/dgwsleak3`.
 
 ### The supplied session id does not set the printed length
@@ -5613,14 +5613,15 @@ minimum ini set that produced it has to be re-derived before it can be mapped to
 
 ### Harness / process rules learned
 
-- Build the harness from inside its package dir: `cd tmp/dgwsleak && CGO_ENABLED=0 GOPROXY=off go
-  build -o ../../bin/dgwsleak3 .`. `go build ./tmp/dgwsleak/` from the repo root fails with "main
-  module (nc3ctf) does not contain package".
+- Build the harness from inside its package dir, which now has its own `go.mod`:
+  `cd challenges/Den_gode_gamle_web_server/tools/go/dgwsleak && CGO_ENABLED=0 GOPROXY=off go build -o ../../../../bin/dgwsleak3 .`.
+  It used to live in `tmp/dgwsleak/` under the root module, where a build from the repo root
+  failed with "main module (nc3ctf) does not contain package".
 - `tmp/lab3/matrix.sh` restarts the single-worker httpd per variant with `kill $(cat
   tmp/lab3/cmplive.pid)`; two runs of it were killed by SIGTERM (exit 143) at ~440 ms and one probe
   got `get=000` because `( ... & )` needs a longer settle than 2 s to bind 8373. Prefer one variant
   per `exec_command` so a failed restart costs one row.
-- A long randomised hunt is in flight: `-rand 500 -seed 99` through 8444 into `tmp/remrand99.tsv`
+- A long randomised hunt is in flight: `-rand 500 -seed 99` through 8444 into `challenges/Den_gode_gamle_web_server/tools/sweeps/remrand99.tsv`
   (exec_5611). Rows tagged `near` (32 chars but not plain hex) are the candidate observable, since
   `use_strict_mode` fixes the length at 32 and only the bytes can be clobbered.
 
@@ -5744,7 +5745,7 @@ stay as recorded.
 
 ### Randomised hunt state
 
-`tmp/remrand99.tsv` (exec_5611, `-rand 500 -seed 99`): every row is `cookie=32 cname="PHPSESSID"` or
+`challenges/Den_gode_gamle_web_server/tools/sweeps/remrand99.tsv` (exec_5611, `-rand 500 -seed 99`): every row is `cookie=32 cname="PHPSESSID"` or
 the `cookie=0 cname=""` transport row. No `near` and no `LEAK` in the completed portion. Combined
 with the fixed-shape grids, the instance has now been read flat across `-huge`, `-ulen`, `-n`,
 `-fsize`, `-foff`, `-fill`, `-pvlen`, `-cn/-clen`, `-ck`, `-sname`, `-sid`, `-ppos`, `-fparts`,
@@ -5858,7 +5859,7 @@ running from a file.
 
 ### Randomised hunt
 
-`tmp/remrand99.tsv` (exec_5611) is past 125 rows with no `near` and no `LEAK`. Its only non-32 rows
+`challenges/Den_gode_gamle_web_server/tools/sweeps/remrand99.tsv` (exec_5611) is past 125 rows with no `near` and no `LEAK`. Its only non-32 rows
 are the transport rows already described in section 152.
 
 ## 155. Two live axes on the stage-2 response: the value fill byte and the knob index
@@ -5923,7 +5924,7 @@ hostname, so the pod and its warm prefork children were kept. Two bridges are
 still live and usable in parallel: my socat on `127.0.0.1:8444`
 (`exec_5278`) and the sibling's on `127.0.0.1:8446` (`exec_5191`).
 
-### Additive ini search on lab3 (`tmp/lab3add.tsv`)
+### Additive ini search on lab3 (`challenges/Den_gode_gamle_web_server/tools/sweeps/lab3add.tsv`)
 
 `tmp/lab3/addht.py` writes the 8 accepted base `php_value` lines from
 `tmp/lab/mkhtclean.py` plus exactly **one** of the 26 padded groomer lines, so
@@ -5942,7 +5943,7 @@ Conclusion: no single groomer entry produces the long cookie, so the recorded
 that is not in this 26-line list at all. `add=0` only shows that `-sname` must
 match the padded stored `session.name` to read any cookie.
 
-### Randomised hunt correlations (`tmp/remrand99.tsv`, 189 rows)
+### Randomised hunt correlations (`challenges/Den_gode_gamle_web_server/tools/sweeps/remrand99.tsv`, 189 rows)
 
 `-rand 500 -seed 99` against 8444 finished with **0 rows outside
 {cookie=32, cookie=0}**, so the instance still never returns a long or non-hex
@@ -5953,12 +5954,12 @@ the reset class (`cookie=0`).
 
 ### Layout axes now covered on the instance
 
-* Query-string axis `tmp/remq.tsv` (`-gn` {0,1,8,64,256,1001,2048} x `-glen`
+* Query-string axis `challenges/Den_gode_gamle_web_server/tools/sweeps/remq.tsv` (`-gn` {0,1,8,64,256,1001,2048} x `-glen`
   {8,64,256}, cheap shape `-huge 32 -ulen 4096 -n 841 -fsize 64 -foff 0 -pairs
   4 -warmup 4`): every row `cookie=32 prod=200 cons=200`, 1.8-5.2 s. `$_GET`
   entries are allocated before the script starts the session, so this was the
   cleanest remaining "what sits in front of the id chunk" knob and it is flat.
-* Exact lab leak tuple across `huge` `tmp/remhg.tsv` (`-huge`
+* Exact lab leak tuple across `huge` `challenges/Den_gode_gamle_web_server/tools/sweeps/remhg.tsv` (`-huge`
   {8,16,24,32,48,64,96,128,192,256} x `-n` {500,841,1489}, `-ulen 4096 -fsize
   64 -foff 0 -pairs 4 -warmup 4` via 8446): every row `cookie=32`, 0.9-2.4 s
   for the small sizes. So the tuple that leaks in a single-worker lab does not
@@ -6124,7 +6125,7 @@ Local topology now has two PHP front ends, and they are not interchangeable:
 
 `docker exec dgws8426 php -i` gives `max_input_vars => 1000`, `memory_limit => 128M`,
 `post_max_size => 8M`, `upload_max_filesize => 2M`, and `/var/www/html` holds only
-`live.php`. The `-n` sweep on that container (`tmp/ctn.tsv`, `bin/dgwsleak3 -host
+`live.php`. The `-n` sweep on that container (`challenges/Den_gode_gamle_web_server/tools/sweeps/ctn.tsv`, `bin/dgwsleak3 -host
 127.0.0.1:8092 -plain -path /live.php`) has exactly one boundary, and it is the ini
 value: `-n` ≤ 999 returns `cookie=32`, `-n` ≥ 1000 returns no `Set-Cookie` at all
 because the 1001st field is dropped. That is the only sharp edge found on either
@@ -6132,10 +6133,10 @@ container.
 
 Flat axes on the container, i.e. every row `cookie=32` unless the connection died:
 
-- `tmp/ctgrid.tsv`: `-ulen` {24,48,64,128,256,512,1024,2048,4096,8192} × `-foff`
+- `challenges/Den_gode_gamle_web_server/tools/sweeps/ctgrid.tsv`: `-ulen` {24,48,64,128,256,512,1024,2048,4096,8192} × `-foff`
   {0,8,16,24,32,40,48,56,64} = 90 rows, one `cookie=32` per row.
-- `tmp/ctfill.tsv`: `-fill` {1,2,4,8,16,32,48} × the same `-ulen` ladder, flat.
-- `tmp/ctrand.tsv`, `tmp/ctrand.tsv`: 4000 + 1500 randomised rows (`-rand`, seeds 11
+- `challenges/Den_gode_gamle_web_server/tools/sweeps/ctfill.tsv`: `-fill` {1,2,4,8,16,32,48} × the same `-ulen` ladder, flat.
+- `challenges/Den_gode_gamle_web_server/tools/sweeps/ctrand.tsv`, `challenges/Den_gode_gamle_web_server/tools/sweeps/ctrand.tsv`: 4000 + 1500 randomised rows (`-rand`, seeds 11
   and 7) over `-huge -n -ulen -foff -fsize -pvlen -fill -ckx -cklen -parts`, flat.
 
 Because instance rows and container rows agree row for row, the container is a
@@ -6155,14 +6156,14 @@ SSL_CERT_FILE=/home/lak/projects/nc3ctf/tmp/pn/tls.crt P2S_STAGE1_N=<n> \
 With `--htdata-offset 0x6e0d8` and `0x6a0d8`, all eight attempts print
 `[dbg] cookie len=32 modes=[]` and the run ends `HEAP_LEAK_FAILED`. Sweeping the
 PoC's own stage-1 knob `P2S_STAGE1_N` over {841, 983, 1001, 500, 250, 128, 64, 32, 8,
-1} with `--retries 3` (`tmp/p2srem.sh` → `tmp/p2srem.tsv`) gives `heap leak missed`
+1} with `--retries 3` (`tmp/p2srem.sh` → `challenges/Den_gode_gamle_web_server/tools/sweeps/p2srem.tsv`) gives `heap leak missed`
 at every value, and `n=1001` also segfaulted the python driver once (core dumped), so
 that value is usable but not free. Against the container at `:8443` the same driver
 earlier returned `no cookie match; sc_headers=[] resp_len=0`, which is the empty-reply
 mode of the front, not a different leak shape.
 
 One naming trap worth recording: `-fill` in `bin/dgwsleak3` is the consumer filler
-*value* length and is floored at 6 (`tmp/dgwsleak/main.go` line 649), so `-fill 1`
+*value* length and is floored at 6 (`challenges/Den_gode_gamle_web_server/tools/go/dgwsleak/main.go` line 649), so `-fill 1`
 prints `fill=6`. The sibling's `-fill 1` means a *single field*. The two readings are
 not the same request, which explains why my re-runs of the tuple `-fill 1 -ulen 1024
 -huge 32 -n 841 -sname SESSID -fsize 128 -foff 0 -pairs 4 -warmup 4` print `cookie=0`
@@ -6189,7 +6190,7 @@ the container and lab3 read flat `cookie=32`.
 Copying that file in plus `apache2ctl graceful` (verified applied) gives `cookie=32` at
 `-huge 1` and producer 500 plus consumer EOF at `-huge 4/6/16`. Still no leak.
 
-**Every `Set-Cookie` is now reported.** `tmp/dgwsleak/main.go` gained `longestCookie()` and
+**Every `Set-Cookie` is now reported.** `challenges/Den_gode_gamle_web_server/tools/go/dgwsleak/main.go` gained `longestCookie()` and
 `cookieList()`, so a row prints `sets=`/`psets=` (every header as `name:len`) and
 `lcookie=`/`lmode=`/`lhits=`, and `-ckdump` saves the longest cookie. The consumer emits
 exactly one header (`PHPSESSID=32`; the producer also emits one under `use_strict_mode=On`),
@@ -6199,24 +6200,24 @@ so no leak was hiding behind the first header. `nonHex` is now measured on the l
 
 | axis | rows | file |
 | --- | --- | --- |
-| `-ulen` x `-foff` | 360 | `tmp/cthammer.tsv` |
-| `-fill` x `-ulen` | 288 | `tmp/ctfill.tsv` |
-| serializer php / php_binary / php_serialize | 36 | `tmp/ctser.tsv` |
-| `-churnsize` x `-churnfields` x `-churn` | 100 | `tmp/ctchurn.tsv` |
-| fresh child, one pair per `docker restart` | 12 | `tmp/ctfresh.tsv` |
-| randomised shapes | 3718 | `tmp/ctrand.tsv` (2984 x `cookie=0`, 1794 x `cookie=32`) |
+| `-ulen` x `-foff` | 360 | `challenges/Den_gode_gamle_web_server/tools/sweeps/cthammer.tsv` |
+| `-fill` x `-ulen` | 288 | `challenges/Den_gode_gamle_web_server/tools/sweeps/ctfill.tsv` |
+| serializer php / php_binary / php_serialize | 36 | `challenges/Den_gode_gamle_web_server/tools/sweeps/ctser.tsv` |
+| `-churnsize` x `-churnfields` x `-churn` | 100 | `challenges/Den_gode_gamle_web_server/tools/sweeps/ctchurn.tsv` |
+| fresh child, one pair per `docker restart` | 12 | `challenges/Den_gode_gamle_web_server/tools/sweeps/ctfresh.tsv` |
+| randomised shapes | 3718 | `challenges/Den_gode_gamle_web_server/tools/sweeps/ctrand.tsv` (2984 x `cookie=0`, 1794 x `cookie=32`) |
 | `-sname` 26 chars, `-ck` fill, `-ppos`, `-pgap` | 40 | `tmp/ctall.tsv`, `tmp/ctgap.tsv` |
 
 **Instance** stays flat too: `--huge-mb` 1..7 under the instance's `post_max_size=8M` all
-miss stage 1 (`tmp/p2shuge.tsv`), and a 500-row random hunt gave only `cookie=32` or 0
-(`tmp/remrand99.tsv`). Uploads are not served (`POST -F f=@...;filename=probe<N>.txt` then
+miss stage 1 (`challenges/Den_gode_gamle_web_server/tools/sweeps/p2shuge.tsv`), and a 500-row random hunt gave only `cookie=32` or 0
+(`challenges/Den_gode_gamle_web_server/tools/sweeps/remrand99.tsv`). Uploads are not served (`POST -F f=@...;filename=probe<N>.txt` then
 GET of `probe<N>.txt`, `uploads/...`, `files/...` -> 404, 313 B), so a `.htaccess` cannot be
 pushed to the live target by upload.
 
 **New axis found:** the instance serves a third page the PoC container does not have -
 `upload.php` (`php2shell-8426` has `index.php`, `live.php`, `live.php.bak3431`, `probe.gdb`).
 Every container sweep so far used pages the PoC container has, so `/upload.php` is untested
-there. Path sweep against the live instance is in `tmp/rempath.tsv`.
+there. Path sweep against the live instance is in `challenges/Den_gode_gamle_web_server/tools/sweeps/rempath.tsv`.
 
 **Reading of the evidence.** The leak is a property of the *build and child state*, not of the
 request shape: lab3 (own httpd plus own PHP 8.4.26 build) yields `cookie=4096`, the official
@@ -6283,13 +6284,13 @@ Renewed the lease at 17:51Z (`expires_at 2026-12-03T18:29:57Z`, same flight name
 hostname and the same warm prefork children), and ran nine tables against
 `127.0.0.1:8444` (socat `OPENSSL:` bridge, `exec_5278`).
 
-**Every axis flat.** `tmp/remct.tsv` `-huge` 1…128, `tmp/remhunt.tsv` hunt pairs, `tmp/remrot.tsv`
-`-huge` × `-rotsize` {200,2000,20000}, `tmp/remu4k.tsv` `-ulen 4096` with `-pairs 12`,
-`tmp/remst2.tsv` stage-2 shapes `(983,406,16)` `(983,406,8)` `(983,406,32)` `(500,200,16)`
-`(1500,700,16)`, `tmp/remka160.tsv` the `-ka` same-child A/B (15 variants × 6 pairs ≈ 90 attempts:
+**Every axis flat.** `challenges/Den_gode_gamle_web_server/tools/sweeps/remct.tsv` `-huge` 1…128, `challenges/Den_gode_gamle_web_server/tools/sweeps/remhunt.tsv` hunt pairs, `challenges/Den_gode_gamle_web_server/tools/sweeps/remrot.tsv`
+`-huge` × `-rotsize` {200,2000,20000}, `challenges/Den_gode_gamle_web_server/tools/sweeps/remu4k.tsv` `-ulen 4096` with `-pairs 12`,
+`challenges/Den_gode_gamle_web_server/tools/sweeps/remst2.tsv` stage-2 shapes `(983,406,16)` `(983,406,8)` `(983,406,32)` `(500,200,16)`
+`(1500,700,16)`, `challenges/Den_gode_gamle_web_server/tools/sweeps/remka160.tsv` the `-ka` same-child A/B (15 variants × 6 pairs ≈ 90 attempts:
 `-huge-mb`, `-acount`, `-ba`, `-forgename`, `-forgepos`, `-progpos`, `-sidpos`, `-namepad`,
-`-aval`, `-afields`), `tmp/remforge.tsv` forge geometry `-foff` {0x8,0x10,0x18,0x20} × `-fsize`
-{48,79,120,200} × `-fparts` {1,2}, `tmp/remct2.tsv` the new content-type channel `-huge` 1…64.
+`-aval`, `-afields`), `challenges/Den_gode_gamle_web_server/tools/sweeps/remforge.tsv` forge geometry `-foff` {0x8,0x10,0x18,0x20} × `-fsize`
+{48,79,120,200} × `-fparts` {1,2}, `challenges/Den_gode_gamle_web_server/tools/sweeps/remct2.tsv` the new content-type channel `-huge` 1…64.
 All `prod=200 cons=200 cookie=32`, `bytes=3713` producer / `3749` consumer, `decoded=32`,
 `ptrs=0`, `lhits=0`, and `tmp/pn/hits/` is still empty.
 

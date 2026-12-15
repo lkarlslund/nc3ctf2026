@@ -1,8 +1,10 @@
 # NC3CTF 2026
 
 Workspace for solving [NC3CTF](https://nc3ctf.dk), NC3's annual Danish Christmas CTF.
-The platform is self-hosted CTFd; this repo holds the session cookie and a small Go client
-so challenge work happens locally instead of in the browser.
+The platform is self-hosted CTFd. This repo is the working record: the challenge notes and
+writeups, the tools built for them, and a small Go client so challenge work happens locally
+instead of in the browser. The session cookie itself stays in the gitignored `.env`, so a
+clone holds the work but not the credentials.
 
 ## Event
 
@@ -42,14 +44,16 @@ end of the event.
 
 ## Setup
 
-Credentials live in `.env`, which is gitignored:
+Credentials live in `.env`, which is gitignored. The client reads only two keys:
 
 ```
 CTF_BASE_URL=https://nc3ctf.dk
 CTF_SESSION=<session cookie>
-CTF_USER_ID=84
-CTF_TEAM_ID=38
 ```
+
+`.env.example` carries those two plus `CTF_USER_ID` and `CTF_TEAM_ID`, which the subcommands
+that report rather than browse use. Nothing reads `CTF_USER_NAME`, `CTF_TEAM_NAME` or
+`CTF_BRACKET_ID`; they are here for a human reading the file.
 
 The `session` cookie is HttpOnly, so `document.cookie` cannot read it. Refresh it from the
 DevTools websocket (Chrome's HTTP discovery paths return 404 on this machine, so the browser
@@ -213,7 +217,8 @@ challenges/<name>/human/     the writeup's own files and images. Only three chal
                          (Offensiv julelogistik 2, Santa Claude 2, Strongbox 2.0); the other 45
                          keep writeup.md at the folder root and carry no human/ directory
 challenges/<name>/work/      unzipped and carved scratch (gitignored, rebuilt from raw/)
-challenges/<name>/tools/     the tooling that challenge needed, go/ and python/
+challenges/<name>/tools/     the tooling that challenge needed: go/ is one module per tool,
+                         python/ the scripts, and sweeps/ the raw result dumps a writeup cites
 challenges/<name>/solver/    a solution that runs against a live instance
 tools/cdp-cookies.mjs    cookie reader used to refresh CTF_SESSION
 .venv/                   Python packages such as pwntools (gitignored)
@@ -232,9 +237,10 @@ cannot contain the Danish letters in the challenge folder names. Build one with
 
 ## Status
 
-The event ran 1 December 2026 10:00 to 15 December 2026 10:00 (Europe/Copenhagen). `challenges.md` is the live tracker: it
-holds the CTFd state, the dynamic point values and which challenges are still open, and the
-refresh line at its top re-reads them. Each solved challenge has a `writeup.md` under
+The event ran 1 December 2026 10:00 to 15 December 2026 10:00 (Europe/Copenhagen).
+[challenges.md](challenges.md) is the live tracker: it holds the CTFd state, each challenge's
+original point value, and which challenges are still open, and the refresh line at its top
+re-reads them. Each solved challenge has a `writeup.md` under
 `challenges/<name>/`, and the folder also carries the archives, the evidence and the tooling
 that solve needed.
 
