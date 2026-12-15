@@ -96,9 +96,10 @@ leave the submission to the user, rather than posting it on its own.
 
 ## The loop
 
-Every challenge goes through the same seven steps. The order matters, because two of them are
-cheap gates that stop expensive work: the artifact search before the instance, and the flag
-already-held check before either.
+Two of the seven steps are cheap gates that stop expensive work: triage before download, and the
+flag already-held check before either. Everything between the solve and the tracker is a spiral,
+not a straight line — one challenge absorbs many passes, and the working record grows *during*
+the solve rather than after it.
 
 ```mermaid
 flowchart TD
@@ -107,9 +108,12 @@ flowchart TD
     FILES["3. Download artifacts<br/>bin/ctf files &lt;id&gt;"]
     KNOWN{"Flag already in our notes?"}
     INST["4. Start an instance, if the challenge has one<br/>bin/ctf instance &lt;id&gt; create"]
-    SOLVE["5. Solve: unpack, carve, decompile, probe<br/>the challenge's own tools under tools/"]
+    PROBE["5. Probe a hypothesis on the instance"]
+    NOTE[("notes.md: append the pass,<br/>what was ruled out and why")]
+    STUCK{"Solved, or the surface is exhausted?"}
+    HOLD["Park it in In progress<br/>with the current blocker stated"]
     FLAG["6. Submit<br/>bin/ctf submit &lt;id&gt; &lt;flag&gt;"]
-    WU["7. Write it up<br/>writeup.md, plus notes.md for the working record"]
+    WU["7. Write it up<br/>writeup.md: flag, route, decoys"]
     TRACK["challenges.md: move the row to Done,<br/>record the flag and the route"]
 
     GET --> TRIAGE
@@ -118,13 +122,28 @@ flowchart TD
     FILES --> KNOWN
     KNOWN -->|"yes: confirm, then submit"| FLAG
     KNOWN -->|no| INST
-    INST --> SOLVE
-    SOLVE -->|"no flag yet"| SOLVE
-    SOLVE -->|flag found| FLAG
+    INST --> PROBE
+    PROBE --> NOTE
+    NOTE --> STUCK
+    STUCK -->|"next hypothesis"| PROBE
+    STUCK -->|"flag found"| FLAG
+    STUCK -->|"stuck and out of ideas"| HOLD
+    HOLD -->|"a slot frees, or a new idea"| PROBE
     FLAG --> WU
     WU --> TRACK
     TRACK -->|"next challenge"| TRIAGE
 ```
+
+`notes.md` is not a step, it is a lane. It starts at the first probe and every pass on the
+challenge appends to it. Only `writeup.md` waits for the solve. That is why three challenges sit
+in the tracker as In progress with a notes file and no writeup: `Den_gode_gamle_web_server` (6,362
+lines of notes), `Nissehemmeligt` (397) and `1_Lokkemad` (275). The writeup is the finished
+account; the notes are the working record, and they are the reason a later pass does not repeat a
+dead end that was already closed.
+
+The pass loop is the part a seven-step pipeline hides. Trykkeri Del 1 took eleven passes across
+three days before it solved; Den gode gamle web server took 39 commits without solving. Each pass
+ruled something out and recorded it, which is what the next pass stood on.
 
 Three details that are easy to get wrong:
 
